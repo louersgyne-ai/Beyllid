@@ -400,11 +400,16 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    }
+
+    #emojiToggleBtn:active {
+      transform: scale(0.95);
     }
 
     #emojiToggleBtn.active {
       border-color: var(--accent);
-      background: rgba(46, 229, 181, 0.12);
+      background: rgba(46, 229, 181, 0.14);
     }
 
     #msgInput {
@@ -476,7 +481,7 @@
     </div>
 
     <form class="composer" id="msgForm">
-      <button id="emojiToggleBtn" type="button" aria-label="Смайлики">😊</button>
+      <button id="emojiToggleBtn" type="button" aria-label="Смайлики">🖤</button>
       <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" />
       <button id="sendBtn" type="submit">➤</button>
     </form>
