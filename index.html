@@ -120,6 +120,7 @@
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
+      position: relative;
     }
 
     header {
@@ -181,6 +182,12 @@
     .peer-status {
       font-size: 12px;
       color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .peer-status.typing {
+      color: var(--accent);
+      font-weight: 500;
     }
 
     .logout-btn {
@@ -199,8 +206,22 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       scroll-behavior: smooth;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .msg-row.mine {
+      align-items: flex-end;
+    }
+
+    .msg-row.other {
+      align-items: flex-start;
     }
 
     .msg {
@@ -211,10 +232,17 @@
       line-height: 1.4;
       word-wrap: break-word;
       position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .msg:active {
+      transform: scale(0.98);
     }
 
     .msg.mine {
-      align-self: flex-end;
       background: var(--my-bubble);
       color: #061511;
       border-bottom-right-radius: 4px;
@@ -222,7 +250,6 @@
     }
 
     .msg.other {
-      align-self: flex-start;
       background: var(--other-bubble);
       color: var(--text);
       border: 1px solid var(--border);
@@ -244,6 +271,111 @@
       margin-bottom: 2px;
     }
 
+    /* Плашки реакций под сообщением */
+    .reactions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .reaction-pill {
+      background: #1C1F2B;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2px 7px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .reaction-pill.mine-reaction {
+      border-color: rgba(46, 229, 181, 0.55);
+      background: rgba(46, 229, 181, 0.14);
+    }
+
+    /* Всплывающее меню реакций */
+    #reactionOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 30;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #reactionOverlay.open {
+      display: flex;
+    }
+
+    .reaction-picker {
+      background: #1A1D29;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.14s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .react-btn {
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      transition: transform 0.12s;
+      line-height: 1;
+    }
+
+    .react-btn:active {
+      transform: scale(1.25);
+    }
+
+    /* Панель эмодзи */
+    #emojiPanel {
+      display: none;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    #emojiPanel.open {
+      display: block;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    .emoji-item {
+      background: none;
+      border: none;
+      font-size: 24px;
+      padding: 6px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .emoji-item:active {
+      background: rgba(255, 255, 255, 0.08);
+      transform: scale(1.15);
+    }
+
     .composer {
       background: var(--surface-glass);
       backdrop-filter: blur(16px);
@@ -252,7 +384,27 @@
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    #emojiToggleBtn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #0D0F16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #emojiToggleBtn.active {
+      border-color: var(--accent);
+      background: rgba(46, 229, 181, 0.12);
     }
 
     #msgInput {
@@ -318,16 +470,27 @@
 
     <div id="messages"></div>
 
+    <!-- Панель эмодзи -->
+    <div id="emojiPanel">
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+
     <form class="composer" id="msgForm">
+      <button id="emojiToggleBtn" type="button" aria-label="Смайлики">😊</button>
       <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" />
       <button id="sendBtn" type="submit">➤</button>
     </form>
   </div>
 
+  <!-- Всплывающее меню реакций -->
+  <div id="reactionOverlay">
+    <div class="reaction-picker" id="reactionPicker"></div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getDatabase, ref, push, onChildAdded, onValue, set, onDisconnect, serverTimestamp, query, limitToLast
+      getDatabase, ref, push, onChildAdded, onChildChanged, onValue, set, remove, onDisconnect, serverTimestamp, query, limitToLast
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -356,6 +519,83 @@
     const peerAvatarEl = document.getElementById("peerAvatar");
     const peerStatusEl = document.getElementById("peerStatus");
     const peerDotEl = document.getElementById("peerDot");
+    const emojiToggleBtn = document.getElementById("emojiToggleBtn");
+    const emojiPanel = document.getElementById("emojiPanel");
+    const emojiGrid = document.getElementById("emojiGrid");
+    const reactionOverlay = document.getElementById("reactionOverlay");
+    const reactionPicker = document.getElementById("reactionPicker");
+
+    const EMOJIS = [
+      "😂", "😊", "🥰", "😍", "😘", "😉", "😎", "🤩",
+      "🥺", "😭", "😤", "🤔", "🤗", "😴", "🫠", "🤪",
+      "❤️", "🖤", "🤍", "💚", "💙", "💜", "🧡", "💛",
+      "💖", "💗", "💓", "💞", "💘", "💔", "❤️‍🔥", "✨",
+      "🔥", "👍", "👎", "🤝", "🙏", "👏", "🙌", "💪",
+      "🙈", "🙉", "🙊", "💀", "👻", "🤡", "🎉", "🥀"
+    ];
+    const QUICK_REACTIONS = ["❤️", "😂", "😮", "😢", "🔥", "👍"];
+
+    // Заполняем панель эмодзи
+    EMOJIS.forEach((emo) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "emoji-item";
+      btn.textContent = emo;
+      btn.addEventListener("click", () => {
+        const start = msgInput.selectionStart || msgInput.value.length;
+        const end = msgInput.selectionEnd || msgInput.value.length;
+        const val = msgInput.value;
+        msgInput.value = val.slice(0, start) + emo + val.slice(end);
+        msgInput.focus();
+        msgInput.setSelectionRange(start + emo.length, start + emo.length);
+        sendTypingSignal();
+      });
+      emojiGrid.appendChild(btn);
+    });
+
+    emojiToggleBtn.addEventListener("click", () => {
+      const isOpen = emojiPanel.classList.toggle("open");
+      emojiToggleBtn.classList.toggle("active", isOpen);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    });
+
+    msgInput.addEventListener("focus", () => {
+      if (emojiPanel.classList.contains("open")) {
+        emojiPanel.classList.remove("open");
+        emojiToggleBtn.classList.remove("active");
+      }
+    });
+
+    let activeMsgIdForReaction = null;
+
+    // Заполняем быстрые реакции
+    QUICK_REACTIONS.forEach((emo) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "react-btn";
+      btn.textContent = emo;
+      btn.addEventListener("click", async () => {
+        if (activeMsgIdForReaction) {
+          await toggleReaction(activeMsgIdForReaction, emo);
+        }
+        closeReactionPicker();
+      });
+      reactionPicker.appendChild(btn);
+    });
+
+    function openReactionPicker(msgId) {
+      activeMsgIdForReaction = msgId;
+      reactionOverlay.classList.add("open");
+    }
+
+    function closeReactionPicker() {
+      activeMsgIdForReaction = null;
+      reactionOverlay.classList.remove("open");
+    }
+
+    reactionOverlay.addEventListener("click", (e) => {
+      if (e.target === reactionOverlay) closeReactionPicker();
+    });
 
     let myName = localStorage.getItem("beyllid_name") || "";
     let myRoom = localStorage.getItem("beyllid_room") || "beyllid-room-1";
@@ -365,6 +605,11 @@
       myId = "u_" + Math.random().toString(36).slice(2, 10);
       localStorage.setItem("beyllid_id", myId);
     }
+
+    const messageReactionsMap = {};
+    let typingTimeout = null;
+    let peerIsTyping = false;
+    let lastPeerData = null;
 
     if (myName) {
       nameInput.value = myName;
@@ -394,6 +639,68 @@
       return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
     }
 
+    function updatePeerStatusUI() {
+      if (!lastPeerData) {
+        peerNameEl.textContent = "Beyllid";
+        peerStatusEl.textContent = "ожидание собеседника...";
+        peerStatusEl.classList.remove("typing");
+        peerDotEl.classList.remove("online");
+        return;
+      }
+      peerNameEl.textContent = lastPeerData.name || "Собеседник";
+      peerAvatarEl.firstChild.textContent = (lastPeerData.name || "B")[0].toUpperCase();
+      if (peerIsTyping) {
+        peerStatusEl.textContent = "печатает...";
+        peerStatusEl.classList.add("typing");
+        peerDotEl.classList.add("online");
+      } else if (lastPeerData.online) {
+        peerStatusEl.textContent = "в сети";
+        peerStatusEl.classList.remove("typing");
+        peerDotEl.classList.add("online");
+      } else {
+        peerStatusEl.textContent = lastPeerData.lastSeen ? `был(а) в ${formatTime(lastPeerData.lastSeen)}` : "не в сети";
+        peerStatusEl.classList.remove("typing");
+        peerDotEl.classList.remove("online");
+      }
+    }
+
+    function sendTypingSignal() {
+      const myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
+      set(myTypingRef, true);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        set(myTypingRef, false);
+      }, 1800);
+    }
+
+    async function toggleReaction(msgId, emoji) {
+      const current = (messageReactionsMap[msgId] && messageReactionsMap[msgId][myId]) || null;
+      const reactRef = ref(db, `rooms/${myRoom}/messages/${msgId}/reactions/${myId}`);
+      if (current === emoji) {
+        await remove(reactRef);
+      } else {
+        await set(reactRef, emoji);
+      }
+    }
+
+    function renderReactionsBar(msgId, reactionsObj) {
+      messageReactionsMap[msgId] = reactionsObj || {};
+      const bar = document.getElementById("reacts-" + msgId);
+      if (!bar) return;
+      bar.innerHTML = "";
+      if (!reactionsObj) return;
+
+      const entries = Object.entries(reactionsObj);
+      entries.forEach(([uid, emo]) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : "");
+        pill.textContent = emo;
+        pill.addEventListener("click", () => toggleReaction(msgId, emo));
+        bar.appendChild(pill);
+      });
+    }
+
     function startChat() {
       loginScreen.style.display = "none";
       appScreen.style.display = "flex";
@@ -401,6 +708,7 @@
 
       // Онлайн-статус
       const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`);
+      const myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
       const connectedRef = ref(db, ".info/connected");
 
       onValue(connectedRef, (snap) => {
@@ -410,6 +718,7 @@
             online: false,
             lastSeen: serverTimestamp()
           });
+          onDisconnect(myTypingRef).set(false);
           set(myPresenceRef, {
             name: myName,
             online: true,
@@ -423,21 +732,25 @@
       onValue(usersRef, (snap) => {
         const users = snap.val() || {};
         const otherEntry = Object.entries(users).find(([id]) => id !== myId);
-        if (!otherEntry) {
-          peerNameEl.textContent = "Beyllid";
-          peerStatusEl.textContent = "ожидание собеседника...";
-          peerDotEl.classList.remove("online");
-          return;
-        }
-        const peer = otherEntry[1];
-        peerNameEl.textContent = peer.name || "Собеседник";
-        peerAvatarEl.firstChild.textContent = (peer.name || "B")[0].toUpperCase();
-        if (peer.online) {
-          peerStatusEl.textContent = "в сети";
-          peerDotEl.classList.add("online");
+        lastPeerData = otherEntry ? otherEntry[1] : null;
+        updatePeerStatusUI();
+      });
+
+      // Слушаем статус «печатает...»
+      const typingRef = ref(db, `rooms/${myRoom}/typing`);
+      onValue(typingRef, (snap) => {
+        const typers = snap.val() || {};
+        const otherTyping = Object.entries(typers).find(([id, val]) => id !== myId && val === true);
+        peerIsTyping = Boolean(otherTyping);
+        updatePeerStatusUI();
+      });
+
+      msgInput.addEventListener("input", () => {
+        if (msgInput.value.trim().length > 0) {
+          sendTypingSignal();
         } else {
-          peerStatusEl.textContent = peer.lastSeen ? `был(а) в ${formatTime(peer.lastSeen)}` : "не в сети";
-          peerDotEl.classList.remove("online");
+          clearTimeout(typingTimeout);
+          set(myTypingRef, false);
         }
       });
 
@@ -445,8 +758,13 @@
       const msgsRef = query(ref(db, `rooms/${myRoom}/messages`), limitToLast(100));
       onChildAdded(msgsRef, (snap) => {
         const m = snap.val();
+        const msgId = snap.key;
         if (!m) return;
         const isMine = m.senderId === myId;
+
+        const row = document.createElement("div");
+        row.className = "msg-row " + (isMine ? "mine" : "other");
+
         const div = document.createElement("div");
         div.className = "msg " + (isMine ? "mine" : "other");
 
@@ -466,8 +784,32 @@
         meta.textContent = formatTime(m.ts);
         div.appendChild(meta);
 
-        messagesEl.appendChild(div);
+        // Долгое нажатие или двойной тап для реакций
+        let pressTimer = null;
+        div.addEventListener("touchstart", () => {
+          pressTimer = setTimeout(() => openReactionPicker(msgId), 420);
+        }, { passive: true });
+        div.addEventListener("touchend", () => clearTimeout(pressTimer));
+        div.addEventListener("touchmove", () => clearTimeout(pressTimer));
+        div.addEventListener("dblclick", () => openReactionPicker(msgId));
+
+        const reactsBar = document.createElement("div");
+        reactsBar.className = "reactions-bar";
+        reactsBar.id = "reacts-" + msgId;
+
+        row.appendChild(div);
+        row.appendChild(reactsBar);
+        messagesEl.appendChild(row);
+
+        renderReactionsBar(msgId, m.reactions);
         messagesEl.scrollTop = messagesEl.scrollHeight;
+      });
+
+      // Обновление реакций в реальном времени
+      onChildChanged(msgsRef, (snap) => {
+        const m = snap.val();
+        if (!m) return;
+        renderReactionsBar(snap.key, m.reactions);
       });
 
       // Отправка
@@ -476,6 +818,8 @@
         const text = msgInput.value.trim();
         if (!text) return;
         msgInput.value = "";
+        clearTimeout(typingTimeout);
+        set(myTypingRef, false);
         const listRef = ref(db, `rooms/${myRoom}/messages`);
         await push(listRef, {
           text,
