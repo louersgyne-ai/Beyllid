@@ -10,7 +10,7 @@
     :root {
       --bg: #090A0F;
       --surface: #14161F;
-      --surface-glass: rgba(20, 22, 31, 0.78);
+      --surface-glass: rgba(20, 22, 31, 0.82);
       --border: rgba(255, 255, 255, 0.08);
       --accent: #2B7FFF;
       --accent-glow: #38D6FF;
@@ -125,6 +125,7 @@
       width: 100%;
       margin: 0 auto;
       position: relative;
+      min-width: 0;
     }
 
     header {
@@ -136,13 +137,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 5;
+      z-index: 15;
+      position: relative;
     }
 
     .peer-info {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .avatar {
@@ -194,12 +197,124 @@
       font-weight: 500;
     }
 
-    .logout-btn {
+    .menu-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-btn.active {
+      border-color: var(--accent-glow);
+      background: rgba(43, 127, 255, 0.18);
+    }
+
+    /* Выпадающее меню в правом верхнем углу */
+    #headerMenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 14px;
+      width: 220px;
+      background: #14161F;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      z-index: 25;
+      animation: popIn 0.12s ease-out;
+    }
+
+    #headerMenu.open {
+      display: block;
+    }
+
+    .header-menu-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .header-menu-item:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .header-menu-item.muted-item {
       color: var(--muted);
-      border-radius: 10px;
-      padding: 7px 10px;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .header-menu-item.danger {
+      color: var(--danger);
+    }
+
+    /* Панель поиска по чату */
+    #searchBar {
+      display: none;
+      background: #11141D;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    #searchBar.open {
+      display: flex;
+    }
+
+    #searchInput {
+      flex: 1;
+      min-width: 0;
+      background: #090B11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--accent-glow);
+    }
+
+    .search-count {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .search-nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 8px;
       font-size: 12px;
       cursor: pointer;
     }
@@ -228,6 +343,10 @@
       align-items: flex-start;
     }
 
+    .msg-row.hidden-search {
+      display: none;
+    }
+
     .msg {
       max-width: 78%;
       padding: 10px 14px;
@@ -240,7 +359,11 @@
       -webkit-user-select: none;
       -webkit-touch-callout: none;
       cursor: pointer;
-      transition: transform 0.1s;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+
+    .msg.highlight-match {
+      box-shadow: 0 0 0 2px var(--accent-glow), 0 0 18px rgba(56, 214, 255, 0.45);
     }
 
     .msg:active {
@@ -262,6 +385,41 @@
       border-bottom-left-radius: 4px;
     }
 
+    /* Цитата ответа внутри пузыря */
+    .reply-quote {
+      border-left: 3px solid currentColor;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.25;
+      opacity: 0.88;
+      cursor: pointer;
+    }
+
+    .msg.mine .reply-quote {
+      background: rgba(5, 11, 24, 0.16);
+      color: #050B18;
+    }
+
+    .msg.other .reply-quote {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-left-color: var(--accent-glow);
+    }
+
+    .reply-quote-author {
+      font-weight: 700;
+      margin-bottom: 1px;
+    }
+
+    .reply-quote-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
     .msg-photo {
       display: block;
       width: 100%;
@@ -275,10 +433,22 @@
     .msg-meta {
       display: flex;
       justify-content: flex-end;
-      gap: 5px;
+      align-items: center;
+      gap: 4px;
       font-size: 10px;
       margin-top: 4px;
-      opacity: 0.78;
+      opacity: 0.82;
+    }
+
+    .receipt-ticks {
+      font-size: 11px;
+      letter-spacing: -1.5px;
+      font-weight: 700;
+    }
+
+    .receipt-ticks.read {
+      color: #FFFFFF;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
     }
 
     .msg-author {
@@ -412,8 +582,8 @@
       transform: scale(1.22);
     }
 
-    /* Баннеры редактирования и фото */
-    #editBar, #photoBar {
+    /* Баннеры ответа, редактирования и фото */
+    #replyBar, #editBar, #photoBar {
       display: none;
       background: #14161F;
       border-top: 1px solid var(--border);
@@ -424,7 +594,7 @@
       font-size: 13px;
     }
 
-    #editBar.open, #photoBar.open {
+    #replyBar.open, #editBar.open, #photoBar.open {
       display: flex;
     }
 
@@ -486,30 +656,34 @@
       transform: scale(1.15);
     }
 
+    /* Адаптивная строка ввода */
     .composer {
       background: var(--surface-glass);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #0D0F16;
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 19px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
+      flex: 0 0 38px;
       transition: border-color 0.2s, background 0.2s, transform 0.1s;
     }
 
@@ -523,11 +697,13 @@
     }
 
     #msgInput {
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
       background: #0D0F16;
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 12px 16px;
+      padding: 11px 13px;
       color: var(--text);
       font-size: 15px;
       outline: none;
@@ -540,8 +716,8 @@
     }
 
     #sendBtn {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--my-bubble);
       border: none;
@@ -550,10 +726,24 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
+      flex: 0 0 40px;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 17px;
       box-shadow: 0 4px 16px rgba(43, 127, 255, 0.35);
+    }
+
+    @media (max-width: 370px) {
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: 16px;
+      }
+      #sendBtn {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+      }
     }
   </style>
 </head>
@@ -581,13 +771,39 @@
           <div class="peer-status" id="peerStatus">ожидание собеседника...</div>
         </div>
       </div>
-      <button class="logout-btn" id="logoutBtn">Выйти</button>
+      <button class="menu-btn" id="headerMenuBtn" type="button" aria-label="Меню">⋮</button>
+
+      <div id="headerMenu">
+        <button class="header-menu-item" id="openSearchBtn" type="button">
+          <span>Поиск по чату</span>
+        </button>
+        <div class="header-menu-item muted-item">
+          <span>Стикеры · скоро</span>
+        </div>
+        <button class="header-menu-item danger" id="logoutBtn" type="button">
+          <span>Выйти</span>
+        </button>
+      </div>
     </header>
+
+    <div id="searchBar">
+      <input id="searchInput" type="text" placeholder="Найти в сообщениях..." autocomplete="off" />
+      <span class="search-count" id="searchCount">0/0</span>
+      <button class="search-nav-btn" id="searchPrevBtn" type="button">↑</button>
+      <button class="search-nav-btn" id="searchNextBtn" type="button">↓</button>
+      <button class="bar-cancel" id="closeSearchBtn" type="button" aria-label="Закрыть поиск">✕</button>
+    </div>
 
     <div id="messages"></div>
 
     <div id="emojiPanel">
       <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+
+    <div id="replyBar">
+      <span class="bar-label" id="replyLabel">Ответ</span>
+      <span class="bar-preview" id="replyPreview"></span>
+      <button class="bar-cancel" id="cancelReplyBtn" type="button">✕</button>
     </div>
 
     <div id="photoBar">
@@ -602,10 +818,10 @@
       <button class="bar-cancel" id="cancelEditBtn" type="button">✕</button>
     </div>
 
+    <input id="photoInput" type="file" accept="image/*" hidden />
     <form class="composer" id="msgForm">
       <button id="emojiToggleBtn" class="icon-btn" type="button" aria-label="Смайлики">🖤</button>
       <button id="attachBtn" class="icon-btn" type="button" aria-label="Прикрепить фото">📎</button>
-      <input id="photoInput" type="file" accept="image/*" hidden />
       <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" />
       <button id="sendBtn" type="submit">➤</button>
     </form>
@@ -614,9 +830,12 @@
   <div id="actionOverlay">
     <div class="action-sheet">
       <div class="reaction-picker" id="reactionPicker"></div>
-      <div class="action-menu" id="ownerActions" style="display: none;">
-        <button class="action-item" id="editMsgBtn" type="button">Редактировать</button>
-        <button class="action-item danger" id="deleteMsgBtn" type="button">Удалить</button>
+      <div class="action-menu" id="msgActions">
+        <button class="action-item" id="replyMsgBtn" type="button">Ответить</button>
+        <div id="ownerActions" style="display: none;">
+          <button class="action-item" id="editMsgBtn" type="button">Редактировать</button>
+          <button class="action-item danger" id="deleteMsgBtn" type="button">Удалить</button>
+        </div>
       </div>
     </div>
   </div>
@@ -646,6 +865,15 @@
     const roomInput = document.getElementById("roomInput");
     const joinBtn = document.getElementById("joinBtn");
     const logoutBtn = document.getElementById("logoutBtn");
+    const headerMenuBtn = document.getElementById("headerMenuBtn");
+    const headerMenu = document.getElementById("headerMenu");
+    const openSearchBtn = document.getElementById("openSearchBtn");
+    const searchBar = document.getElementById("searchBar");
+    const searchInput = document.getElementById("searchInput");
+    const searchCount = document.getElementById("searchCount");
+    const searchPrevBtn = document.getElementById("searchPrevBtn");
+    const searchNextBtn = document.getElementById("searchNextBtn");
+    const closeSearchBtn = document.getElementById("closeSearchBtn");
     const messagesEl = document.getElementById("messages");
     const msgForm = document.getElementById("msgForm");
     const msgInput = document.getElementById("msgInput");
@@ -655,6 +883,10 @@
     const photoBar = document.getElementById("photoBar");
     const photoPreview = document.getElementById("photoPreview");
     const cancelPhotoBtn = document.getElementById("cancelPhotoBtn");
+    const replyBar = document.getElementById("replyBar");
+    const replyLabel = document.getElementById("replyLabel");
+    const replyPreview = document.getElementById("replyPreview");
+    const cancelReplyBtn = document.getElementById("cancelReplyBtn");
     const peerNameEl = document.getElementById("peerName");
     const peerAvatarEl = document.getElementById("peerAvatar");
     const peerStatusEl = document.getElementById("peerStatus");
@@ -665,6 +897,7 @@
     const actionOverlay = document.getElementById("actionOverlay");
     const reactionPicker = document.getElementById("reactionPicker");
     const ownerActions = document.getElementById("ownerActions");
+    const replyMsgBtn = document.getElementById("replyMsgBtn");
     const editMsgBtn = document.getElementById("editMsgBtn");
     const deleteMsgBtn = document.getElementById("deleteMsgBtn");
     const editBar = document.getElementById("editBar");
@@ -705,15 +938,112 @@
     });
 
     msgInput.addEventListener("focus", () => {
+      headerMenu.classList.remove("open");
+      headerMenuBtn.classList.remove("active");
       if (emojiPanel.classList.contains("open")) {
         emojiPanel.classList.remove("open");
         emojiToggleBtn.classList.remove("active");
       }
     });
 
+    /* Меню в правом верхнем углу */
+    headerMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = headerMenu.classList.toggle("open");
+      headerMenuBtn.classList.toggle("active", isOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!headerMenu.contains(e.target) && e.target !== headerMenuBtn) {
+        headerMenu.classList.remove("open");
+        headerMenuBtn.classList.remove("active");
+      }
+    });
+
+    /* Поиск по чату */
+    let searchMatches = [];
+    let searchIdx = -1;
+
+    function applySearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      const rows = Array.from(messagesEl.querySelectorAll(".msg-row"));
+      searchMatches = [];
+
+      rows.forEach((row) => {
+        const msgId = row.id.replace("row-", "");
+        const bubble = row.querySelector(".msg");
+        if (bubble) bubble.classList.remove("highlight-match");
+        const meta = messageStore[msgId];
+        const text = (meta && meta.text ? meta.text : "").toLowerCase();
+
+        if (!q) {
+          row.classList.remove("hidden-search");
+          return;
+        }
+        if (text.includes(q)) {
+          row.classList.remove("hidden-search");
+          searchMatches.push(msgId);
+        } else {
+          row.classList.add("hidden-search");
+        }
+      });
+
+      if (!q) {
+        searchIdx = -1;
+        searchCount.textContent = "0/0";
+        return;
+      }
+
+      if (searchMatches.length > 0) {
+        searchIdx = searchMatches.length - 1;
+        focusSearchMatch();
+      } else {
+        searchIdx = -1;
+        searchCount.textContent = "0/0";
+      }
+    }
+
+    function focusSearchMatch() {
+      if (!searchMatches.length || searchIdx < 0) return;
+      messagesEl.querySelectorAll(".msg.highlight-match").forEach((el) => el.classList.remove("highlight-match"));
+      const msgId = searchMatches[searchIdx];
+      const row = document.getElementById("row-" + msgId);
+      const bubble = row && row.querySelector(".msg");
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (bubble) bubble.classList.add("highlight-match");
+      searchCount.textContent = `${searchIdx + 1}/${searchMatches.length}`;
+    }
+
+    openSearchBtn.addEventListener("click", () => {
+      headerMenu.classList.remove("open");
+      headerMenuBtn.classList.remove("active");
+      searchBar.classList.add("open");
+      searchInput.focus();
+      applySearch();
+    });
+
+    closeSearchBtn.addEventListener("click", () => {
+      searchBar.classList.remove("open");
+      searchInput.value = "";
+      applySearch();
+    });
+
+    searchInput.addEventListener("input", applySearch);
+    searchPrevBtn.addEventListener("click", () => {
+      if (!searchMatches.length) return;
+      searchIdx = (searchIdx - 1 + searchMatches.length) % searchMatches.length;
+      focusSearchMatch();
+    });
+    searchNextBtn.addEventListener("click", () => {
+      if (!searchMatches.length) return;
+      searchIdx = (searchIdx + 1) % searchMatches.length;
+      focusSearchMatch();
+    });
+
     let pendingPhotoData = null;
     let activeMsgMeta = null;
     let editingMsgId = null;
+    let replyingToMeta = null;
 
     function clearSelection() {
       const sel = window.getSelection ? window.getSelection() : null;
@@ -838,7 +1168,36 @@
 
     actionOverlay.addEventListener("contextmenu", (e) => e.preventDefault());
 
+    function startReply(msgMeta) {
+      replyingToMeta = {
+        id: msgMeta.id,
+        senderName: msgMeta.senderName || "Собеседник",
+        text: msgMeta.text || "",
+        hasImage: Boolean(msgMeta.hasImage)
+      };
+      replyLabel.textContent = `Ответ ${replyingToMeta.senderName}`;
+      replyPreview.textContent = replyingToMeta.text || (replyingToMeta.hasImage ? "Фото" : "");
+      replyBar.classList.add("open");
+      msgInput.focus();
+    }
+
+    function cancelReply() {
+      replyingToMeta = null;
+      replyBar.classList.remove("open");
+      replyPreview.textContent = "";
+    }
+
+    cancelReplyBtn.addEventListener("click", cancelReply);
+
+    replyMsgBtn.addEventListener("click", () => {
+      if (!activeMsgMeta) return;
+      const target = activeMsgMeta;
+      closeActionOverlay();
+      startReply(target);
+    });
+
     function startEditing(msgMeta) {
+      cancelReply();
       editingMsgId = msgMeta.id;
       editPreview.textContent = msgMeta.text || "подпись к фото";
       editBar.classList.add("open");
@@ -869,6 +1228,7 @@
       const msgId = activeMsgMeta.id;
       closeActionOverlay();
       if (editingMsgId === msgId) cancelEditing();
+      if (replyingToMeta && replyingToMeta.id === msgId) cancelReply();
       await remove(ref(db, `rooms/${myRoom}/messages/${msgId}`));
     });
 
@@ -886,6 +1246,7 @@
     let typingTimeout = null;
     let peerIsTyping = false;
     let lastPeerData = null;
+    let peerReadAt = 0;
 
     if (myName) {
       nameInput.value = myName;
@@ -940,6 +1301,37 @@
       }
     }
 
+    function renderReceiptTicks(metaEl, msgTs) {
+      if (!metaEl) return;
+      const ticksEl = metaEl.querySelector(".receipt-ticks");
+      if (!ticksEl) return;
+
+      const tsNum = typeof msgTs === "number" ? msgTs : 0;
+      if (peerReadAt && tsNum && peerReadAt >= tsNum) {
+        ticksEl.textContent = "✓✓";
+        ticksEl.classList.add("read");
+      } else if (lastPeerData) {
+        ticksEl.textContent = "✓✓";
+        ticksEl.classList.remove("read");
+      } else {
+        ticksEl.textContent = "✓";
+        ticksEl.classList.remove("read");
+      }
+    }
+
+    function refreshAllReceipts() {
+      Object.entries(messageStore).forEach(([msgId, meta]) => {
+        if (!meta.isMine) return;
+        const metaEl = document.getElementById("meta-" + msgId);
+        renderReceiptTicks(metaEl, meta.ts);
+      });
+    }
+
+    function markRoomRead() {
+      if (document.visibilityState === "hidden") return;
+      set(ref(db, `rooms/${myRoom}/readAt/${myId}`), Date.now());
+    }
+
     function sendTypingSignal() {
       const myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
       set(myTypingRef, true);
@@ -976,16 +1368,59 @@
       });
     }
 
+    function buildReplyQuoteElement(replyTo) {
+      const quote = document.createElement("div");
+      quote.className = "reply-quote";
+      const author = document.createElement("div");
+      author.className = "reply-quote-author";
+      author.textContent = replyTo.senderName || "Собеседник";
+      const body = document.createElement("div");
+      body.className = "reply-quote-text";
+      body.textContent = replyTo.text || (replyTo.hasImage ? "Фото" : "");
+      quote.appendChild(author);
+      quote.appendChild(body);
+      quote.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const targetRow = document.getElementById("row-" + replyTo.id);
+        if (!targetRow) return;
+        targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+        const bubble = targetRow.querySelector(".msg");
+        if (bubble) {
+          bubble.classList.add("highlight-match");
+          setTimeout(() => bubble.classList.remove("highlight-match"), 1200);
+        }
+      });
+      return quote;
+    }
+
     function updateMessageBubble(msgId, m) {
       const isMine = m.senderId === myId;
-      messageStore[msgId] = { id: msgId, text: m.text || "", isMine };
+      const tsVal = typeof m.ts === "number" ? m.ts : 0;
+      messageStore[msgId] = {
+        id: msgId,
+        text: m.text || "",
+        senderName: m.senderName || (isMine ? myName : "Собеседник"),
+        hasImage: Boolean(m.imageData),
+        ts: tsVal,
+        isMine
+      };
 
       const textEl = document.getElementById("text-" + msgId);
       const metaEl = document.getElementById("meta-" + msgId);
       if (textEl) textEl.textContent = m.text || "";
       if (metaEl) {
         const editedMark = m.edited ? "ред. " : "";
-        metaEl.textContent = `${editedMark}${formatTime(m.ts)}`.trim();
+        const timeText = document.createElement("span");
+        timeText.textContent = `${editedMark}${formatTime(m.ts)}`.trim();
+        metaEl.innerHTML = "";
+        metaEl.appendChild(timeText);
+
+        if (isMine) {
+          const ticks = document.createElement("span");
+          ticks.className = "receipt-ticks";
+          metaEl.appendChild(ticks);
+          renderReceiptTicks(metaEl, tsVal);
+        }
       }
       renderReactionsBar(msgId, m.reactions);
     }
@@ -995,6 +1430,7 @@
       appScreen.style.display = "flex";
       messagesEl.innerHTML = "";
       cancelEditing();
+      cancelReply();
       clearPendingPhoto();
 
       const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`);
@@ -1014,8 +1450,11 @@
             online: true,
             lastSeen: serverTimestamp()
           });
+          markRoomRead();
         }
       });
+
+      document.addEventListener("visibilitychange", markRoomRead);
 
       const usersRef = ref(db, `rooms/${myRoom}/users`);
       onValue(usersRef, (snap) => {
@@ -1023,6 +1462,15 @@
         const otherEntry = Object.entries(users).find(([id]) => id !== myId);
         lastPeerData = otherEntry ? otherEntry[1] : null;
         updatePeerStatusUI();
+        refreshAllReceipts();
+      });
+
+      const readAtRef = ref(db, `rooms/${myRoom}/readAt`);
+      onValue(readAtRef, (snap) => {
+        const reads = snap.val() || {};
+        const otherRead = Object.entries(reads).find(([id]) => id !== myId);
+        peerReadAt = otherRead ? Number(otherRead[1] || 0) : 0;
+        refreshAllReceipts();
       });
 
       const typingRef = ref(db, `rooms/${myRoom}/typing`);
@@ -1064,6 +1512,10 @@
           div.appendChild(author);
         }
 
+        if (m.replyTo) {
+          div.appendChild(buildReplyQuoteElement(m.replyTo));
+        }
+
         if (m.imageData) {
           const img = document.createElement("img");
           img.className = "msg-photo";
@@ -1081,8 +1533,6 @@
         const meta = document.createElement("div");
         meta.className = "msg-meta";
         meta.id = "meta-" + msgId;
-        const editedMark = m.edited ? "ред. " : "";
-        meta.textContent = `${editedMark}${formatTime(m.ts)}`.trim();
         div.appendChild(meta);
 
         let pressTimer = null;
@@ -1122,6 +1572,11 @@
 
         updateMessageBubble(msgId, m);
         messagesEl.scrollTop = messagesEl.scrollHeight;
+
+        if (!isMine) markRoomRead();
+        if (searchBar.classList.contains("open") && searchInput.value.trim()) {
+          applySearch();
+        }
       });
 
       onChildChanged(msgsRef, (snap) => {
@@ -1135,6 +1590,7 @@
         delete messageStore[msgId];
         delete messageReactionsMap[msgId];
         if (editingMsgId === msgId) cancelEditing();
+        if (replyingToMeta && replyingToMeta.id === msgId) cancelReply();
         const row = document.getElementById("row-" + msgId);
         if (row) row.remove();
       });
@@ -1161,8 +1617,11 @@
           text,
           senderId: myId,
           senderName: myName,
-          ts: serverTimestamp()
+          ts: Date.now()
         };
+        if (replyingToMeta) {
+          payload.replyTo = replyingToMeta;
+        }
         if (pendingPhotoData) {
           payload.type = "image";
           payload.imageData = pendingPhotoData;
@@ -1171,6 +1630,7 @@
         }
 
         msgInput.value = "";
+        cancelReply();
         clearPendingPhoto();
         const listRef = ref(db, `rooms/${myRoom}/messages`);
         await push(listRef, payload);
