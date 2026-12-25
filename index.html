@@ -12,12 +12,13 @@
       --surface: #14161F;
       --surface-glass: rgba(20, 22, 31, 0.78);
       --border: rgba(255, 255, 255, 0.08);
-      --accent: #2EE5B5;
-      --accent-dark: #19B890;
+      --accent: #2B7FFF;
+      --accent-glow: #38D6FF;
+      --accent-dark: #1652C7;
       --text: #F2F5F9;
       --muted: #8A93A6;
       --danger: #FF5C77;
-      --my-bubble: linear-gradient(135deg, #2EE5B5 0%, #17B69B 100%);
+      --my-bubble: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%);
       --other-bubble: #1C1F2B;
     }
 
@@ -31,7 +32,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(46, 229, 181, 0.08), transparent 40%), var(--bg);
+      background: radial-gradient(circle at top right, rgba(43, 127, 255, 0.14), transparent 45%), var(--bg);
       color: var(--text);
       height: 100dvh;
       overflow: hidden;
@@ -47,7 +48,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at 20% 20%, rgba(46, 229, 181, 0.14), transparent 45%), var(--bg);
+      background: radial-gradient(circle at 20% 20%, rgba(56, 214, 255, 0.16), transparent 45%), var(--bg);
       z-index: 10;
     }
 
@@ -61,7 +62,7 @@
       border-radius: 24px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     .brand {
@@ -69,7 +70,7 @@
       font-weight: 800;
       letter-spacing: -0.5px;
       margin-bottom: 6px;
-      background: linear-gradient(90deg, #FFFFFF, var(--accent));
+      background: linear-gradient(90deg, #FFFFFF, var(--accent-glow));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -90,24 +91,25 @@
       font-size: 15px;
       outline: none;
       margin-bottom: 12px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input:focus {
-      border-color: var(--accent);
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 0 3px rgba(43, 127, 255, 0.18);
     }
 
     .btn {
       width: 100%;
       background: var(--my-bubble);
-      color: #071310;
+      color: #050B18;
       border: none;
       border-radius: 14px;
       padding: 14px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
+      transition: transform 0.1s;
     }
 
     .btn:active {
@@ -147,13 +149,13 @@
       width: 42px;
       height: 42px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #1E2436, #2B334B);
-      border: 1px solid rgba(46, 229, 181, 0.3);
+      background: linear-gradient(135deg, #162238, #1E355C);
+      border: 1px solid rgba(56, 214, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-glow);
       font-size: 17px;
       position: relative;
       flex-shrink: 0;
@@ -171,8 +173,8 @@
     }
 
     .dot.online {
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      background: var(--accent-glow);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .peer-name {
@@ -188,7 +190,7 @@
     }
 
     .peer-status.typing {
-      color: var(--accent);
+      color: var(--accent-glow);
       font-weight: 500;
     }
 
@@ -247,9 +249,10 @@
 
     .msg.mine {
       background: var(--my-bubble);
-      color: #061511;
+      color: #050B18;
       border-bottom-right-radius: 4px;
       font-weight: 500;
+      box-shadow: 0 4px 18px rgba(43, 127, 255, 0.25);
     }
 
     .msg.other {
@@ -259,23 +262,33 @@
       border-bottom-left-radius: 4px;
     }
 
+    .msg-photo {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+
     .msg-meta {
       display: flex;
       justify-content: flex-end;
       gap: 5px;
       font-size: 10px;
       margin-top: 4px;
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     .msg-author {
       font-size: 11px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-glow);
       margin-bottom: 2px;
     }
 
-    /* Плашки реакций под сообщением */
+    /* Плашки реакций */
     .reactions-bar {
       display: flex;
       flex-wrap: wrap;
@@ -298,16 +311,16 @@
     }
 
     .reaction-pill.mine-reaction {
-      border-color: rgba(46, 229, 181, 0.55);
-      background: rgba(46, 229, 181, 0.14);
+      border-color: rgba(56, 214, 255, 0.65);
+      background: rgba(43, 127, 255, 0.2);
     }
 
-    /* Компактный поповер реакций и действий */
+    /* Компактное меню реакций и действий */
     #actionOverlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.35);
       z-index: 30;
       align-items: center;
       justify-content: center;
@@ -339,7 +352,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
     }
 
     .action-menu {
@@ -348,7 +361,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
     }
 
     .action-item {
@@ -388,9 +401,9 @@
       border: none;
       font-size: 24px;
       cursor: pointer;
-      transition: transform 0.12s;
       line-height: 1;
       padding: 2px;
+      transition: transform 0.12s;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -399,8 +412,8 @@
       transform: scale(1.22);
     }
 
-    /* Баннер редактирования */
-    #editBar {
+    /* Баннеры редактирования и фото */
+    #editBar, #photoBar {
       display: none;
       background: #14161F;
       border-top: 1px solid var(--border);
@@ -411,17 +424,17 @@
       font-size: 13px;
     }
 
-    #editBar.open {
+    #editBar.open, #photoBar.open {
       display: flex;
     }
 
-    .edit-label {
-      color: var(--accent);
+    .bar-label {
+      color: var(--accent-glow);
       font-weight: 600;
       white-space: nowrap;
     }
 
-    .edit-preview {
+    .bar-preview {
       color: var(--muted);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -429,7 +442,7 @@
       flex: 1;
     }
 
-    #cancelEditBtn {
+    .bar-cancel {
       background: none;
       border: none;
       color: var(--muted);
@@ -484,14 +497,14 @@
       gap: 8px;
     }
 
-    #emojiToggleBtn {
+    .icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 50%;
       background: #0D0F16;
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 20px;
+      font-size: 19px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -500,13 +513,13 @@
       transition: border-color 0.2s, background 0.2s, transform 0.1s;
     }
 
-    #emojiToggleBtn:active {
+    .icon-btn:active {
       transform: scale(0.95);
     }
 
-    #emojiToggleBtn.active {
-      border-color: var(--accent);
-      background: rgba(46, 229, 181, 0.14);
+    .icon-btn.active {
+      border-color: var(--accent-glow);
+      background: rgba(43, 127, 255, 0.2);
     }
 
     #msgInput {
@@ -518,10 +531,12 @@
       color: var(--text);
       font-size: 15px;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     #msgInput:focus {
-      border-color: var(--accent);
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 0 3px rgba(43, 127, 255, 0.16);
     }
 
     #sendBtn {
@@ -530,7 +545,7 @@
       border-radius: 50%;
       background: var(--my-bubble);
       border: none;
-      color: #061511;
+      color: #050B18;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -538,12 +553,12 @@
       flex-shrink: 0;
       font-weight: 800;
       font-size: 18px;
+      box-shadow: 0 4px 16px rgba(43, 127, 255, 0.35);
     }
   </style>
 </head>
 <body>
 
-  <!-- Экран входа -->
   <div id="loginScreen">
     <div class="login-card">
       <div class="brand">Beyllid</div>
@@ -554,7 +569,6 @@
     </div>
   </div>
 
-  <!-- Основной чат -->
   <div id="appScreen">
     <header>
       <div class="peer-info">
@@ -572,26 +586,31 @@
 
     <div id="messages"></div>
 
-    <!-- Панель эмодзи -->
     <div id="emojiPanel">
       <div class="emoji-grid" id="emojiGrid"></div>
     </div>
 
-    <!-- Строка редактирования -->
+    <div id="photoBar">
+      <span class="bar-label">Фото</span>
+      <span class="bar-preview" id="photoPreview">выбрано</span>
+      <button class="bar-cancel" id="cancelPhotoBtn" type="button">✕</button>
+    </div>
+
     <div id="editBar">
-      <span class="edit-label">Редактирование</span>
-      <span class="edit-preview" id="editPreview"></span>
-      <button id="cancelEditBtn" type="button" aria-label="Отменить редактирование">✕</button>
+      <span class="bar-label">Редактирование</span>
+      <span class="bar-preview" id="editPreview"></span>
+      <button class="bar-cancel" id="cancelEditBtn" type="button">✕</button>
     </div>
 
     <form class="composer" id="msgForm">
-      <button id="emojiToggleBtn" type="button" aria-label="Смайлики">🖤</button>
+      <button id="emojiToggleBtn" class="icon-btn" type="button" aria-label="Смайлики">🖤</button>
+      <button id="attachBtn" class="icon-btn" type="button" aria-label="Прикрепить фото">📎</button>
+      <input id="photoInput" type="file" accept="image/*" hidden />
       <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" />
       <button id="sendBtn" type="submit">➤</button>
     </form>
   </div>
 
-  <!-- Компактное меню реакций и действий -->
   <div id="actionOverlay">
     <div class="action-sheet">
       <div class="reaction-picker" id="reactionPicker"></div>
@@ -631,6 +650,11 @@
     const msgForm = document.getElementById("msgForm");
     const msgInput = document.getElementById("msgInput");
     const sendBtn = document.getElementById("sendBtn");
+    const attachBtn = document.getElementById("attachBtn");
+    const photoInput = document.getElementById("photoInput");
+    const photoBar = document.getElementById("photoBar");
+    const photoPreview = document.getElementById("photoPreview");
+    const cancelPhotoBtn = document.getElementById("cancelPhotoBtn");
     const peerNameEl = document.getElementById("peerName");
     const peerAvatarEl = document.getElementById("peerAvatar");
     const peerStatusEl = document.getElementById("peerStatus");
@@ -687,6 +711,7 @@
       }
     });
 
+    let pendingPhotoData = null;
     let activeMsgMeta = null;
     let editingMsgId = null;
 
@@ -694,6 +719,90 @@
       const sel = window.getSelection ? window.getSelection() : null;
       if (sel && sel.removeAllRanges) sel.removeAllRanges();
     }
+
+    function estimateBase64Bytes(dataUrl) {
+      const base64 = (dataUrl || "").split(",")[1] || "";
+      return Math.floor((base64.length * 3) / 4);
+    }
+
+    function compressImageSmart(file, { maxBytes = 220 * 1024, startSide = 960, minSide = 520 } = {}) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let side = startSide;
+            let quality = 0.72;
+            let bestDataUrl = "";
+
+            for (let step = 0; step < 6; step++) {
+              let { width, height } = img;
+              if (width > side || height > side) {
+                if (width >= height) {
+                  height = Math.round((height * side) / width);
+                  width = side;
+                } else {
+                  width = Math.round((width * side) / height);
+                  height = side;
+                }
+              }
+
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+
+              bestDataUrl = canvas.toDataURL("image/jpeg", quality);
+              if (estimateBase64Bytes(bestDataUrl) <= maxBytes) break;
+
+              if (quality > 0.48) {
+                quality = Number((quality - 0.12).toFixed(2));
+              } else if (side > minSide) {
+                side = Math.max(minSide, Math.round(side * 0.78));
+                quality = 0.65;
+              } else {
+                break;
+              }
+            }
+
+            resolve({
+              dataUrl: bestDataUrl,
+              bytes: estimateBase64Bytes(bestDataUrl)
+            });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    attachBtn.addEventListener("click", () => photoInput.click());
+
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      try {
+        const { dataUrl, bytes } = await compressImageSmart(file);
+        pendingPhotoData = dataUrl;
+        const kb = Math.round(bytes / 1024);
+        photoPreview.textContent = `${file.name || "фото"} · ~${kb} КБ`;
+        photoBar.classList.add("open");
+      } catch {
+        alert("Не удалось сжать фото");
+      }
+      photoInput.value = "";
+    });
+
+    function clearPendingPhoto() {
+      pendingPhotoData = null;
+      photoBar.classList.remove("open");
+      photoPreview.textContent = "выбрано";
+    }
+
+    cancelPhotoBtn.addEventListener("click", clearPendingPhoto);
 
     QUICK_REACTIONS.forEach((emo) => {
       const btn = document.createElement("button");
@@ -731,9 +840,9 @@
 
     function startEditing(msgMeta) {
       editingMsgId = msgMeta.id;
-      editPreview.textContent = msgMeta.text;
+      editPreview.textContent = msgMeta.text || "подпись к фото";
       editBar.classList.add("open");
-      msgInput.value = msgMeta.text;
+      msgInput.value = msgMeta.text || "";
       sendBtn.textContent = "✓";
       msgInput.focus();
     }
@@ -886,6 +995,7 @@
       appScreen.style.display = "flex";
       messagesEl.innerHTML = "";
       cancelEditing();
+      clearPendingPhoto();
 
       const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`);
       const myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
@@ -952,6 +1062,15 @@
           author.className = "msg-author";
           author.textContent = m.senderName || "Собеседник";
           div.appendChild(author);
+        }
+
+        if (m.imageData) {
+          const img = document.createElement("img");
+          img.className = "msg-photo";
+          img.src = m.imageData;
+          img.alt = "Фото";
+          img.draggable = false;
+          div.appendChild(img);
         }
 
         const text = document.createElement("div");
@@ -1023,7 +1142,7 @@
       msgForm.onsubmit = async (e) => {
         e.preventDefault();
         const text = msgInput.value.trim();
-        if (!text) return;
+        if (!text && !pendingPhotoData) return;
 
         clearTimeout(typingTimeout);
         set(myTypingRef, false);
@@ -1038,14 +1157,23 @@
           return;
         }
 
-        msgInput.value = "";
-        const listRef = ref(db, `rooms/${myRoom}/messages`);
-        await push(listRef, {
+        const payload = {
           text,
           senderId: myId,
           senderName: myName,
           ts: serverTimestamp()
-        });
+        };
+        if (pendingPhotoData) {
+          payload.type = "image";
+          payload.imageData = pendingPhotoData;
+        } else {
+          payload.type = "text";
+        }
+
+        msgInput.value = "";
+        clearPendingPhoto();
+        const listRef = ref(db, `rooms/${myRoom}/messages`);
+        await push(listRef, payload);
       };
     }
   </script>
