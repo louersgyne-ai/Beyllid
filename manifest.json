@@ -1,0 +1,18 @@
+{
+  "name": "Beyllid",
+  "short_name": "Beyllid",
+  "description": "Приватный мессенджер Beyllid",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090A0F",
+  "theme_color": "#090A0F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/512/090A0F/2EE5B5.png?text=B",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
