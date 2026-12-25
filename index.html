@@ -16,6 +16,7 @@
       --accent-dark: #19B890;
       --text: #F2F5F9;
       --muted: #8A93A6;
+      --danger: #FF5C77;
       --my-bubble: linear-gradient(135deg, #2EE5B5 0%, #17B69B 100%);
       --other-bubble: #1C1F2B;
     }
@@ -259,9 +260,10 @@
     .msg-meta {
       display: flex;
       justify-content: flex-end;
+      gap: 5px;
       font-size: 10px;
       margin-top: 4px;
-      opacity: 0.7;
+      opacity: 0.72;
     }
 
     .msg-author {
@@ -296,20 +298,29 @@
       background: rgba(46, 229, 181, 0.14);
     }
 
-    /* Всплывающее меню реакций */
-    #reactionOverlay {
+    /* Оверлей реакций и действий */
+    #actionOverlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.55);
       z-index: 30;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    #reactionOverlay.open {
+    #actionOverlay.open {
       display: flex;
+    }
+
+    .action-sheet {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: popIn 0.14s ease-out;
     }
 
     .reaction-picker {
@@ -318,13 +329,41 @@
       border-radius: 28px;
       padding: 10px 14px;
       display: flex;
-      gap: 10px;
+      justify-content: space-between;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-      animation: popIn 0.14s ease-out;
+    }
+
+    .action-menu {
+      background: #14161F;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .action-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .action-item:last-child {
+      border-bottom: none;
+    }
+
+    .action-item.danger {
+      color: var(--danger);
     }
 
     @keyframes popIn {
-      from { transform: scale(0.85); opacity: 0; }
+      from { transform: scale(0.88); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
@@ -339,6 +378,45 @@
 
     .react-btn:active {
       transform: scale(1.25);
+    }
+
+    /* Баннер редактирования */
+    #editBar {
+      display: none;
+      background: #14161F;
+      border-top: 1px solid var(--border);
+      padding: 8px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    #editBar.open {
+      display: flex;
+    }
+
+    .edit-label {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .edit-preview {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    #cancelEditBtn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
     }
 
     /* Панель эмодзи */
@@ -480,6 +558,13 @@
       <div class="emoji-grid" id="emojiGrid"></div>
     </div>
 
+    <!-- Строка редактирования -->
+    <div id="editBar">
+      <span class="edit-label">Редактирование</span>
+      <span class="edit-preview" id="editPreview"></span>
+      <button id="cancelEditBtn" type="button" aria-label="Отменить редактирование">✕</button>
+    </div>
+
     <form class="composer" id="msgForm">
       <button id="emojiToggleBtn" type="button" aria-label="Смайлики">🖤</button>
       <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" />
@@ -487,15 +572,21 @@
     </form>
   </div>
 
-  <!-- Всплывающее меню реакций -->
-  <div id="reactionOverlay">
-    <div class="reaction-picker" id="reactionPicker"></div>
+  <!-- Меню реакций и действий -->
+  <div id="actionOverlay">
+    <div class="action-sheet">
+      <div class="reaction-picker" id="reactionPicker"></div>
+      <div class="action-menu" id="ownerActions" style="display: none;">
+        <button class="action-item" id="editMsgBtn" type="button">✏️ Редактировать</button>
+        <button class="action-item danger" id="deleteMsgBtn" type="button">🗑 Удалить</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getDatabase, ref, push, onChildAdded, onChildChanged, onValue, set, remove, onDisconnect, serverTimestamp, query, limitToLast
+      getDatabase, ref, push, onChildAdded, onChildChanged, onChildRemoved, onValue, set, update, remove, onDisconnect, serverTimestamp, query, limitToLast
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -520,6 +611,7 @@
     const messagesEl = document.getElementById("messages");
     const msgForm = document.getElementById("msgForm");
     const msgInput = document.getElementById("msgInput");
+    const sendBtn = document.getElementById("sendBtn");
     const peerNameEl = document.getElementById("peerName");
     const peerAvatarEl = document.getElementById("peerAvatar");
     const peerStatusEl = document.getElementById("peerStatus");
@@ -527,8 +619,14 @@
     const emojiToggleBtn = document.getElementById("emojiToggleBtn");
     const emojiPanel = document.getElementById("emojiPanel");
     const emojiGrid = document.getElementById("emojiGrid");
-    const reactionOverlay = document.getElementById("reactionOverlay");
+    const actionOverlay = document.getElementById("actionOverlay");
     const reactionPicker = document.getElementById("reactionPicker");
+    const ownerActions = document.getElementById("ownerActions");
+    const editMsgBtn = document.getElementById("editMsgBtn");
+    const deleteMsgBtn = document.getElementById("deleteMsgBtn");
+    const editBar = document.getElementById("editBar");
+    const editPreview = document.getElementById("editPreview");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
 
     const EMOJIS = [
       "😂", "😊", "🥰", "😍", "😘", "😉", "😎", "🤩",
@@ -540,7 +638,6 @@
     ];
     const QUICK_REACTIONS = ["❤️", "😂", "😮", "😢", "🔥", "👍"];
 
-    // Заполняем панель эмодзи
     EMOJIS.forEach((emo) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -571,35 +668,70 @@
       }
     });
 
-    let activeMsgIdForReaction = null;
+    let activeMsgMeta = null;
+    let editingMsgId = null;
 
-    // Заполняем быстрые реакции
     QUICK_REACTIONS.forEach((emo) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "react-btn";
       btn.textContent = emo;
       btn.addEventListener("click", async () => {
-        if (activeMsgIdForReaction) {
-          await toggleReaction(activeMsgIdForReaction, emo);
+        if (activeMsgMeta) {
+          await toggleReaction(activeMsgMeta.id, emo);
         }
-        closeReactionPicker();
+        closeActionOverlay();
       });
       reactionPicker.appendChild(btn);
     });
 
-    function openReactionPicker(msgId) {
-      activeMsgIdForReaction = msgId;
-      reactionOverlay.classList.add("open");
+    function openActionOverlay(msgMeta) {
+      activeMsgMeta = msgMeta;
+      ownerActions.style.display = msgMeta.isMine ? "block" : "none";
+      actionOverlay.classList.add("open");
     }
 
-    function closeReactionPicker() {
-      activeMsgIdForReaction = null;
-      reactionOverlay.classList.remove("open");
+    function closeActionOverlay() {
+      activeMsgMeta = null;
+      actionOverlay.classList.remove("open");
     }
 
-    reactionOverlay.addEventListener("click", (e) => {
-      if (e.target === reactionOverlay) closeReactionPicker();
+    actionOverlay.addEventListener("click", (e) => {
+      if (e.target === actionOverlay) closeActionOverlay();
+    });
+
+    function startEditing(msgMeta) {
+      editingMsgId = msgMeta.id;
+      editPreview.textContent = msgMeta.text;
+      editBar.classList.add("open");
+      msgInput.value = msgMeta.text;
+      sendBtn.textContent = "✓";
+      msgInput.focus();
+    }
+
+    function cancelEditing() {
+      editingMsgId = null;
+      editBar.classList.remove("open");
+      editPreview.textContent = "";
+      msgInput.value = "";
+      sendBtn.textContent = "➤";
+    }
+
+    cancelEditBtn.addEventListener("click", cancelEditing);
+
+    editMsgBtn.addEventListener("click", () => {
+      if (!activeMsgMeta || !activeMsgMeta.isMine) return;
+      const target = activeMsgMeta;
+      closeActionOverlay();
+      startEditing(target);
+    });
+
+    deleteMsgBtn.addEventListener("click", async () => {
+      if (!activeMsgMeta || !activeMsgMeta.isMine) return;
+      const msgId = activeMsgMeta.id;
+      closeActionOverlay();
+      if (editingMsgId === msgId) cancelEditing();
+      await remove(ref(db, `rooms/${myRoom}/messages/${msgId}`));
     });
 
     let myName = localStorage.getItem("beyllid_name") || "";
@@ -612,6 +744,7 @@
     }
 
     const messageReactionsMap = {};
+    const messageStore = {};
     let typingTimeout = null;
     let peerIsTyping = false;
     let lastPeerData = null;
@@ -695,8 +828,7 @@
       bar.innerHTML = "";
       if (!reactionsObj) return;
 
-      const entries = Object.entries(reactionsObj);
-      entries.forEach(([uid, emo]) => {
+      Object.entries(reactionsObj).forEach(([uid, emo]) => {
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : "");
@@ -706,12 +838,26 @@
       });
     }
 
+    function updateMessageBubble(msgId, m) {
+      const isMine = m.senderId === myId;
+      messageStore[msgId] = { id: msgId, text: m.text || "", isMine };
+
+      const textEl = document.getElementById("text-" + msgId);
+      const metaEl = document.getElementById("meta-" + msgId);
+      if (textEl) textEl.textContent = m.text || "";
+      if (metaEl) {
+        const editedMark = m.edited ? "ред. " : "";
+        metaEl.textContent = `${editedMark}${formatTime(m.ts)}`.trim();
+      }
+      renderReactionsBar(msgId, m.reactions);
+    }
+
     function startChat() {
       loginScreen.style.display = "none";
       appScreen.style.display = "flex";
       messagesEl.innerHTML = "";
+      cancelEditing();
 
-      // Онлайн-статус
       const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`);
       const myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
       const connectedRef = ref(db, ".info/connected");
@@ -732,7 +878,6 @@
         }
       });
 
-      // Слушаем статус собеседника
       const usersRef = ref(db, `rooms/${myRoom}/users`);
       onValue(usersRef, (snap) => {
         const users = snap.val() || {};
@@ -741,7 +886,6 @@
         updatePeerStatusUI();
       });
 
-      // Слушаем статус «печатает...»
       const typingRef = ref(db, `rooms/${myRoom}/typing`);
       onValue(typingRef, (snap) => {
         const typers = snap.val() || {};
@@ -759,16 +903,17 @@
         }
       });
 
-      // Загрузка и прослушка сообщений
       const msgsRef = query(ref(db, `rooms/${myRoom}/messages`), limitToLast(100));
+
       onChildAdded(msgsRef, (snap) => {
         const m = snap.val();
         const msgId = snap.key;
-        if (!m) return;
+        if (!m || document.getElementById("row-" + msgId)) return;
         const isMine = m.senderId === myId;
 
         const row = document.createElement("div");
         row.className = "msg-row " + (isMine ? "mine" : "other");
+        row.id = "row-" + msgId;
 
         const div = document.createElement("div");
         div.className = "msg " + (isMine ? "mine" : "other");
@@ -781,22 +926,24 @@
         }
 
         const text = document.createElement("div");
-        text.textContent = m.text;
+        text.id = "text-" + msgId;
+        text.textContent = m.text || "";
         div.appendChild(text);
 
         const meta = document.createElement("div");
         meta.className = "msg-meta";
-        meta.textContent = formatTime(m.ts);
+        meta.id = "meta-" + msgId;
+        const editedMark = m.edited ? "ред. " : "";
+        meta.textContent = `${editedMark}${formatTime(m.ts)}`.trim();
         div.appendChild(meta);
 
-        // Долгое нажатие или двойной тап для реакций
         let pressTimer = null;
         div.addEventListener("touchstart", () => {
-          pressTimer = setTimeout(() => openReactionPicker(msgId), 420);
+          pressTimer = setTimeout(() => openActionOverlay(messageStore[msgId]), 420);
         }, { passive: true });
         div.addEventListener("touchend", () => clearTimeout(pressTimer));
         div.addEventListener("touchmove", () => clearTimeout(pressTimer));
-        div.addEventListener("dblclick", () => openReactionPicker(msgId));
+        div.addEventListener("dblclick", () => openActionOverlay(messageStore[msgId]));
 
         const reactsBar = document.createElement("div");
         reactsBar.className = "reactions-bar";
@@ -806,25 +953,44 @@
         row.appendChild(reactsBar);
         messagesEl.appendChild(row);
 
-        renderReactionsBar(msgId, m.reactions);
+        updateMessageBubble(msgId, m);
         messagesEl.scrollTop = messagesEl.scrollHeight;
       });
 
-      // Обновление реакций в реальном времени
       onChildChanged(msgsRef, (snap) => {
         const m = snap.val();
         if (!m) return;
-        renderReactionsBar(snap.key, m.reactions);
+        updateMessageBubble(snap.key, m);
       });
 
-      // Отправка
+      onChildRemoved(msgsRef, (snap) => {
+        const msgId = snap.key;
+        delete messageStore[msgId];
+        delete messageReactionsMap[msgId];
+        if (editingMsgId === msgId) cancelEditing();
+        const row = document.getElementById("row-" + msgId);
+        if (row) row.remove();
+      });
+
       msgForm.onsubmit = async (e) => {
         e.preventDefault();
         const text = msgInput.value.trim();
         if (!text) return;
-        msgInput.value = "";
+
         clearTimeout(typingTimeout);
         set(myTypingRef, false);
+
+        if (editingMsgId) {
+          const targetId = editingMsgId;
+          cancelEditing();
+          await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), {
+            text,
+            edited: true
+          });
+          return;
+        }
+
+        msgInput.value = "";
         const listRef = ref(db, `rooms/${myRoom}/messages`);
         await push(listRef, {
           text,
