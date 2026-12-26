@@ -10,7 +10,7 @@
     :root {
       --bg: #090A0F;
       --surface: #14161F;
-      --surface-glass: rgba(20, 22, 31, 0.82);
+      --surface-glass: rgba(14, 16, 24, 0.88);
       --border: rgba(255, 255, 255, 0.08);
       --accent: #2B7FFF;
       --accent-glow: #38D6FF;
@@ -18,8 +18,8 @@
       --text: #F2F5F9;
       --muted: #8A93A6;
       --danger: #FF5C77;
-      --my-bubble: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%);
-      --other-bubble: #1C1F2B;
+      --my-bubble-bg: #141824;
+      --other-bubble-bg: #1C1F2B;
     }
 
     * {
@@ -32,7 +32,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(43, 127, 255, 0.14), transparent 45%), var(--bg);
+      background: var(--bg);
       color: var(--text);
       height: 100dvh;
       overflow: hidden;
@@ -40,7 +40,6 @@
       flex-direction: column;
     }
 
-    /* Экран входа */
     #loginScreen {
       position: fixed;
       inset: 0;
@@ -49,7 +48,7 @@
       justify-content: center;
       padding: 20px;
       background: radial-gradient(circle at 20% 20%, rgba(56, 214, 255, 0.16), transparent 45%), var(--bg);
-      z-index: 10;
+      z-index: 50;
     }
 
     .login-card {
@@ -101,7 +100,7 @@
 
     .btn {
       width: 100%;
-      background: var(--my-bubble);
+      background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%);
       color: #050B18;
       border: none;
       border-radius: 14px;
@@ -116,7 +115,6 @@
       transform: scale(0.98);
     }
 
-    /* Основной чат */
     #appScreen {
       display: none;
       flex-direction: column;
@@ -218,7 +216,6 @@
       background: rgba(43, 127, 255, 0.18);
     }
 
-    /* Выпадающее меню в правом верхнем углу */
     #headerMenu {
       display: none;
       position: absolute;
@@ -272,7 +269,6 @@
       color: var(--danger);
     }
 
-    /* Панель поиска по чату */
     #searchBar {
       display: none;
       background: #11141D;
@@ -327,6 +323,12 @@
       flex-direction: column;
       gap: 14px;
       scroll-behavior: smooth;
+      background:
+        linear-gradient(to bottom, rgba(9, 10, 15, 0.62), rgba(9, 10, 15, 0.74)),
+        radial-gradient(circle at 50% 20%, rgba(43, 127, 255, 0.09), transparent 55%),
+        url('REF7950005.jpg');
+      background-size: auto, auto, 320px auto;
+      background-repeat: no-repeat, no-repeat, repeat;
     }
 
     .msg-row {
@@ -371,21 +373,20 @@
     }
 
     .msg.mine {
-      background: var(--my-bubble);
-      color: #050B18;
+      background: var(--my-bubble-bg);
+      color: var(--text);
       border-bottom-right-radius: 4px;
-      font-weight: 500;
-      box-shadow: 0 4px 18px rgba(43, 127, 255, 0.25);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 12px rgba(56, 214, 255, 0.45), inset 0 1px 3px rgba(255, 255, 255, 0.05);
     }
 
     .msg.other {
-      background: var(--other-bubble);
+      background: var(--other-bubble-bg);
       color: var(--text);
-      border: 1px solid var(--border);
       border-bottom-left-radius: 4px;
+      border: 1px solid var(--border);
     }
 
-    /* Цитата ответа внутри пузыря */
     .reply-quote {
       border-left: 3px solid currentColor;
       padding: 4px 8px;
@@ -398,14 +399,13 @@
     }
 
     .msg.mine .reply-quote {
-      background: rgba(5, 11, 24, 0.16);
-      color: #050B18;
+      background: rgba(255, 255, 255, 0.05);
+      border-left-color: var(--accent-glow);
     }
 
     .msg.other .reply-quote {
       background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border-left-color: var(--accent-glow);
+      border-left-color: var(--muted);
     }
 
     .reply-quote-author {
@@ -434,21 +434,32 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 10px;
       margin-top: 4px;
-      opacity: 0.82;
+      opacity: 0.72;
     }
 
     .receipt-ticks {
-      font-size: 11px;
-      letter-spacing: -1.5px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1;
     }
 
-    .receipt-ticks.read {
-      color: #FFFFFF;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+    .receipt-ticks svg {
+      width: 16px;
+      height: 11px;
+      display: block;
+    }
+
+    .receipt-ticks.sent svg path {
+      stroke: var(--muted);
+    }
+
+    .receipt-ticks.read svg path {
+      stroke: var(--accent-glow);
+      filter: drop-shadow(0 0 2px rgba(56, 214, 255, 0.6));
     }
 
     .msg-author {
@@ -458,7 +469,6 @@
       margin-bottom: 2px;
     }
 
-    /* Плашки реакций */
     .reactions-bar {
       display: flex;
       flex-wrap: wrap;
@@ -485,13 +495,12 @@
       background: rgba(43, 127, 255, 0.2);
     }
 
-    /* Компактное меню реакций и действий */
     #actionOverlay {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.35);
-      z-index: 30;
+      z-index: 40;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -582,7 +591,6 @@
       transform: scale(1.22);
     }
 
-    /* Баннеры ответа, редактирования и фото */
     #replyBar, #editBar, #photoBar {
       display: none;
       background: #14161F;
@@ -621,7 +629,6 @@
       padding: 0 4px;
     }
 
-    /* Панель эмодзи */
     #emojiPanel {
       display: none;
       background: var(--surface);
@@ -656,7 +663,6 @@
       transform: scale(1.15);
     }
 
-    /* Адаптивная строка ввода */
     .composer {
       background: var(--surface-glass);
       backdrop-filter: blur(16px);
@@ -678,13 +684,12 @@
       background: #0D0F16;
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex: 0 0 38px;
-      transition: border-color 0.2s, background 0.2s, transform 0.1s;
+      transition: border-color 0.2s, background 0.2s, transform 0.1s, color 0.2s;
     }
 
     .icon-btn:active {
@@ -694,6 +699,21 @@
     .icon-btn.active {
       border-color: var(--accent-glow);
       background: rgba(43, 127, 255, 0.2);
+      color: var(--accent-glow);
+    }
+
+    #emojiToggleBtn {
+      font-size: 18px;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     #msgInput {
@@ -701,7 +721,8 @@
       min-width: 0;
       width: 100%;
       background: #0D0F16;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 10px rgba(56, 214, 255, 0.35);
       border-radius: 20px;
       padding: 11px 13px;
       color: var(--text);
@@ -712,14 +733,14 @@
 
     #msgInput:focus {
       border-color: var(--accent-glow);
-      box-shadow: 0 0 0 3px rgba(43, 127, 255, 0.16);
+      box-shadow: 0 0 14px rgba(56, 214, 255, 0.55);
     }
 
     #sendBtn {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: var(--my-bubble);
+      background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%);
       border: none;
       color: #050B18;
       display: flex;
@@ -821,7 +842,11 @@
     <input id="photoInput" type="file" accept="image/*" hidden />
     <form class="composer" id="msgForm">
       <button id="emojiToggleBtn" class="icon-btn" type="button" aria-label="Смайлики">🖤</button>
-      <button id="attachBtn" class="icon-btn" type="button" aria-label="Прикрепить фото">📎</button>
+      <button id="attachBtn" class="icon-btn" type="button" aria-label="Прикрепить фото">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+        </svg>
+      </button>
       <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" />
       <button id="sendBtn" type="submit">➤</button>
     </form>
@@ -946,7 +971,6 @@
       }
     });
 
-    /* Меню в правом верхнем углу */
     headerMenuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = headerMenu.classList.toggle("open");
@@ -960,7 +984,6 @@
       }
     });
 
-    /* Поиск по чату */
     let searchMatches = [];
     let searchIdx = -1;
 
@@ -1308,14 +1331,17 @@
 
       const tsNum = typeof msgTs === "number" ? msgTs : 0;
       if (peerReadAt && tsNum && peerReadAt >= tsNum) {
-        ticksEl.textContent = "✓✓";
-        ticksEl.classList.add("read");
-      } else if (lastPeerData) {
-        ticksEl.textContent = "✓✓";
-        ticksEl.classList.remove("read");
+        ticksEl.className = "receipt-ticks read";
+        ticksEl.innerHTML = `
+          <svg viewBox="0 0 16 11">
+            <path d="M1 5l3.5 3.5L11 1.5M5.5 8.5L12 2M5 5l2 2" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
       } else {
-        ticksEl.textContent = "✓";
-        ticksEl.classList.remove("read");
+        ticksEl.className = "receipt-ticks sent";
+        ticksEl.innerHTML = `
+          <svg viewBox="0 0 16 11">
+            <path d="M1 5l3.5 3.5L11 1.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
       }
     }
 
@@ -1417,7 +1443,7 @@
 
         if (isMine) {
           const ticks = document.createElement("span");
-          ticks.className = "receipt-ticks";
+          ticks.className = "receipt-ticks sent";
           metaEl.appendChild(ticks);
           renderReceiptTicks(metaEl, tsVal);
         }
