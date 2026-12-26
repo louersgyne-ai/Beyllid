@@ -400,20 +400,15 @@
       -webkit-touch-callout: none;
       touch-action: pan-y;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
       will-change: transform;
     }
 
-    .msg.swiping {
-      transition: box-shadow 0.2s;
+    .msg.returning {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
     }
 
     .msg.highlight-match {
       box-shadow: 0 0 0 2px var(--accent-glow), 0 0 18px rgba(56, 214, 255, 0.45);
-    }
-
-    .msg:active {
-      transform: scale(0.985);
     }
 
     .msg.mine {
@@ -494,7 +489,7 @@
     }
 
     .receipt-ticks svg {
-      width: 18px;
+      width: 22px;
       height: 12px;
       display: block;
       overflow: visible;
@@ -1382,15 +1377,15 @@
       if (peerReadAt && tsNum && peerReadAt >= tsNum) {
         ticksEl.className = "receipt-ticks read";
         ticksEl.innerHTML = `
-          <svg viewBox="0 0 18 12">
-            <path d="M1.5 6.4L4.4 9.3L9.8 2.7" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M6.8 6.4L9.7 9.3L16.5 1.8" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 22 12">
+            <path d="M2.2 6.6L5.5 9.8L12.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.6 6.6L10.9 9.8L19.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>`;
       } else {
         ticksEl.className = "receipt-ticks sent";
         ticksEl.innerHTML = `
-          <svg viewBox="0 0 18 12">
-            <path d="M4.2 6.4L7.2 9.3L14.4 1.8" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 22 12">
+            <path d="M6.8 6.6L10.1 9.8L17.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>`;
       }
     }
@@ -1621,56 +1616,67 @@
 
         let pressTimer = null;
         let longPressed = false;
-        let touchStartX = 0;
-        let touchStartY = 0;
+        let pointerIdActive = null;
+        let startX = 0;
+        let startY = 0;
         let swipeDx = 0;
-        let isSwiping = false;
+        let gestureMode = null;
         let swipeTriggered = false;
-        const SWIPE_THRESHOLD = 58;
+        const SWIPE_THRESHOLD = 54;
 
         function resetSwipeVisual() {
-          div.classList.remove("swiping");
-          div.style.transform = "";
+          div.classList.remove("returning");
+          div.classList.add("returning");
+          div.style.transform = "translateX(0px)";
           swipeHint.style.opacity = "0";
           swipeHint.style.transform = "translateY(-50%) scale(0.75)";
           swipeHint.classList.remove("armed");
+          setTimeout(() => div.classList.remove("returning"), 190);
         }
 
-        div.addEventListener("touchstart", (e) => {
-          if (!e.touches || !e.touches.length) return;
-          const t = e.touches[0];
-          touchStartX = t.clientX;
-          touchStartY = t.clientY;
+        div.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          pointerIdActive = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
           swipeDx = 0;
-          isSwiping = false;
+          gestureMode = null;
           swipeTriggered = false;
           longPressed = false;
+          div.classList.remove("returning");
           clearSelection();
-          div.classList.add("swiping");
 
           pressTimer = setTimeout(() => {
-            if (!isSwiping) {
+            if (gestureMode === null) {
               longPressed = true;
+              pointerIdActive = null;
               openActionOverlay(messageStore[msgId]);
             }
           }, 420);
-        }, { passive: true });
+        });
 
-        div.addEventListener("touchmove", (e) => {
-          if (!e.touches || !e.touches.length) return;
-          const t = e.touches[0];
-          const dx = t.clientX - touchStartX;
-          const dy = t.clientY - touchStartY;
+        div.addEventListener("pointermove", (e) => {
+          if (e.pointerId !== pointerIdActive) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
 
-          if (!isSwiping && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) {
-            clearTimeout(pressTimer);
-            return;
+          if (gestureMode === null) {
+            if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+              gestureMode = "scroll";
+              clearTimeout(pressTimer);
+              return;
+            }
+            if (dx > 12 && dx > Math.abs(dy) * 1.15) {
+              gestureMode = "swipe";
+              clearTimeout(pressTimer);
+              try { div.setPointerCapture(e.pointerId); } catch {}
+            } else {
+              return;
+            }
           }
 
-          if (dx > 10 && dx > Math.abs(dy)) {
-            isSwiping = true;
-            clearTimeout(pressTimer);
-            swipeDx = Math.min(dx, 92);
+          if (gestureMode === "swipe") {
+            swipeDx = Math.max(0, Math.min(dx, 96));
             div.style.transform = `translateX(${swipeDx}px)`;
 
             const progress = Math.min(swipeDx / SWIPE_THRESHOLD, 1);
@@ -1684,34 +1690,34 @@
               navigator.vibrate(12);
             }
           }
-        }, { passive: true });
+        });
 
-        div.addEventListener("touchend", (e) => {
+        function finishPointerGesture(e) {
+          if (e.pointerId !== pointerIdActive) return;
           clearTimeout(pressTimer);
-          const shouldReply = isSwiping && swipeDx >= SWIPE_THRESHOLD;
+          const wasSwipe = gestureMode === "swipe";
+          const shouldReply = wasSwipe && swipeDx >= SWIPE_THRESHOLD;
+
+          try {
+            if (div.hasPointerCapture && div.hasPointerCapture(e.pointerId)) {
+              div.releasePointerCapture(e.pointerId);
+            }
+          } catch {}
+
+          pointerIdActive = null;
+          gestureMode = null;
           resetSwipeVisual();
+
           if (shouldReply) {
-            e.preventDefault();
             clearSelection();
             startReply(messageStore[msgId]);
-            return;
           }
-          if (longPressed) {
-            e.preventDefault();
-            clearSelection();
-          }
-        });
+        }
 
-        div.addEventListener("touchcancel", () => {
-          clearTimeout(pressTimer);
-          resetSwipeVisual();
-        });
+        div.addEventListener("pointerup", finishPointerGesture);
+        div.addEventListener("pointercancel", finishPointerGesture);
 
         div.addEventListener("contextmenu", (e) => {
-          e.preventDefault();
-          openActionOverlay(messageStore[msgId]);
-        });
-        div.addEventListener("dblclick", (e) => {
           e.preventDefault();
           openActionOverlay(messageStore[msgId]);
         });
