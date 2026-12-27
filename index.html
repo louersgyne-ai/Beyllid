@@ -227,6 +227,127 @@
       50% { transform: translateY(-4px) rotate(1.5deg); }
     }
 
+    /* F7: Огненная овечка — кнопка Tap -> шоу с огнём -> текст без рамок */
+    .msg.effect-f7:not(.revealed) {
+      background: linear-gradient(135deg, rgba(64, 20, 16, 0.92), rgba(28, 12, 12, 0.96)) !important;
+      border: 1.5px solid rgba(255, 120, 56, 0.85) !important;
+      box-shadow: 0 0 16px rgba(255, 92, 34, 0.45) !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 120px;
+    }
+    .msg.effect-f7:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      display: none;
+    }
+    .f7-tap-btn {
+      background: linear-gradient(135deg, #FF9E3D, #FF4D29);
+      color: #1A0804;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(255, 92, 34, 0.65);
+      animation: f7TapPulse 1.4s ease-in-out infinite;
+    }
+    .f7-tap-btn:active { transform: scale(0.95); }
+    @keyframes f7TapPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 92, 34, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 22px rgba(255, 158, 61, 0.85); transform: scale(1.04); }
+    }
+    .msg.effect-f7.revealed {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4px 2px;
+    }
+    .msg.effect-f7.revealed .f7-tap-btn {
+      display: none;
+    }
+    .msg.effect-f7.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFF4DF;
+      text-shadow:
+        0 0 6px #FFD166,
+        0 0 14px #FF7A18,
+        0 0 26px #FF3D00;
+      animation: fireTextFlicker 2.2s ease-in-out infinite, fireTextAppear 0.55s ease-out both;
+    }
+    .msg.effect-f7.revealed .msg-meta {
+      color: #FFD1A9;
+      text-shadow: 0 0 8px rgba(255, 92, 34, 0.7);
+    }
+    @keyframes fireTextAppear {
+      0% { opacity: 0; transform: scale(0.88); filter: blur(4px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    @keyframes fireTextFlicker {
+      0%, 100% { text-shadow: 0 0 6px #FFD166, 0 0 14px #FF7A18, 0 0 24px #FF3D00; }
+      50% { text-shadow: 0 0 9px #FFE082, 0 0 20px #FF9100, 0 0 34px #FF2A00; }
+    }
+
+    /* Полноэкранный оверлей овечки и пламени */
+    #fireSheepOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+      display: none;
+    }
+    #fireSheepOverlay.active { display: block; }
+    .fire-wave {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 58%, rgba(255, 224, 130, 0.96) 0%, rgba(255, 118, 24, 0.92) 32%, rgba(214, 38, 12, 0.75) 62%, rgba(40, 6, 4, 0.15) 100%);
+      opacity: 0;
+      transform: scale(0.2);
+      transform-origin: 90% 58%;
+    }
+    #fireSheepOverlay.active .fire-wave {
+      animation: fireWaveBlast 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fireWaveBlast {
+      0% { opacity: 0; transform: scale(0.15); }
+      28% { opacity: 0; transform: scale(0.15); }
+      46% { opacity: 0.96; transform: scale(1.45); }
+      68% { opacity: 0.82; transform: scale(1.65); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+    .sheep-actor {
+      position: absolute;
+      right: -180px;
+      top: 52%;
+      transform: translateY(-50%);
+      font-size: 112px;
+      line-height: 1;
+      filter: drop-shadow(0 0 22px rgba(255, 120, 32, 0.95));
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sheep-actor img {
+      width: 140px;
+      height: auto;
+      display: block;
+    }
+    #fireSheepOverlay.active .sheep-actor {
+      animation: sheepEnterBreathExit 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sheepEnterBreathExit {
+      0% { right: -180px; transform: translateY(-50%) scale(0.85) rotate(-8deg); }
+      24% { right: 8px; transform: translateY(-50%) scale(1.05) rotate(0deg); }
+      38% { right: 16px; transform: translateY(-52%) scale(1.12) rotate(5deg); }
+      66% { right: 10px; transform: translateY(-50%) scale(1.0) rotate(0deg); }
+      100% { right: -180px; transform: translateY(-50%) scale(0.85) rotate(10deg); }
+    }
+
     /* F5: Вспышка / вау */
     .msg.effect-f5 {
       border-color: #FFD27D !important;
@@ -319,7 +440,7 @@
     #msgInput:focus { border-color: var(--accent-glow); box-shadow: 0 0 14px rgba(56, 214, 255, 0.55); }
     #sendBtn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%); border: none; color: #050B18; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 40px; font-weight: 800; font-size: 17px; box-shadow: 0 4px 16px rgba(43, 127, 255, 0.35); touch-action: manipulation; }
     @media (max-width: 370px) { .icon-btn { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; } #sendBtn { width: 36px; height: 36px; flex-basis: 36px; } }
-    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5, .hug-back-layer { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5, .hug-back-layer, .f7-tap-btn { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -412,6 +533,11 @@
       </div>
     </div>
   </div>
+  <!-- Оверлей шоу огненной овечки (F7) -->
+  <div id="fireSheepOverlay">
+    <div class="fire-wave"></div>
+    <div class="sheep-actor" id="sheepActor">🐑</div>
+  </div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, onChildAdded, onChildChanged, onChildRemoved, onValue, set, update, remove, onDisconnect, serverTimestamp, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -474,6 +600,22 @@
     const editBar = document.getElementById("editBar");
     const editPreview = document.getElementById("editPreview");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const fireSheepOverlay = document.getElementById("fireSheepOverlay");
+
+    let fireShowTimer = null;
+    function triggerFireSheepShow(bubbleDiv) {
+      if (fireSheepOverlay.classList.contains("active")) return;
+      fireSheepOverlay.classList.remove("active");
+      void fireSheepOverlay.offsetWidth;
+      fireSheepOverlay.classList.add("active");
+      clearTimeout(fireShowTimer);
+      setTimeout(() => {
+        if (bubbleDiv) bubbleDiv.classList.add("revealed");
+      }, 1150);
+      fireShowTimer = setTimeout(() => {
+        fireSheepOverlay.classList.remove("active");
+      }, 2350);
+    }
 
     const EMOJIS = [
       "😂", "😊", "🥰", "😍", "😘", "😉", "😎", "🤩", "🥺", "😭", "😤", "🤔", "🤗", "😴", "🫠", "🤪",
@@ -717,9 +859,10 @@
       f3: "f3",
       f4: "f4",
       f5: "f5",
-      f6: "f6"
+      f6: "f6",
+      f7: "f7"
     };
-    const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6"];
+    const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6", "effect-f7"];
     function getEffectClass(effect, isSticker, hasImage) {
       if (!effect || isSticker || hasImage) return null;
       if (effect === "heartbeat") return "heart-msg";
@@ -729,6 +872,7 @@
       if (effect === "f4") return "effect-f4";
       if (effect === "f5") return "effect-f5";
       if (effect === "f6") return "effect-f6";
+      if (effect === "f7") return "effect-f7";
       return null;
     }
     function applyBubbleEffect(bubble, effect, isSticker, hasImage) {
@@ -739,7 +883,7 @@
     }
     function parseSecretEffect(rawText) {
       const s = String(rawText || "").trim();
-      const match = s.match(/^[«"“‟']?\s*(F[0-6])\s*[»"”‟']?\s*:\s*(.+)$/i);
+      const match = s.match(/^[«"“‟']?\s*(F[0-7])\s*[»"”‟']?\s*:\s*(.+)$/i);
       if (!match) return { text: rawText, effect: null };
       const code = match[1].toLowerCase();
       return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null };
@@ -867,6 +1011,17 @@
         }
         if (!isMine) { const author = document.createElement("div"); author.className = "msg-author"; author.textContent = m.senderName || "Собеседник"; div.appendChild(author); }
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
+        if (effect === "f7" && !isSticker && !m.imageData) {
+          const tapBtn = document.createElement("button");
+          tapBtn.type = "button";
+          tapBtn.className = "f7-tap-btn";
+          tapBtn.textContent = "Tap 🔥";
+          tapBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            triggerFireSheepShow(div);
+          });
+          div.appendChild(tapBtn);
+        }
         if (isSticker) {
           const sImg = document.createElement("img"); sImg.className = "msg-sticker"; sImg.src = m.stickerSrc || `${m.stickerId}.png`; sImg.alt = m.text || "Стикер"; sImg.draggable = false;
           if (stickerObserver) stickerObserver.observe(sImg);
