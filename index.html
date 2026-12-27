@@ -127,7 +127,96 @@
       justify-content: center;
       margin-top: 6px;
       font-size: 10px;
-      color: #FFDCE4;
+      color: #FFF4F7;
+    }
+    .msg.heart-msg .receipt-ticks.sent svg path,
+    .msg.heart-msg .receipt-ticks.read svg path {
+      stroke: #FFF6F8;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55));
+    }
+
+    /* F1: Тёплый плед / уют */
+    .msg.effect-f1 {
+      border-color: rgba(255, 196, 120, 0.85) !important;
+      background: linear-gradient(145deg, rgba(64, 38, 22, 0.96), rgba(30, 20, 18, 0.96)) !important;
+      box-shadow: 0 0 18px rgba(255, 176, 92, 0.48), inset 0 0 14px rgba(255, 198, 126, 0.16);
+      animation: effectWarmBreath 3.6s ease-in-out infinite;
+    }
+    @keyframes effectWarmBreath {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 176, 92, 0.35), inset 0 0 10px rgba(255, 198, 126, 0.12); }
+      50% { box-shadow: 0 0 24px rgba(255, 196, 112, 0.72), inset 0 0 18px rgba(255, 212, 148, 0.24); }
+    }
+
+    /* F2: Сон / тишина */
+    .msg.effect-f2 {
+      border-color: rgba(128, 148, 235, 0.65) !important;
+      background: linear-gradient(145deg, rgba(20, 24, 48, 0.94), rgba(12, 14, 28, 0.94)) !important;
+      opacity: 0.84;
+      animation: effectSleepFade 4.8s ease-in-out infinite;
+    }
+    @keyframes effectSleepFade {
+      0%, 100% { opacity: 0.78; box-shadow: 0 0 10px rgba(108, 130, 224, 0.22); }
+      50% { opacity: 0.95; box-shadow: 0 0 18px rgba(128, 148, 235, 0.4); }
+    }
+
+    /* F3: Искра / «ответь сейчас» */
+    .msg.effect-f3 {
+      border-color: #56E6FF !important;
+      background: linear-gradient(145deg, rgba(16, 44, 68, 0.96), rgba(18, 24, 42, 0.96)) !important;
+      animation: effectSparkPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes effectSparkPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(86, 230, 255, 0.45), 0 0 0 0 rgba(255, 112, 148, 0.35); }
+      50% { box-shadow: 0 0 24px rgba(86, 230, 255, 0.9), 0 0 0 5px rgba(255, 112, 148, 0.14); }
+    }
+
+    /* F4: Секрет / шёпот (проявляется по тапу) */
+    .msg.effect-f4 {
+      border-color: rgba(212, 152, 255, 0.65) !important;
+      background: linear-gradient(145deg, rgba(36, 22, 54, 0.95), rgba(18, 16, 30, 0.96)) !important;
+      box-shadow: 0 0 16px rgba(196, 128, 255, 0.32);
+    }
+    .msg.effect-f4:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      filter: blur(7px);
+      opacity: 0.72;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .msg.effect-f4.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      filter: none;
+      opacity: 1;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .msg.effect-f4::after {
+      content: "шёпот · нажми";
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      color: #E2BEFF;
+      opacity: 0.85;
+    }
+    .msg.effect-f4.revealed::after {
+      content: none;
+    }
+
+    /* F5: Вспышка / вау */
+    .msg.effect-f5 {
+      border-color: #FFD27D !important;
+      background: linear-gradient(125deg, #FF6B9D, #FFB86C, #56E6FF, #FF6B9D) !important;
+      background-size: 260% 260% !important;
+      color: #090C16 !important;
+      box-shadow: 0 0 24px rgba(255, 198, 118, 0.75);
+      animation: effectFlashShift 2.2s ease-in-out 2 forwards;
+    }
+    .msg.effect-f5 .msg-author,
+    .msg.effect-f5 .msg-meta {
+      color: #090C16;
+      opacity: 0.92;
+    }
+    @keyframes effectFlashShift {
+      0% { background-position: 0% 50%; transform: scale(1.03); }
+      50% { background-position: 100% 50%; transform: scale(1.01); }
+      100% { background-position: 0% 50%; transform: scale(1); }
     }
     @keyframes heartBeat {
       0%, 100% { transform: scale(1); }
@@ -202,7 +291,7 @@
     #msgInput:focus { border-color: var(--accent-glow); box-shadow: 0 0 14px rgba(56, 214, 255, 0.55); }
     #sendBtn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%); border: none; color: #050B18; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 40px; font-weight: 800; font-size: 17px; box-shadow: 0 4px 16px rgba(43, 127, 255, 0.35); touch-action: manipulation; }
     @media (max-width: 370px) { .icon-btn { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; } #sendBtn { width: 36px; height: 36px; flex-basis: 36px; } }
-    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5 { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -593,11 +682,37 @@
     let myId = localStorage.getItem("beyllid_id");
     if (!myId) { myId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("beyllid_id", myId); }
     const messageReactionsMap = {}, messageStore = {};
+    const SECRET_EFFECTS = {
+      f0: "heartbeat",
+      f1: "f1",
+      f2: "f2",
+      f3: "f3",
+      f4: "f4",
+      f5: "f5"
+    };
+    const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5"];
+    function getEffectClass(effect, isSticker, hasImage) {
+      if (!effect || isSticker || hasImage) return null;
+      if (effect === "heartbeat") return "heart-msg";
+      if (effect === "f1") return "effect-f1";
+      if (effect === "f2") return "effect-f2";
+      if (effect === "f3") return "effect-f3";
+      if (effect === "f4") return "effect-f4";
+      if (effect === "f5") return "effect-f5";
+      return null;
+    }
+    function applyBubbleEffect(bubble, effect, isSticker, hasImage) {
+      if (!bubble) return;
+      EFFECT_CLASSES.forEach((cls) => bubble.classList.remove(cls));
+      const cls = getEffectClass(effect, isSticker, hasImage);
+      if (cls) bubble.classList.add(cls);
+    }
     function parseSecretEffect(rawText) {
       const s = String(rawText || "").trim();
-      const match = s.match(/^[«"“‟']?\s*F0\s*[»"”‟']?\s*:\s*(.+)$/i);
+      const match = s.match(/^[«"“‟']?\s*(F[0-5])\s*[»"”‟']?\s*:\s*(.+)$/i);
       if (!match) return { text: rawText, effect: null };
-      return { text: match[1].trim(), effect: "heartbeat" };
+      const code = match[1].toLowerCase();
+      return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null };
     }
 
     let typingTimeout = null, peerIsTyping = false, lastPeerData = null, peerReadAt = 0;
@@ -667,11 +782,11 @@
     }
     function updateMessageBubble(msgId, m) {
       const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc);
-      const isHeart = m.effect === "heartbeat" && !isSticker && !m.imageData;
-      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect: m.effect || null, ts: tsVal, isMine };
+      const effect = m.effect || null;
+      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, ts: tsVal, isMine };
       const row = document.getElementById("row-" + msgId);
       const bubble = row && row.querySelector(".msg");
-      if (bubble) bubble.classList.toggle("heart-msg", isHeart);
+      applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData));
       const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId);
       if (textEl) textEl.textContent = isSticker ? "" : (m.text || "");
       if (metaEl) {
@@ -709,8 +824,17 @@
         const row = document.createElement("div"); row.className = "msg-row " + (isMine ? "mine" : "other"); row.id = "row-" + msgId;
         const swipeHint = document.createElement("div"); swipeHint.className = "swipe-reply-hint";
         swipeHint.innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg>`;
-        const isHeart = m.effect === "heartbeat" && !isSticker && !m.imageData;
-        const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (isHeart ? " heart-msg" : "");
+        const effect = m.effect || null;
+        const isHeart = effect === "heartbeat" && !isSticker && !m.imageData;
+        const effectClass = getEffectClass(effect, isSticker, Boolean(m.imageData));
+        const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (effectClass ? " " + effectClass : "");
+        if (effect === "f4" && !isSticker && !m.imageData) {
+          div.addEventListener("click", (e) => {
+            if (gestureMode === "swipe") return;
+            div.classList.toggle("revealed");
+            e.stopPropagation();
+          });
+        }
         if (!isMine) { const author = document.createElement("div"); author.className = "msg-author"; author.textContent = m.senderName || "Собеседник"; div.appendChild(author); }
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (isSticker) {
