@@ -74,6 +74,75 @@
     .msg.mine { background: var(--my-bubble-bg); color: var(--text); border-bottom-right-radius: 4px; border: 1.5px solid var(--accent); box-shadow: 0 0 12px rgba(56, 214, 255, 0.45), inset 0 1px 3px rgba(255, 255, 255, 0.05); }
     .msg.other { background: var(--other-bubble-bg); color: var(--text); border-bottom-left-radius: 4px; border: 1px solid var(--border); }
     .msg.sticker-msg { background: transparent !important; border: none !important; box-shadow: none !important; padding: 2px 4px; max-width: 220px; }
+    .msg.heart-msg {
+      position: relative;
+      width: 216px;
+      height: 204px;
+      max-width: 216px;
+      padding: 44px 26px 52px;
+      border-radius: 0;
+      border: none !important;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 138, 168, 0.28), rgba(28, 22, 34, 0.94) 72%) !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      clip-path: path("M108 194 C108 194 14 134 14 66 C14 31 40 10 71 10 C90 10 102 20 108 33 C114 20 126 10 145 10 C176 10 202 31 202 66 C202 134 108 194 108 194 Z");
+      -webkit-clip-path: path("M108 194 C108 194 14 134 14 66 C14 31 40 10 71 10 C90 10 102 20 108 33 C114 20 126 10 145 10 C176 10 202 31 202 66 C202 134 108 194 108 194 Z");
+      animation: heartBeat 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transform-origin: center center;
+    }
+    .msg-row:has(.msg.heart-msg)::before {
+      content: "";
+      position: absolute;
+      width: 216px;
+      height: 204px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 1;
+      clip-path: path("M108 194 C108 194 14 134 14 66 C14 31 40 10 71 10 C90 10 102 20 108 33 C114 20 126 10 145 10 C176 10 202 31 202 66 C202 134 108 194 108 194 Z");
+      -webkit-clip-path: path("M108 194 C108 194 14 134 14 66 C14 31 40 10 71 10 C90 10 102 20 108 33 C114 20 126 10 145 10 C176 10 202 31 202 66 C202 134 108 194 108 194 Z");
+      background: radial-gradient(circle, rgba(255, 118, 152, 0.65), rgba(255, 179, 110, 0.12) 70%, transparent 100%);
+      filter: blur(14px);
+      animation: heartGlow 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .msg-row.mine:has(.msg.heart-msg)::before { right: 0; }
+    .msg-row.other:has(.msg.heart-msg)::before { left: 0; }
+    .msg.heart-msg .msg-author { font-size: 10px; margin-bottom: 4px; color: #FFC6D4; }
+    .msg.heart-msg .reply-quote { max-width: 156px; font-size: 10px; padding: 2px 6px; margin-bottom: 4px; border-left-color: #FF8DA8; }
+    .msg.heart-msg > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      font-size: 13px;
+      line-height: 1.25;
+      max-height: 76px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      color: #FFF6F8;
+      text-shadow: 0 1px 8px rgba(255, 120, 155, 0.45);
+    }
+    .msg.heart-msg .msg-meta {
+      justify-content: center;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #FFDCE4;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.08); }
+      28% { transform: scale(0.98); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+    @keyframes heartGlow {
+      0%, 100% { opacity: 0.45; transform: translateY(-50%) scale(1.02); }
+      14% { opacity: 0.95; transform: translateY(-50%) scale(1.14); }
+      28% { opacity: 0.55; transform: translateY(-50%) scale(1.04); }
+      42% { opacity: 1; transform: translateY(-50%) scale(1.18); }
+      70% { opacity: 0.45; transform: translateY(-50%) scale(1.02); }
+    }
     .msg-sticker { display: block; width: 184px; max-width: 100%; height: auto; object-fit: contain; background: transparent; border-radius: 14px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); animation: stickerPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both, stickerFloat 4.2s ease-in-out 0.4s infinite; transform-origin: center bottom; }
     .msg-sticker.is-visible { animation: stickerPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both, stickerFloat 4.2s ease-in-out 0.4s infinite; }
     @keyframes stickerPop { 0% { opacity: 0; transform: scale(0.72) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
@@ -133,7 +202,7 @@
     #msgInput:focus { border-color: var(--accent-glow); box-shadow: 0 0 14px rgba(56, 214, 255, 0.55); }
     #sendBtn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%); border: none; color: #050B18; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 40px; font-weight: 800; font-size: 17px; box-shadow: 0 4px 16px rgba(43, 127, 255, 0.35); touch-action: manipulation; }
     @media (max-width: 370px) { .icon-btn { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; } #sendBtn { width: 36px; height: 36px; flex-basis: 36px; } }
-    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .msg-row:has(.msg.heart-msg)::before { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -524,6 +593,12 @@
     let myId = localStorage.getItem("beyllid_id");
     if (!myId) { myId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("beyllid_id", myId); }
     const messageReactionsMap = {}, messageStore = {};
+    function parseSecretEffect(rawText) {
+      const match = String(rawText || "").match(/^\s*"?F0"?\s*:\s*(.+)$/is);
+      if (!match) return { text: rawText, effect: null };
+      return { text: match[1].trim(), effect: "heartbeat" };
+    }
+
     let typingTimeout = null, peerIsTyping = false, lastPeerData = null, peerReadAt = 0;
     if (myName) { nameInput.value = myName; roomInput.value = myRoom; startChat(); }
     joinBtn.addEventListener("click", () => {
@@ -591,7 +666,11 @@
     }
     function updateMessageBubble(msgId, m) {
       const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc);
-      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, ts: tsVal, isMine };
+      const isHeart = m.effect === "heartbeat" && !isSticker && !m.imageData;
+      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect: m.effect || null, ts: tsVal, isMine };
+      const row = document.getElementById("row-" + msgId);
+      const bubble = row && row.querySelector(".msg");
+      if (bubble) bubble.classList.toggle("heart-msg", isHeart);
       const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId);
       if (textEl) textEl.textContent = isSticker ? "" : (m.text || "");
       if (metaEl) {
@@ -629,7 +708,8 @@
         const row = document.createElement("div"); row.className = "msg-row " + (isMine ? "mine" : "other"); row.id = "row-" + msgId;
         const swipeHint = document.createElement("div"); swipeHint.className = "swipe-reply-hint";
         swipeHint.innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg>`;
-        const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "");
+        const isHeart = m.effect === "heartbeat" && !isSticker && !m.imageData;
+        const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (isHeart ? " heart-msg" : "");
         if (!isMine) { const author = document.createElement("div"); author.className = "msg-author"; author.textContent = m.senderName || "Собеседник"; div.appendChild(author); }
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (isSticker) {
@@ -688,7 +768,9 @@
         if (!text && !pendingPhotoData) return;
         clearTimeout(typingTimeout); set(myTypingRef, false);
         if (editingMsgId) { const targetId = editingMsgId; cancelEditing(); await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), { text, edited: true }); return; }
-        const payload = { text, senderId: myId, senderName: myName, ts: Date.now() };
+        const parsed = pendingPhotoData ? { text, effect: null } : parseSecretEffect(text);
+        const payload = { text: parsed.text, senderId: myId, senderName: myName, ts: Date.now() };
+        if (parsed.effect) payload.effect = parsed.effect;
         if (replyingToMeta) payload.replyTo = replyingToMeta;
         if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; } else { payload.type = "text"; }
         msgInput.value = ""; cancelReply(); clearPendingPhoto();
