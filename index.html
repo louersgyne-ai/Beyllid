@@ -199,7 +199,7 @@
       content: none;
     }
 
-    /* F6: Обнимашки дракончика (тест на базе s1_wait.png) */
+    /* F6 и S1..S9: Обнимашки дракончика со свечением */
     .msg-row.has-hug {
       margin-top: 76px;
     }
@@ -860,8 +860,32 @@
       f4: "f4",
       f5: "f5",
       f6: "f6",
-      f7: "f7"
+      f7: "f7",
+      s1: "s1",
+      s2: "s2",
+      s3: "s3",
+      s4: "s4",
+      s5: "s5",
+      s6: "s6",
+      s7: "s7",
+      s8: "s8",
+      s9: "s9"
     };
+    const STICKER_HUG_MAP = {
+      s1: "s1_wait.png",
+      s2: "s2_sleep.png",
+      s3: "s3_miss.png",
+      s4: "s4_how.png",
+      s5: "s5_warm.png",
+      s6: "s6_want.png",
+      s7: "s7_woke.png",
+      s8: "s8_morning.png",
+      s9: "s9_luck.png"
+    };
+    function getHugSrc(effect) {
+      if (effect === "f6") return "s1_wait.png";
+      return STICKER_HUG_MAP[effect] || null;
+    }
     const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6", "effect-f7"];
     function getEffectClass(effect, isSticker, hasImage) {
       if (!effect || isSticker || hasImage) return null;
@@ -871,7 +895,7 @@
       if (effect === "f3") return "effect-f3";
       if (effect === "f4") return "effect-f4";
       if (effect === "f5") return "effect-f5";
-      if (effect === "f6") return "effect-f6";
+      if (effect === "f6" || STICKER_HUG_MAP[effect]) return "effect-f6";
       if (effect === "f7") return "effect-f7";
       return null;
     }
@@ -883,7 +907,7 @@
     }
     function parseSecretEffect(rawText) {
       const s = String(rawText || "").trim();
-      const match = s.match(/^[«"“‟']?\s*(F[0-7])\s*[»"”‟']?\s*:\s*(.+)$/i);
+      const match = s.match(/^[«"“‟']?\s*(F[0-7]|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i);
       if (!match) return { text: rawText, effect: null };
       const code = match[1].toLowerCase();
       return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null };
@@ -1070,11 +1094,12 @@
           glowEl.className = "heart-glow-layer";
           row.appendChild(glowEl);
         }
-        if (effect === "f6" && !isSticker && !m.imageData) {
+        const hugSrc = getHugSrc(effect);
+        if (hugSrc && !isSticker && !m.imageData) {
           row.classList.add("has-hug");
           const hugImg = document.createElement("img");
           hugImg.className = "hug-back-layer";
-          hugImg.src = "s1_wait.png";
+          hugImg.src = hugSrc;
           hugImg.alt = "";
           hugImg.draggable = false;
           row.appendChild(hugImg);
