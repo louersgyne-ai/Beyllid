@@ -130,16 +130,25 @@
     .reaction-pill { background: #1C1F2B; border: 1px solid var(--border); border-radius: 12px; padding: 2px 7px; font-size: 13px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
     .reaction-pill.mine-reaction { border-color: rgba(56, 214, 255, 0.65); background: rgba(43, 127, 255, 0.2); }
 
-    /* Левитирующие стикер-реакции S1..S9 */
-    .sticker-reactions-layer { display: none; flex-wrap: wrap; gap: 6px; margin-top: -6px; padding: 0 6px; z-index: 4; }
+    /* Левитирующие стикер-реакции S1..S9 (без текста, крупнее, розовая подсветка) */
+    .sticker-reactions-layer { display: none; flex-wrap: wrap; gap: 8px; margin-top: -10px; padding: 0 8px; z-index: 4; }
     .msg-row.mine .sticker-reactions-layer { justify-content: flex-end; }
     .msg-row.other .sticker-reactions-layer { justify-content: flex-start; }
-    .sticker-reaction-badge { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border-radius: 999px; background: rgba(18, 22, 36, 0.94); border: 1px solid rgba(56, 214, 255, 0.45); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 10px rgba(56, 214, 255, 0.22); cursor: pointer; animation: stickerReactionFloat 3.4s ease-in-out infinite; transform-origin: center bottom; }
+    .sticker-reaction-badge { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; background: transparent; cursor: pointer; animation: stickerReactionFloat 3.4s ease-in-out infinite; transform-origin: center bottom; }
     .sticker-reaction-badge:nth-child(2n) { animation-delay: -1.4s; }
-    .sticker-reaction-badge.mine-reaction { border-color: rgba(255, 186, 214, 0.85); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 146, 188, 0.35); }
-    .sticker-reaction-badge img { width: 28px; height: 28px; object-fit: contain; display: block; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
-    .sticker-reaction-code { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--accent-glow); }
+    .sticker-reaction-badge img { width: 58px; height: 58px; object-fit: contain; display: block; filter: drop-shadow(0 0 10px rgba(255, 128, 185, 0.85)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); }
+    .sticker-reaction-badge.mine-reaction img { filter: drop-shadow(0 0 13px rgba(255, 158, 206, 0.98)) drop-shadow(0 0 22px rgba(255, 92, 168, 0.55)); }
     @keyframes stickerReactionFloat { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+
+    /* Быстрый выбор рамки S1..S9 по двойному тапу */
+    #framePickerOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 45; align-items: center; justify-content: center; padding: 16px; }
+    #framePickerOverlay.open { display: flex; }
+    .frame-picker-card { width: 100%; max-width: 320px; background: #14161F; border: 1px solid rgba(255, 158, 206, 0.45); border-radius: 18px; padding: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); animation: popIn 0.12s ease-out; }
+    .frame-picker-title { font-size: 13px; font-weight: 700; color: #FFBCE0; margin-bottom: 10px; text-align: center; }
+    .frame-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .frame-option-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .frame-option-btn img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255, 136, 192, 0.65)); }
+    .frame-option-btn:active { border-color: #FF8EC7; background: rgba(255, 110, 180, 0.16); }
 
     #actionOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 40; align-items: center; justify-content: center; padding: 16px; }
     #actionOverlay.open { display: flex; }
@@ -199,7 +208,6 @@
       <button id="joinBtn" class="btn">Войти в чат</button>
     </div>
   </div>
-
   <div id="appScreen">
     <header>
       <div class="peer-info">
@@ -216,7 +224,6 @@
         <button class="header-menu-item danger" id="logoutBtn" type="button"><span>Выйти</span></button>
       </div>
     </header>
-
     <div id="searchBar">
       <input id="searchInput" type="text" placeholder="Найти в сообщениях..." autocomplete="off" />
       <span class="search-count" id="searchCount">0/0</span>
@@ -224,9 +231,7 @@
       <button class="search-nav-btn" id="searchNextBtn" type="button">↓</button>
       <button class="bar-cancel" id="closeSearchBtn" type="button" aria-label="Закрыть поиск">✕</button>
     </div>
-
     <div id="messages"></div>
-
     <div id="emojiPanel">
       <div class="panel-tabs">
         <button class="panel-tab active" id="tabEmojiBtn" type="button">Смайлики</button>
@@ -235,7 +240,6 @@
       <div class="emoji-grid" id="emojiGrid"></div>
       <div class="sticker-grid" id="stickerGrid"></div>
     </div>
-
     <div id="replyBar">
       <span class="bar-label" id="replyLabel">Ответ</span>
       <span class="bar-preview" id="replyPreview"></span>
@@ -251,7 +255,6 @@
       <span class="bar-preview" id="editPreview"></span>
       <button class="bar-cancel" id="cancelEditBtn" type="button">✕</button>
     </div>
-
     <div id="effectPreviewBar" aria-live="polite">
       <div class="effect-preview-left">
         <img id="effectPreviewThumb" class="effect-preview-thumb" alt="" />
@@ -260,7 +263,6 @@
       </div>
       <button id="clearEffectPrefixBtn" class="bar-cancel" type="button" title="Убрать префикс эффекта">✕</button>
     </div>
-
     <input id="photoInput" type="file" accept="image/*" hidden />
     <form class="composer" id="msgForm">
       <button id="emojiToggleBtn" class="icon-btn" type="button" aria-label="Смайлики и стикеры">🖤</button>
@@ -273,7 +275,6 @@
       <button id="sendBtn" type="submit">➤</button>
     </form>
   </div>
-
   <div id="actionOverlay">
     <div class="action-sheet">
       <div class="reaction-picker" id="reactionPicker"></div>
@@ -287,34 +288,23 @@
       </div>
     </div>
   </div>
-
+  <div id="framePickerOverlay">
+    <div class="frame-picker-card">
+      <div class="frame-picker-title">Рамка эффекта для сообщения</div>
+      <div class="frame-picker-grid" id="framePickerGrid"></div>
+    </div>
+  </div>
   <div id="fireSheepOverlay">
     <div class="fire-wave"></div>
     <div class="sheep-actor" id="sheepActor">🐑</div>
   </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, onChildAdded, onChildChanged, onChildRemoved, onValue, set, update, remove, onDisconnect, serverTimestamp, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
     const firebaseConfig = { apiKey: "AIzaSyBL6yyGVa6AZsdrsKciEYRM_JF6b3oQoEM", authDomain: "beyllid-messenger.firebaseapp.com", databaseURL: "https://beyllid-messenger-default-rtdb.firebaseio.com", projectId: "beyllid-messenger", storageBucket: "beyllid-messenger.firebasestorage.app", messagingSenderId: "862538941069", appId: "1:862538941069:web:877f005ff1876ba00ed8c4" };
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-
-    async function triggerHaptic(style = "light") {
-      try {
-        const capHaptics = window.Capacitor?.Plugins?.Haptics;
-        if (capHaptics?.impact) {
-          const map = { light: "LIGHT", medium: "MEDIUM", heavy: "HEAVY" };
-          await capHaptics.impact({ style: map[style] || "LIGHT" });
-          return;
-        }
-      } catch {}
-      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-        navigator.vibrate(style === "medium" ? [12, 25, 14] : 12);
-      }
-    }
-
+    async function triggerHaptic(style = "light") { try { const capHaptics = window.Capacitor?.Plugins?.Haptics; if (capHaptics?.impact) { const map = { light: "LIGHT", medium: "MEDIUM", heavy: "HEAVY" }; await capHaptics.impact({ style: map[style] || "LIGHT" }); return; } } catch {} if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") { navigator.vibrate(style === "medium" ? [12, 25, 14] : 12); } }
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const nameInput = document.getElementById("nameInput");
@@ -357,6 +347,8 @@
     const actionOverlay = document.getElementById("actionOverlay");
     const reactionPicker = document.getElementById("reactionPicker");
     const stickerReactionPicker = document.getElementById("stickerReactionPicker");
+    const framePickerOverlay = document.getElementById("framePickerOverlay");
+    const framePickerGrid = document.getElementById("framePickerGrid");
     const ownerActions = document.getElementById("ownerActions");
     const replyMsgBtn = document.getElementById("replyMsgBtn");
     const editMsgBtn = document.getElementById("editMsgBtn");
@@ -370,18 +362,8 @@
     const effectPreviewBadge = document.getElementById("effectPreviewBadge");
     const effectPreviewText = document.getElementById("effectPreviewText");
     const clearEffectPrefixBtn = document.getElementById("clearEffectPrefixBtn");
-
     let fireShowTimer = null;
-    function triggerFireSheepShow(bubbleDiv) {
-      if (fireSheepOverlay.classList.contains("active")) return;
-      fireSheepOverlay.classList.remove("active");
-      void fireSheepOverlay.offsetWidth;
-      fireSheepOverlay.classList.add("active");
-      clearTimeout(fireShowTimer);
-      setTimeout(() => { if (bubbleDiv) bubbleDiv.classList.add("revealed"); }, 1150);
-      fireShowTimer = setTimeout(() => { fireSheepOverlay.classList.remove("active"); }, 2350);
-    }
-
+    function triggerFireSheepShow(bubbleDiv) { if (fireSheepOverlay.classList.contains("active")) return; fireSheepOverlay.classList.remove("active"); void fireSheepOverlay.offsetWidth; fireSheepOverlay.classList.add("active"); clearTimeout(fireShowTimer); setTimeout(() => { if (bubbleDiv) bubbleDiv.classList.add("revealed"); }, 1150); fireShowTimer = setTimeout(() => { fireSheepOverlay.classList.remove("active"); }, 2350); }
     const EMOJIS = ["😂","😊","🥰","😍","😘","😉","😎","🤩","🥺","😭","😤","🤔","🤗","😴","🫠","🤪","❤️","🖤","🤍","💚","💙","💜","🧡","💛","💖","💗","💓","💞","💘","💔","❤️‍🔥","✨","🔥","👍","👎","🤝","🙏","👏","🙌","💪","🙈","🙉","🙊","💀","👻","🤡","🎉","🥀"];
     const STICKERS = [
       { id: "s1_wait", code: "S1", src: "s1_wait.png", label: "Жду преданно" },
@@ -395,50 +377,11 @@
       { id: "s9_luck", code: "S9", src: "s9_luck.png", label: "Хорошего дня, удачи!" }
     ];
     const QUICK_REACTIONS = ["❤️", "😂", "😮", "😢", "🔥", "👍"];
-
     function clearSelection() { const sel = window.getSelection ? window.getSelection() : null; if (sel && sel.removeAllRanges) sel.removeAllRanges(); }
-    [messagesEl, document.querySelector(".composer")].forEach((el) => {
-      if (!el) return;
-      el.addEventListener("selectstart", (e) => { if (e.target?.closest?.("#msgInput")) return; e.preventDefault(); });
-      el.addEventListener("contextmenu", (e) => { if (e.target.closest("#emojiToggleBtn, .composer")) e.preventDefault(); });
-    });
-
-    function setPanelTab(mode) {
-      const isStickers = mode === "stickers";
-      tabEmojiBtn.classList.toggle("active", !isStickers);
-      tabStickersBtn.classList.toggle("active", isStickers);
-      emojiGrid.style.display = isStickers ? "none" : "grid";
-      stickerGrid.classList.toggle("open", isStickers);
-    }
-
-    EMOJIS.forEach((emo) => {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "emoji-item"; btn.textContent = emo;
-      btn.addEventListener("click", () => {
-        const start = msgInput.selectionStart || msgInput.value.length;
-        const end = msgInput.selectionEnd || msgInput.value.length;
-        const val = msgInput.value;
-        msgInput.value = val.slice(0, start) + emo + val.slice(end);
-        msgInput.focus(); msgInput.setSelectionRange(start + emo.length, start + emo.length);
-        sendTypingSignal(); syncEffectPreviewBar();
-      });
-      emojiGrid.appendChild(btn);
-    });
-
-    STICKERS.forEach((sticker) => {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "sticker-btn"; btn.title = sticker.label;
-      const img = document.createElement("img"); img.src = sticker.src; img.alt = sticker.label; img.loading = "lazy";
-      btn.appendChild(img);
-      btn.addEventListener("click", async () => {
-        if (!myRoom || !myId) return;
-        clearTimeout(typingTimeout); set(ref(db, `rooms/${myRoom}/typing/${myId}`), false);
-        const payload = { text: sticker.label, stickerId: sticker.id, stickerSrc: sticker.src, senderId: myId, senderName: myName, ts: Date.now(), type: "sticker" };
-        if (replyingToMeta) payload.replyTo = replyingToMeta;
-        cancelReply(); emojiPanel.classList.remove("open"); emojiToggleBtn.classList.remove("active");
-        await push(ref(db, `rooms/${myRoom}/messages`), payload);
-      });
-      stickerGrid.appendChild(btn);
-    });
-
+    [messagesEl, document.querySelector(".composer")].forEach((el) => { if (!el) return; el.addEventListener("selectstart", (e) => { if (e.target?.closest?.("#msgInput")) return; e.preventDefault(); }); el.addEventListener("contextmenu", (e) => { if (e.target.closest("#emojiToggleBtn, .composer")) e.preventDefault(); }); });
+    function setPanelTab(mode) { const isStickers = mode === "stickers"; tabEmojiBtn.classList.toggle("active", !isStickers); tabStickersBtn.classList.toggle("active", isStickers); emojiGrid.style.display = isStickers ? "none" : "grid"; stickerGrid.classList.toggle("open", isStickers); }
+    EMOJIS.forEach((emo) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "emoji-item"; btn.textContent = emo; btn.addEventListener("click", () => { const start = msgInput.selectionStart || msgInput.value.length; const end = msgInput.selectionEnd || msgInput.value.length; const val = msgInput.value; msgInput.value = val.slice(0, start) + emo + val.slice(end); msgInput.focus(); msgInput.setSelectionRange(start + emo.length, start + emo.length); sendTypingSignal(); syncEffectPreviewBar(); }); emojiGrid.appendChild(btn); });
+    STICKERS.forEach((sticker) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "sticker-btn"; btn.title = sticker.label; const img = document.createElement("img"); img.src = sticker.src; img.alt = sticker.label; img.loading = "lazy"; btn.appendChild(img); btn.addEventListener("click", async () => { if (!myRoom || !myId) return; clearTimeout(typingTimeout); set(ref(db, `rooms/${myRoom}/typing/${myId}`), false); const payload = { text: sticker.label, stickerId: sticker.id, stickerSrc: sticker.src, senderId: myId, senderName: myName, ts: Date.now(), type: "sticker" }; if (replyingToMeta) payload.replyTo = replyingToMeta; cancelReply(); emojiPanel.classList.remove("open"); emojiToggleBtn.classList.remove("active"); await push(ref(db, `rooms/${myRoom}/messages`), payload); }); stickerGrid.appendChild(btn); });
     tabEmojiBtn.addEventListener("click", () => setPanelTab("emoji"));
     tabStickersBtn.addEventListener("click", () => setPanelTab("stickers"));
     emojiToggleBtn.addEventListener("click", () => { const isOpen = emojiPanel.classList.toggle("open"); emojiToggleBtn.classList.toggle("active", isOpen); if (isOpen) setPanelTab("emoji"); messagesEl.scrollTop = messagesEl.scrollHeight; });
@@ -446,214 +389,94 @@
     msgInput.addEventListener("focus", () => { headerMenu.classList.remove("open"); headerMenuBtn.classList.remove("active"); if (emojiPanel.classList.contains("open")) { emojiPanel.classList.remove("open"); emojiToggleBtn.classList.remove("active"); } });
     headerMenuBtn.addEventListener("click", (e) => { e.stopPropagation(); const isOpen = headerMenu.classList.toggle("open"); headerMenuBtn.classList.toggle("active", isOpen); });
     document.addEventListener("click", (e) => { if (!headerMenu.contains(e.target) && e.target !== headerMenuBtn) { headerMenu.classList.remove("open"); headerMenuBtn.classList.remove("active"); } });
-
     let searchMatches = [], searchIdx = -1;
-    function applySearch() {
-      const q = searchInput.value.trim().toLowerCase();
-      const rows = Array.from(messagesEl.querySelectorAll(".msg-row"));
-      searchMatches = [];
-      rows.forEach((row) => {
-        const msgId = row.id.replace("row-", "");
-        const bubble = row.querySelector(".msg");
-        if (bubble) bubble.classList.remove("highlight-match");
-        const meta = messageStore[msgId];
-        const text = (meta?.text || "").toLowerCase();
-        if (!q) { row.classList.remove("hidden-search"); return; }
-        if (text.includes(q)) { row.classList.remove("hidden-search"); searchMatches.push(msgId); }
-        else { row.classList.add("hidden-search"); }
-      });
-      if (!q) { searchIdx = -1; searchCount.textContent = "0/0"; return; }
-      if (searchMatches.length > 0) { searchIdx = searchMatches.length - 1; focusSearchMatch(); }
-      else { searchIdx = -1; searchCount.textContent = "0/0"; }
-    }
-    function focusSearchMatch() {
-      if (!searchMatches.length || searchIdx < 0) return;
-      messagesEl.querySelectorAll(".msg.highlight-match").forEach((el) => el.classList.remove("highlight-match"));
-      const msgId = searchMatches[searchIdx];
-      const row = document.getElementById("row-" + msgId);
-      const bubble = row?.querySelector(".msg");
-      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (bubble) bubble.classList.add("highlight-match");
-      searchCount.textContent = `${searchIdx + 1}/${searchMatches.length}`;
-    }
+    function applySearch() { const q = searchInput.value.trim().toLowerCase(); const rows = Array.from(messagesEl.querySelectorAll(".msg-row")); searchMatches = []; rows.forEach((row) => { const msgId = row.id.replace("row-", ""); const bubble = row.querySelector(".msg"); if (bubble) bubble.classList.remove("highlight-match"); const meta = messageStore[msgId]; const text = (meta?.text || "").toLowerCase(); if (!q) { row.classList.remove("hidden-search"); return; } if (text.includes(q)) { row.classList.remove("hidden-search"); searchMatches.push(msgId); } else { row.classList.add("hidden-search"); } }); if (!q) { searchIdx = -1; searchCount.textContent = "0/0"; return; } if (searchMatches.length > 0) { searchIdx = searchMatches.length - 1; focusSearchMatch(); } else { searchIdx = -1; searchCount.textContent = "0/0"; } }
+    function focusSearchMatch() { if (!searchMatches.length || searchIdx < 0) return; messagesEl.querySelectorAll(".msg.highlight-match").forEach((el) => el.classList.remove("highlight-match")); const msgId = searchMatches[searchIdx]; const row = document.getElementById("row-" + msgId); const bubble = row?.querySelector(".msg"); if (row) row.scrollIntoView({ behavior: "smooth", block: "center" }); if (bubble) bubble.classList.add("highlight-match"); searchCount.textContent = `${searchIdx + 1}/${searchMatches.length}`; }
     openSearchBtn.addEventListener("click", () => { headerMenu.classList.remove("open"); headerMenuBtn.classList.remove("active"); searchBar.classList.add("open"); searchInput.focus(); applySearch(); });
     closeSearchBtn.addEventListener("click", () => { searchBar.classList.remove("open"); searchInput.value = ""; applySearch(); });
     searchInput.addEventListener("input", applySearch);
     searchPrevBtn.addEventListener("click", () => { if (!searchMatches.length) return; searchIdx = (searchIdx - 1 + searchMatches.length) % searchMatches.length; focusSearchMatch(); });
     searchNextBtn.addEventListener("click", () => { if (!searchMatches.length) return; searchIdx = (searchIdx + 1) % searchMatches.length; focusSearchMatch(); });
-
     let pendingPhotoData = null, activeMsgMeta = null, editingMsgId = null, replyingToMeta = null;
     function estimateBase64Bytes(dataUrl) { const base64 = (dataUrl || "").split(",")[1] || ""; return Math.floor((base64.length * 3) / 4); }
-    function compressImageSmart(file, { maxBytes = 220 * 1024, startSide = 960, minSide = 520 } = {}) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            let side = startSide, quality = 0.72, bestDataUrl = "";
-            for (let step = 0; step < 6; step++) {
-              let { width, height } = img;
-              if (width > side || height > side) { if (width >= height) { height = Math.round((height * side) / width); width = side; } else { width = Math.round((width * side) / height); height = side; } }
-              const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
-              canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-              bestDataUrl = canvas.toDataURL("image/jpeg", quality);
-              if (estimateBase64Bytes(bestDataUrl) <= maxBytes) break;
-              if (quality > 0.48) quality = Number((quality - 0.12).toFixed(2)); else if (side > minSide) { side = Math.max(minSide, Math.round(side * 0.78)); quality = 0.65; } else break;
-            }
-            resolve({ dataUrl: bestDataUrl, bytes: estimateBase64Bytes(bestDataUrl) });
-          };
-          img.onerror = reject; img.src = reader.result;
-        };
-        reader.onerror = reject; reader.readAsDataURL(file);
-      });
-    }
-
+    function compressImageSmart(file, { maxBytes = 220 * 1024, startSide = 960, minSide = 520 } = {}) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { let side = startSide, quality = 0.72, bestDataUrl = ""; for (let step = 0; step < 6; step++) { let { width, height } = img; if (width > side || height > side) { if (width >= height) { height = Math.round((height * side) / width); width = side; } else { width = Math.round((width * side) / height); height = side; } } const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height; canvas.getContext("2d").drawImage(img, 0, 0, width, height); bestDataUrl = canvas.toDataURL("image/jpeg", quality); if (estimateBase64Bytes(bestDataUrl) <= maxBytes) break; if (quality > 0.48) quality = Number((quality - 0.12).toFixed(2)); else if (side > minSide) { side = Math.max(minSide, Math.round(side * 0.78)); quality = 0.65; } else break; } resolve({ dataUrl: bestDataUrl, bytes: estimateBase64Bytes(bestDataUrl) }); }; img.onerror = reject; img.src = reader.result; }; reader.onerror = reject; reader.readAsDataURL(file); }); }
     attachBtn.addEventListener("click", () => photoInput.click());
-    photoInput.addEventListener("change", async () => {
-      const file = photoInput.files?.[0]; if (!file) return;
-      try { const { dataUrl, bytes } = await compressImageSmart(file); pendingPhotoData = dataUrl; photoPreview.textContent = `${file.name || "фото"} · ~${Math.round(bytes / 1024)} КБ`; photoBar.classList.add("open"); syncEffectPreviewBar(); }
-      catch { alert("Не удалось сжать фото"); }
-      photoInput.value = "";
-    });
+    photoInput.addEventListener("change", async () => { const file = photoInput.files?.[0]; if (!file) return; try { const { dataUrl, bytes } = await compressImageSmart(file); pendingPhotoData = dataUrl; photoPreview.textContent = `${file.name || "фото"} · ~${Math.round(bytes / 1024)} КБ`; photoBar.classList.add("open"); syncEffectPreviewBar(); } catch { alert("Не удалось сжать фото"); } photoInput.value = ""; });
     function clearPendingPhoto() { pendingPhotoData = null; photoBar.classList.remove("open"); photoPreview.textContent = "выбрано"; syncEffectPreviewBar(); }
     cancelPhotoBtn.addEventListener("click", clearPendingPhoto);
-
-    QUICK_REACTIONS.forEach((emo) => {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "react-btn"; btn.textContent = emo;
-      btn.addEventListener("click", async () => { if (activeMsgMeta) await toggleReaction(activeMsgMeta.id, emo); closeActionOverlay(); });
-      reactionPicker.appendChild(btn);
-    });
-
-    STICKERS.forEach((st) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "sticker-react-btn";
-      btn.title = `${st.code}: ${st.label}`;
-      btn.innerHTML = `<img src="${st.src}" alt="${st.code}" loading="lazy" /><span>${st.code}</span>`;
-      btn.addEventListener("click", async () => {
-        if (!activeMsgMeta) return;
-        const targetId = activeMsgMeta.id;
-        closeActionOverlay();
-        await toggleStickerReaction(targetId, { code: st.code, stickerId: st.id, stickerSrc: st.src, label: st.label });
-      });
-      stickerReactionPicker.appendChild(btn);
-    });
-
+    QUICK_REACTIONS.forEach((emo) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "react-btn"; btn.textContent = emo; btn.addEventListener("click", async () => { if (activeMsgMeta) await toggleReaction(activeMsgMeta.id, emo); closeActionOverlay(); }); reactionPicker.appendChild(btn); });
+    STICKERS.forEach((st) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "sticker-react-btn"; btn.title = `${st.code}: ${st.label}`; btn.innerHTML = `<img src="${st.src}" alt="${st.code}" loading="lazy" /><span>${st.code}</span>`; btn.addEventListener("click", async () => { if (!activeMsgMeta) return; const targetId = activeMsgMeta.id; closeActionOverlay(); await toggleStickerReaction(targetId, { code: st.code, stickerId: st.id, stickerSrc: st.src, label: st.label }); }); stickerReactionPicker.appendChild(btn); });
     function openActionOverlay(msgMeta) { if (!msgMeta) return; clearSelection(); activeMsgMeta = msgMeta; ownerActions.style.display = msgMeta.isMine ? "block" : "none"; actionOverlay.classList.add("open"); triggerHaptic("light"); }
     function closeActionOverlay() { activeMsgMeta = null; actionOverlay.classList.remove("open"); clearSelection(); }
     actionOverlay.addEventListener("click", (e) => { if (e.target === actionOverlay) closeActionOverlay(); });
     actionOverlay.addEventListener("contextmenu", (e) => e.preventDefault());
 
-    function startReply(msgMeta) {
-      if (!msgMeta) return;
-      replyingToMeta = { id: msgMeta.id, senderName: msgMeta.senderName || "Собеседник", text: msgMeta.text || "", hasImage: Boolean(msgMeta.hasImage || msgMeta.isSticker) };
-      replyLabel.textContent = `Ответ ${replyingToMeta.senderName}`;
-      replyPreview.textContent = (replyingToMeta.text || (replyingToMeta.hasImage ? "Стикер / Фото" : "")) + " · S1–S9 = стикер-реакция";
-      replyBar.classList.add("open"); msgInput.focus();
+    function openFramePicker(msgId) {
+      const meta = messageStore[msgId];
+      if (!meta || meta.isSticker || meta.hasImage) return;
+      framePickerGrid.innerHTML = "";
+      STICKERS.forEach((st) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "frame-option-btn";
+        btn.innerHTML = `<img src="${st.src}" alt="" /><span>${st.code}</span>`;
+        btn.addEventListener("click", async () => {
+          const effKey = st.code.toLowerCase();
+          if (meta.isMine) {
+            await update(ref(db, `rooms/${myRoom}/messages/${msgId}`), { effect: effKey });
+          } else {
+            msgInput.value = `${st.code}: ${msgInput.value}`.trim();
+            msgInput.focus();
+            syncEffectPreviewBar();
+          }
+          triggerHaptic("light");
+          framePickerOverlay.classList.remove("open");
+        });
+        framePickerGrid.appendChild(btn);
+      });
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "frame-option-btn";
+      clearBtn.style.gridColumn = "1 / -1";
+      clearBtn.textContent = meta.isMine ? "Убрать рамку" : "Закрыть";
+      clearBtn.addEventListener("click", async () => {
+        if (meta.isMine) {
+          await update(ref(db, `rooms/${myRoom}/messages/${msgId}`), { effect: null, whisper: false });
+        }
+        framePickerOverlay.classList.remove("open");
+      });
+      framePickerGrid.appendChild(clearBtn);
+      framePickerOverlay.classList.add("open");
+      triggerHaptic("light");
     }
+    framePickerOverlay.addEventListener("click", (e) => { if (e.target === framePickerOverlay) framePickerOverlay.classList.remove("open"); });
+
+    function startReply(msgMeta) { if (!msgMeta) return; replyingToMeta = { id: msgMeta.id, senderName: msgMeta.senderName || "Собеседник", text: msgMeta.text || "", hasImage: Boolean(msgMeta.hasImage || msgMeta.isSticker) }; replyLabel.textContent = `Ответ ${replyingToMeta.senderName}`; replyPreview.textContent = (replyingToMeta.text || (replyingToMeta.hasImage ? "Стикер / Фото" : "")) + " · S1–S9 = стикер-реакция"; replyBar.classList.add("open"); msgInput.focus(); }
     function cancelReply() { replyingToMeta = null; replyBar.classList.remove("open"); replyPreview.textContent = ""; }
     cancelReplyBtn.addEventListener("click", cancelReply);
     replyMsgBtn.addEventListener("click", () => { if (!activeMsgMeta) return; const target = activeMsgMeta; closeActionOverlay(); startReply(target); });
-
     function startEditing(msgMeta) { cancelReply(); editingMsgId = msgMeta.id; editPreview.textContent = msgMeta.text || "подпись к фото"; editBar.classList.add("open"); msgInput.value = msgMeta.text || ""; sendBtn.textContent = "✓"; msgInput.focus(); syncEffectPreviewBar(); }
     function cancelEditing() { editingMsgId = null; editBar.classList.remove("open"); editPreview.textContent = ""; msgInput.value = ""; sendBtn.textContent = "➤"; syncEffectPreviewBar(); }
     cancelEditBtn.addEventListener("click", cancelEditing);
     editMsgBtn.addEventListener("click", () => { if (!activeMsgMeta?.isMine) return; const target = activeMsgMeta; closeActionOverlay(); startEditing(target); });
     deleteMsgBtn.addEventListener("click", async () => { if (!activeMsgMeta?.isMine) return; const msgId = activeMsgMeta.id; closeActionOverlay(); if (editingMsgId === msgId) cancelEditing(); if (replyingToMeta?.id === msgId) cancelReply(); await remove(ref(db, `rooms/${myRoom}/messages/${msgId}`)); });
-
     let myName = localStorage.getItem("beyllid_name") || "";
     let myRoom = localStorage.getItem("beyllid_room") || "beyllid-room-1";
     let myId = localStorage.getItem("beyllid_id");
     if (!myId) { myId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("beyllid_id", myId); }
-
     const messageReactionsMap = {}, messageStore = {};
     const SECRET_EFFECTS = { f0: "heartbeat", f1: "f1", f2: "f2", f3: "f3", f4: "f4", f5: "f5", f6: "f6", f7: "f7", s1: "s1", s2: "s2", s3: "s3", s4: "s4", s5: "s5", s6: "s6", s7: "s7", s8: "s8", s9: "s9" };
     const STICKER_HUG_MAP = { s1: "s1_wait.png", s2: "s2_sleep.png", s3: "s3_miss.png", s4: "s4_how.png", s5: "s5_warm.png", s6: "s6_want.png", s7: "s7_woke.png", s8: "s8_morning.png", s9: "s9_luck.png" };
     const EFFECT_DESC_MAP = { f0: "сердцебиение", f1: "тёплый плед", f2: "сон · тишина", f3: "искра · ответь сейчас", f4: "шёпот · скрытие по тапу", f5: "вспышка · вау", f6: "обнимашки дракончика", f7: "огненная овечка" };
-
     function getHugSrc(effect) { if (effect === "f6") return "s1_wait.png"; return STICKER_HUG_MAP[effect] || null; }
     const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6", "effect-f7"];
-    function getEffectClass(effect, isSticker, hasImage) {
-      if (!effect || isSticker || hasImage) return null;
-      if (effect === "heartbeat") return "heart-msg";
-      if (effect === "f1") return "effect-f1";
-      if (effect === "f2") return "effect-f2";
-      if (effect === "f3") return "effect-f3";
-      if (effect === "f4") return "effect-f4";
-      if (effect === "f5") return "effect-f5";
-      if (effect === "f6" || STICKER_HUG_MAP[effect]) return "effect-f6";
-      if (effect === "f7") return "effect-f7";
-      return null;
-    }
-    function applyBubbleEffect(bubble, effect, isSticker, hasImage) {
-      if (!bubble) return;
-      EFFECT_CLASSES.forEach((cls) => bubble.classList.remove(cls));
-      const cls = getEffectClass(effect, isSticker, hasImage);
-      if (cls) bubble.classList.add(cls);
-    }
-
-    function parseSecretEffect(rawText) {
-      const s = String(rawText || "").trim();
-      const comboMatch = s.match(/^[«"“‟']?\s*(S[1-9])\s*[-_ ]?\s*F4\s*[»"”‟']?\s*:\s*(.+)$/i);
-      if (comboMatch) { const hugCode = comboMatch[1].toLowerCase(); return { text: comboMatch[2].trim(), effect: SECRET_EFFECTS[hugCode] || null, whisper: true, badge: `${comboMatch[1].toUpperCase()} + F4`, hugCode }; }
-      const match = s.match(/^[«"“‟']?\s*(F[0-7]|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i);
-      if (!match) return { text: rawText, effect: null, whisper: false, badge: "", hugCode: null };
-      const code = match[1].toLowerCase();
-      return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null, whisper: code === "f4", badge: match[1].toUpperCase(), hugCode: STICKER_HUG_MAP[code] ? code : null };
-    }
-
-    function parseStickerReactionInput(rawText) {
-      const m = String(rawText || "").trim().match(/^(S[1-9])(?:\s*:\s*(.*))?$/i);
-      if (!m) return null;
-      const code = m[1].toLowerCase();
-      const src = STICKER_HUG_MAP[code];
-      if (!src) return null;
-      const st = STICKERS.find((s) => s.src === src);
-      return { code: m[1].toUpperCase(), stickerId: st?.id || code, stickerSrc: src, label: (m[2] || st?.label || code).trim() };
-    }
-
-    function syncEffectPreviewBar() {
-      if (!effectPreviewBar || editingMsgId || pendingPhotoData) { effectPreviewBar?.classList.remove("open"); return; }
-      const raw = msgInput.value.trim();
-      const prefixOnlyMatch = raw.match(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*$/i);
-      const parsed = parseSecretEffect(raw);
-      let badge = "", desc = "", hugSrc = null;
-      if (parsed.effect) {
-        badge = parsed.badge;
-        const baseDesc = EFFECT_DESC_MAP[parsed.effect] || (parsed.hugCode ? "обнимашки дракончика" : "эффект");
-        desc = parsed.whisper && parsed.hugCode ? `${baseDesc} + шёпот` : baseDesc;
-        hugSrc = getHugSrc(parsed.effect);
-      } else if (prefixOnlyMatch) {
-        const token = prefixOnlyMatch[1].replace(/\s+/g, "").toUpperCase();
-        const comboHug = token.match(/^(S[1-9])[-_]?F4$/);
-        if (comboHug) { const hugKey = comboHug[1].toLowerCase(); badge = `${comboHug[1]} + F4`; desc = "обнимашки дракончика + шёпот (введи текст после :)"; hugSrc = getHugSrc(hugKey); }
-        else { const key = token.toLowerCase(); badge = token; desc = (EFFECT_DESC_MAP[key] || (STICKER_HUG_MAP[key] ? "обнимашки дракончика" : "эффект")) + (replyingToMeta && STICKER_HUG_MAP[key] ? " · отправится как стикер-реакция" : " (введи текст после :)"); hugSrc = getHugSrc(key); }
-      }
-      if (!badge) { effectPreviewBar.classList.remove("open"); effectPreviewThumb.classList.remove("visible"); effectPreviewThumb.removeAttribute("src"); return; }
-      effectPreviewBadge.textContent = badge;
-      effectPreviewText.textContent = desc;
-      if (hugSrc) { effectPreviewThumb.src = hugSrc; effectPreviewThumb.classList.add("visible"); }
-      else { effectPreviewThumb.classList.remove("visible"); effectPreviewThumb.removeAttribute("src"); }
-      effectPreviewBar.classList.add("open");
-    }
-
-    clearEffectPrefixBtn.addEventListener("click", () => {
-      msgInput.value = msgInput.value.replace(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*/i, "");
-      msgInput.focus(); syncEffectPreviewBar();
-    });
-
-    async function toggleStickerReaction(targetMsgId, stickerData) {
-      if (!myRoom || !myId || !targetMsgId) return;
-      const r = ref(db, `rooms/${myRoom}/messages/${targetMsgId}/stickerReactions/${myId}`);
-      const existing = messageStore[targetMsgId]?.stickerReactions?.[myId];
-      if (existing && existing.stickerSrc === stickerData.stickerSrc) {
-        await remove(r);
-      } else {
-        await set(r, { code: stickerData.code, stickerId: stickerData.stickerId, stickerSrc: stickerData.stickerSrc, label: stickerData.label, senderName: myName, ts: Date.now() });
-      }
-      triggerHaptic("light");
-    }
-
+    function getEffectClass(effect, isSticker, hasImage) { if (!effect || isSticker || hasImage) return null; if (effect === "heartbeat") return "heart-msg"; if (effect === "f1") return "effect-f1"; if (effect === "f2") return "effect-f2"; if (effect === "f3") return "effect-f3"; if (effect === "f4") return "effect-f4"; if (effect === "f5") return "effect-f5"; if (effect === "f6" || STICKER_HUG_MAP[effect]) return "effect-f6"; if (effect === "f7") return "effect-f7"; return null; }
+    function applyBubbleEffect(bubble, effect, isSticker, hasImage) { if (!bubble) return; EFFECT_CLASSES.forEach((cls) => bubble.classList.remove(cls)); const cls = getEffectClass(effect, isSticker, hasImage); if (cls) bubble.classList.add(cls); }
+    function parseSecretEffect(rawText) { const s = String(rawText || "").trim(); const comboMatch = s.match(/^[«"“‟']?\s*(S[1-9])\s*[-_ ]?\s*F4\s*[»"”‟']?\s*:\s*(.+)$/i); if (comboMatch) { const hugCode = comboMatch[1].toLowerCase(); return { text: comboMatch[2].trim(), effect: SECRET_EFFECTS[hugCode] || null, whisper: true, badge: `${comboMatch[1].toUpperCase()} + F4`, hugCode }; } const match = s.match(/^[«"“‟']?\s*(F[0-7]|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i); if (!match) return { text: rawText, effect: null, whisper: false, badge: "", hugCode: null }; const code = match[1].toLowerCase(); return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null, whisper: code === "f4", badge: match[1].toUpperCase(), hugCode: STICKER_HUG_MAP[code] ? code : null }; }
+    function parseStickerReactionInput(rawText) { const m = String(rawText || "").trim().match(/^(S[1-9])(?:\s*:\s*(.*))?$/i); if (!m) return null; const code = m[1].toLowerCase(); const src = STICKER_HUG_MAP[code]; if (!src) return null; const st = STICKERS.find((s) => s.src === src); return { code: m[1].toUpperCase(), stickerId: st?.id || code, stickerSrc: src, label: (m[2] || st?.label || code).trim() }; }
+    function syncEffectPreviewBar() { if (!effectPreviewBar || editingMsgId || pendingPhotoData) { effectPreviewBar?.classList.remove("open"); return; } const raw = msgInput.value.trim(); const prefixOnlyMatch = raw.match(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*$/i); const parsed = parseSecretEffect(raw); let badge = "", desc = "", hugSrc = null; if (parsed.effect) { badge = parsed.badge; const baseDesc = EFFECT_DESC_MAP[parsed.effect] || (parsed.hugCode ? "обнимашки дракончика" : "эффект"); desc = parsed.whisper && parsed.hugCode ? `${baseDesc} + шёпот` : baseDesc; hugSrc = getHugSrc(parsed.effect); } else if (prefixOnlyMatch) { const token = prefixOnlyMatch[1].replace(/\s+/g, "").toUpperCase(); const comboHug = token.match(/^(S[1-9])[-_]?F4$/); if (comboHug) { const hugKey = comboHug[1].toLowerCase(); badge = `${comboHug[1]} + F4`; desc = "обнимашки дракончика + шёпот (введи текст после :)"; hugSrc = getHugSrc(hugKey); } else { const key = token.toLowerCase(); badge = token; desc = (EFFECT_DESC_MAP[key] || (STICKER_HUG_MAP[key] ? "обнимашки дракончика" : "эффект")) + (replyingToMeta && STICKER_HUG_MAP[key] ? " · отправится как стикер-реакция" : " (введи текст после :)"); hugSrc = getHugSrc(key); } } if (!badge) { effectPreviewBar.classList.remove("open"); effectPreviewThumb.classList.remove("visible"); effectPreviewThumb.removeAttribute("src"); return; } effectPreviewBadge.textContent = badge; effectPreviewText.textContent = desc; if (hugSrc) { effectPreviewThumb.src = hugSrc; effectPreviewThumb.classList.add("visible"); } else { effectPreviewThumb.classList.remove("visible"); effectPreviewThumb.removeAttribute("src"); } effectPreviewBar.classList.add("open"); }
+    clearEffectPrefixBtn.addEventListener("click", () => { msgInput.value = msgInput.value.replace(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*/i, ""); msgInput.focus(); syncEffectPreviewBar(); });
+    async function toggleStickerReaction(targetMsgId, stickerData) { if (!myRoom || !myId || !targetMsgId) return; const r = ref(db, `rooms/${myRoom}/messages/${targetMsgId}/stickerReactions/${myId}`); const existing = messageStore[targetMsgId]?.stickerReactions?.[myId]; if (existing && existing.stickerSrc === stickerData.stickerSrc) { await remove(r); } else { await set(r, { code: stickerData.code, stickerId: stickerData.stickerId, stickerSrc: stickerData.stickerSrc, label: stickerData.label, senderName: myName, ts: Date.now() }); } triggerHaptic("light"); }
     function renderStickerReactions(msgId, stickerReactionsObj) {
       const layer = document.getElementById("sticker-reacts-" + msgId);
       if (!layer) return;
@@ -667,71 +490,25 @@
         badge.type = "button";
         badge.className = "sticker-reaction-badge" + (uid === myId ? " mine-reaction" : "");
         badge.title = `${item.senderName || ""}: ${item.label || item.code || ""}`.trim();
-        badge.innerHTML = `<img src="${item.stickerSrc}" alt="${item.code || "Стикер"}" loading="lazy" />${item.code ? `<span class="sticker-reaction-code">${item.code}</span>` : ""}`;
-        badge.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (uid === myId) { remove(ref(db, `rooms/${myRoom}/messages/${msgId}/stickerReactions/${myId}`)); triggerHaptic("light"); }
-          else { toggleStickerReaction(msgId, item); }
-        });
+        badge.innerHTML = `<img src="${item.stickerSrc}" alt="Стикер" loading="lazy" />`;
+        badge.addEventListener("click", (e) => { e.stopPropagation(); if (uid === myId) { remove(ref(db, `rooms/${myRoom}/messages/${msgId}/stickerReactions/${myId}`)); triggerHaptic("light"); } else { toggleStickerReaction(msgId, item); } });
         layer.appendChild(badge);
       });
     }
-
     let typingTimeout = null, peerIsTyping = false, lastPeerData = null, peerReadAt = 0;
     if (myName) { nameInput.value = myName; roomInput.value = myRoom; startChat(); }
-    joinBtn.addEventListener("click", () => {
-      const n = nameInput.value.trim(); const r = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "beyllid-room-1";
-      if (!n) return alert("Введи своё имя");
-      myName = n; myRoom = r; localStorage.setItem("beyllid_name", myName); localStorage.setItem("beyllid_room", myRoom); startChat();
-    });
+    joinBtn.addEventListener("click", () => { const n = nameInput.value.trim(); const r = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "beyllid-room-1"; if (!n) return alert("Введи своё имя"); myName = n; myRoom = r; localStorage.setItem("beyllid_name", myName); localStorage.setItem("beyllid_room", myRoom); startChat(); });
     logoutBtn.addEventListener("click", () => { localStorage.removeItem("beyllid_name"); location.reload(); });
-
     function formatTime(ts) { if (!ts) return ""; return new Date(ts).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); }
-    function updatePeerStatusUI() {
-      if (!lastPeerData) { peerNameEl.textContent = "Beyllid"; peerStatusEl.textContent = "ожидание собеседника..."; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); return; }
-      peerNameEl.textContent = lastPeerData.name || "Собеседник";
-      peerAvatarEl.firstChild.textContent = (lastPeerData.name || "B")[0].toUpperCase();
-      if (peerIsTyping) { peerStatusEl.textContent = "печатает..."; peerStatusEl.classList.add("typing"); peerDotEl.classList.add("online"); }
-      else if (lastPeerData.online) { peerStatusEl.textContent = "в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.add("online"); }
-      else { peerStatusEl.textContent = lastPeerData.lastSeen ? `был(а) в ${formatTime(lastPeerData.lastSeen)}` : "не в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); }
-    }
-    function renderReceiptTicks(metaEl, msgTs) {
-      if (!metaEl) return; const ticksEl = metaEl.querySelector(".receipt-ticks"); if (!ticksEl) return;
-      const tsNum = typeof msgTs === "number" ? msgTs : 0;
-      if (peerReadAt && tsNum && peerReadAt >= tsNum) { ticksEl.className = "receipt-ticks read"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M2.2 6.6L5.5 9.8L12.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 6.6L10.9 9.8L19.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
-      else { ticksEl.className = "receipt-ticks sent"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M6.8 6.6L10.1 9.8L17.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
-    }
+    function updatePeerStatusUI() { if (!lastPeerData) { peerNameEl.textContent = "Beyllid"; peerStatusEl.textContent = "ожидание собеседника..."; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); return; } peerNameEl.textContent = lastPeerData.name || "Собеседник"; peerAvatarEl.firstChild.textContent = (lastPeerData.name || "B")[0].toUpperCase(); if (peerIsTyping) { peerStatusEl.textContent = "печатает..."; peerStatusEl.classList.add("typing"); peerDotEl.classList.add("online"); } else if (lastPeerData.online) { peerStatusEl.textContent = "в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.add("online"); } else { peerStatusEl.textContent = lastPeerData.lastSeen ? `был(а) в ${formatTime(lastPeerData.lastSeen)}` : "не в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); } }
+    function renderReceiptTicks(metaEl, msgTs) { if (!metaEl) return; const ticksEl = metaEl.querySelector(".receipt-ticks"); if (!ticksEl) return; const tsNum = typeof msgTs === "number" ? msgTs : 0; if (peerReadAt && tsNum && peerReadAt >= tsNum) { ticksEl.className = "receipt-ticks read"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M2.2 6.6L5.5 9.8L12.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 6.6L10.9 9.8L19.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; } else { ticksEl.className = "receipt-ticks sent"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M6.8 6.6L10.1 9.8L17.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; } }
     function refreshAllReceipts() { Object.entries(messageStore).forEach(([msgId, meta]) => { if (meta.isMine) renderReceiptTicks(document.getElementById("meta-" + msgId), meta.ts); }); }
     function markRoomRead() { if (document.visibilityState !== "hidden") set(ref(db, `rooms/${myRoom}/readAt/${myId}`), Date.now()); }
     function sendTypingSignal() { const r = ref(db, `rooms/${myRoom}/typing/${myId}`); set(r, true); clearTimeout(typingTimeout); typingTimeout = setTimeout(() => set(r, false), 1800); }
     async function toggleReaction(msgId, emoji) { const r = ref(db, `rooms/${myRoom}/messages/${msgId}/reactions/${myId}`); if (messageReactionsMap[msgId]?.[myId] === emoji) await remove(r); else await set(r, emoji); }
-    function renderReactionsBar(msgId, reactionsObj) {
-      messageReactionsMap[msgId] = reactionsObj || {}; const bar = document.getElementById("reacts-" + msgId); if (!bar) return; bar.innerHTML = "";
-      Object.entries(reactionsObj || {}).forEach(([uid, emo]) => { const pill = document.createElement("button"); pill.type = "button"; pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : ""); pill.textContent = emo; pill.addEventListener("click", () => toggleReaction(msgId, emo)); bar.appendChild(pill); });
-    }
-    function buildReplyQuoteElement(replyTo) {
-      const quote = document.createElement("div"); quote.className = "reply-quote";
-      const author = document.createElement("div"); author.className = "reply-quote-author"; author.textContent = replyTo.senderName || "Собеседник";
-      const body = document.createElement("div"); body.className = "reply-quote-text"; body.textContent = replyTo.text || (replyTo.hasImage ? "Фото" : "");
-      quote.appendChild(author); quote.appendChild(body);
-      quote.addEventListener("click", (e) => { e.stopPropagation(); const targetRow = document.getElementById("row-" + replyTo.id); if (!targetRow) return; targetRow.scrollIntoView({ behavior: "smooth", block: "center" }); const bubble = targetRow.querySelector(".msg"); if (bubble) { bubble.classList.add("highlight-match"); setTimeout(() => bubble.classList.remove("highlight-match"), 1200); } });
-      return quote;
-    }
-
-    function updateMessageBubble(msgId, m) {
-      const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc);
-      const effect = m.effect || null, isWhisper = Boolean(m.whisper) || effect === "f4";
-      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, stickerReactions: m.stickerReactions || null, ts: tsVal, isMine };
-      const row = document.getElementById("row-" + msgId), bubble = row?.querySelector(".msg");
-      applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData));
-      if (bubble) bubble.classList.toggle("whisper-mode", isWhisper && !isSticker && !m.imageData);
-      const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId);
-      if (textEl) textEl.textContent = isSticker ? "" : (m.text || "");
-      if (metaEl) { const timeText = document.createElement("span"); timeText.textContent = `${m.edited ? "ред. " : ""}${formatTime(m.ts)}`.trim(); metaEl.innerHTML = ""; metaEl.appendChild(timeText); if (isMine) { const ticks = document.createElement("span"); ticks.className = "receipt-ticks sent"; metaEl.appendChild(ticks); renderReceiptTicks(metaEl, tsVal); } }
-      renderReactionsBar(msgId, m.reactions);
-      renderStickerReactions(msgId, m.stickerReactions);
-    }
-
+    function renderReactionsBar(msgId, reactionsObj) { messageReactionsMap[msgId] = reactionsObj || {}; const bar = document.getElementById("reacts-" + msgId); if (!bar) return; bar.innerHTML = ""; Object.entries(reactionsObj || {}).forEach(([uid, emo]) => { const pill = document.createElement("button"); pill.type = "button"; pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : ""); pill.textContent = emo; pill.addEventListener("click", () => toggleReaction(msgId, emo)); bar.appendChild(pill); }); }
+    function buildReplyQuoteElement(replyTo) { const quote = document.createElement("div"); quote.className = "reply-quote"; const author = document.createElement("div"); author.className = "reply-quote-author"; author.textContent = replyTo.senderName || "Собеседник"; const body = document.createElement("div"); body.className = "reply-quote-text"; body.textContent = replyTo.text || (replyTo.hasImage ? "Фото" : ""); quote.appendChild(author); quote.appendChild(body); quote.addEventListener("click", (e) => { e.stopPropagation(); const targetRow = document.getElementById("row-" + replyTo.id); if (!targetRow) return; targetRow.scrollIntoView({ behavior: "smooth", block: "center" }); const bubble = targetRow.querySelector(".msg"); if (bubble) { bubble.classList.add("highlight-match"); setTimeout(() => bubble.classList.remove("highlight-match"), 1200); } }); return quote; }
+    function updateMessageBubble(msgId, m) { const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc); const effect = m.effect || null, isWhisper = Boolean(m.whisper) || effect === "f4"; messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, stickerReactions: m.stickerReactions || null, ts: tsVal, isMine }; const row = document.getElementById("row-" + msgId), bubble = row?.querySelector(".msg"); applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData)); if (bubble) bubble.classList.toggle("whisper-mode", isWhisper && !isSticker && !m.imageData); const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId); if (textEl) textEl.textContent = isSticker ? "" : (m.text || ""); if (metaEl) { const timeText = document.createElement("span"); timeText.textContent = `${m.edited ? "ред. " : ""}${formatTime(m.ts)}`.trim(); metaEl.innerHTML = ""; metaEl.appendChild(timeText); if (isMine) { const ticks = document.createElement("span"); ticks.className = "receipt-ticks sent"; metaEl.appendChild(ticks); renderReceiptTicks(metaEl, tsVal); } } renderReactionsBar(msgId, m.reactions); renderStickerReactions(msgId, m.stickerReactions); }
     function startChat() {
       loginScreen.style.display = "none"; appScreen.style.display = "flex"; messagesEl.innerHTML = "";
       cancelEditing(); cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
@@ -742,7 +519,6 @@
       onValue(ref(db, `rooms/${myRoom}/readAt`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); peerReadAt = entry ? Number(entry[1] || 0) : 0; refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/typing`), (snap) => { peerIsTyping = Boolean(Object.entries(snap.val() || {}).find(([id, val]) => id !== myId && val === true)); updatePeerStatusUI(); });
       msgInput.addEventListener("input", () => { if (msgInput.value.trim().length > 0) sendTypingSignal(); else { clearTimeout(typingTimeout); set(myTypingRef, false); } syncEffectPreviewBar(); });
-
       const msgsRef = query(ref(db, `rooms/${myRoom}/messages`), limitToLast(100));
       onChildAdded(msgsRef, (snap) => {
         const m = snap.val(), msgId = snap.key;
@@ -754,11 +530,7 @@
         const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (effectClass ? " " + effectClass : "");
         const isWhisper = Boolean(m.whisper) || effect === "f4";
         let gestureMode = null;
-
-        if (isWhisper && !isSticker && !m.imageData) {
-          div.classList.add("whisper-mode");
-          div.addEventListener("click", (e) => { if (gestureMode === "swipe") return; const willReveal = !div.classList.contains("revealed"); div.classList.toggle("revealed"); triggerHaptic(willReveal ? "medium" : "light"); e.stopPropagation(); });
-        }
+        if (isWhisper && !isSticker && !m.imageData) { div.classList.add("whisper-mode"); div.addEventListener("click", (e) => { if (gestureMode === "swipe") return; const willReveal = !div.classList.contains("revealed"); div.classList.toggle("revealed"); triggerHaptic(willReveal ? "medium" : "light"); e.stopPropagation(); }); }
         if (!isMine) { const author = document.createElement("div"); author.className = "msg-author"; author.textContent = m.senderName || "Собеседник"; div.appendChild(author); }
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (effect === "f7" && !isSticker && !m.imageData) { const tapBtn = document.createElement("button"); tapBtn.type = "button"; tapBtn.className = "f7-tap-btn"; tapBtn.textContent = "Tap 🔥"; tapBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerFireSheepShow(div); }); div.appendChild(tapBtn); }
@@ -766,7 +538,6 @@
         else if (m.imageData) { const img = document.createElement("img"); img.className = "msg-photo"; img.src = m.imageData; img.alt = "Фото"; img.draggable = false; div.appendChild(img); }
         const text = document.createElement("div"); text.id = "text-" + msgId; text.textContent = isSticker ? "" : (m.text || ""); if (!isSticker) div.appendChild(text);
         const meta = document.createElement("div"); meta.className = "msg-meta"; meta.id = "meta-" + msgId; div.appendChild(meta);
-
         let pressTimer = null, pointerIdActive = null, startX = 0, startY = 0, swipeDx = 0, swipeTriggered = false;
         const SWIPE_THRESHOLD = 54;
         function resetSwipeVisual() { div.classList.remove("returning"); div.classList.add("returning"); div.style.transform = "translateX(0px)"; swipeHint.style.opacity = "0"; swipeHint.style.transform = "translateY(-50%) scale(0.75)"; swipeHint.classList.remove("armed"); setTimeout(() => div.classList.remove("returning"), 190); }
@@ -774,8 +545,8 @@
         div.addEventListener("pointermove", (e) => { if (e.pointerId !== pointerIdActive) return; const dx = e.clientX - startX, dy = e.clientY - startY; if (gestureMode === null) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.15) { gestureMode = "scroll"; clearTimeout(pressTimer); return; } if (dx > 12 && dx > Math.abs(dy) * 1.15) { gestureMode = "swipe"; clearTimeout(pressTimer); try { div.setPointerCapture(e.pointerId); } catch {} } else return; } if (gestureMode === "swipe") { swipeDx = Math.max(0, Math.min(dx, 96)); div.style.transform = `translateX(${swipeDx}px)`; const progress = Math.min(swipeDx / SWIPE_THRESHOLD, 1); swipeHint.style.opacity = String(progress); swipeHint.style.transform = `translateY(-50%) scale(${0.75 + progress * 0.3})`; const armed = swipeDx >= SWIPE_THRESHOLD; swipeHint.classList.toggle("armed", armed); if (armed && !swipeTriggered) { swipeTriggered = true; triggerHaptic("light"); } } });
         function finishPointerGesture(e) { if (e.pointerId !== pointerIdActive) return; clearTimeout(pressTimer); const shouldReply = gestureMode === "swipe" && swipeDx >= SWIPE_THRESHOLD; try { if (div.hasPointerCapture?.(e.pointerId)) div.releasePointerCapture(e.pointerId); } catch {} pointerIdActive = null; resetSwipeVisual(); if (shouldReply) { clearSelection(); startReply(messageStore[msgId]); } setTimeout(() => { gestureMode = null; }, 0); }
         div.addEventListener("pointerup", finishPointerGesture); div.addEventListener("pointercancel", finishPointerGesture);
+        div.addEventListener("dblclick", (e) => { if (gestureMode === "swipe") return; clearTimeout(pressTimer); closeActionOverlay(); e.stopPropagation(); openFramePicker(msgId); });
         div.addEventListener("contextmenu", (e) => { e.preventDefault(); openActionOverlay(messageStore[msgId]); });
-
         const stickerReactsBar = document.createElement("div"); stickerReactsBar.className = "sticker-reactions-layer"; stickerReactsBar.id = "sticker-reacts-" + msgId;
         const reactsBar = document.createElement("div"); reactsBar.className = "reactions-bar"; reactsBar.id = "reacts-" + msgId;
         row.appendChild(swipeHint);
@@ -789,39 +560,21 @@
         if (!isMine) markRoomRead();
         if (searchBar.classList.contains("open") && searchInput.value.trim()) applySearch();
       });
-
       onChildChanged(msgsRef, (snap) => { const m = snap.val(); if (m) updateMessageBubble(snap.key, m); });
       onChildRemoved(msgsRef, (snap) => { const msgId = snap.key; delete messageStore[msgId]; delete messageReactionsMap[msgId]; if (editingMsgId === msgId) cancelEditing(); if (replyingToMeta?.id === msgId) cancelReply(); document.getElementById("row-" + msgId)?.remove(); });
-
       msgForm.onsubmit = async (e) => {
         e.preventDefault();
         const text = msgInput.value.trim();
         if (!text && !pendingPhotoData) return;
         clearTimeout(typingTimeout); set(myTypingRef, false);
-
-        if (editingMsgId) {
-          const targetId = editingMsgId; cancelEditing();
-          await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), { text, edited: true });
-          return;
-        }
-
-        if (!pendingPhotoData && replyingToMeta?.id) {
-          const stickerReaction = parseStickerReactionInput(text);
-          if (stickerReaction) {
-            const targetId = replyingToMeta.id;
-            msgInput.value = ""; cancelReply(); syncEffectPreviewBar();
-            await toggleStickerReaction(targetId, stickerReaction);
-            return;
-          }
-        }
-
+        if (editingMsgId) { const targetId = editingMsgId; cancelEditing(); await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), { text, edited: true }); return; }
+        if (!pendingPhotoData && replyingToMeta?.id) { const stickerReaction = parseStickerReactionInput(text); if (stickerReaction) { const targetId = replyingToMeta.id; msgInput.value = ""; cancelReply(); syncEffectPreviewBar(); await toggleStickerReaction(targetId, stickerReaction); return; } }
         const parsed = pendingPhotoData ? { text, effect: null, whisper: false } : parseSecretEffect(text);
         const payload = { text: parsed.text, senderId: myId, senderName: myName, ts: Date.now() };
         if (parsed.effect) payload.effect = parsed.effect;
         if (parsed.whisper) payload.whisper = true;
         if (replyingToMeta) payload.replyTo = replyingToMeta;
-        if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; }
-        else { payload.type = "text"; }
+        if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; } else { payload.type = "text"; }
         msgInput.value = ""; cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
         await push(ref(db, `rooms/${myRoom}/messages`), payload);
       };
