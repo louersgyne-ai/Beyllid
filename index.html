@@ -76,21 +76,20 @@
     .msg.sticker-msg { background: transparent !important; border: none !important; box-shadow: none !important; padding: 2px 4px; max-width: 220px; }
     .msg.heart-msg {
       position: relative;
-      width: 216px;
-      height: 204px;
-      max-width: 216px;
-      padding: 44px 26px 52px;
-      border-radius: 28px;
-      border: 1.5px solid rgba(255, 148, 176, 0.55) !important;
-      background: radial-gradient(circle at 50% 35%, rgba(255, 138, 168, 0.32), rgba(34, 22, 40, 0.95) 74%) !important;
+      width: 204px;
+      height: 192px;
+      max-width: 204px;
+      padding: 40px 24px 48px;
+      border-radius: 0;
+      border: none !important;
+      background: radial-gradient(circle at 50% 34%, #FF7AA2 0%, #C83E6B 52%, #4A172B 100%) !important;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      clip-path: path("M108 194 C108 194 14 134 14 66 C14 31 40 10 71 10 C90 10 102 20 108 33 C114 20 126 10 145 10 C176 10 202 31 202 66 C202 134 108 194 108 194 Z");
-      -webkit-clip-path: path("M108 194 C108 194 14 134 14 66 C14 31 40 10 71 10 C90 10 102 20 108 33 C114 20 126 10 145 10 C176 10 202 31 202 66 C202 134 108 194 108 194 Z");
-      filter: drop-shadow(0 0 14px rgba(255, 120, 155, 0.55));
+      clip-path: path("M102 182 C102 182 13 126 13 62 C13 29 38 9 67 9 C85 9 96 19 102 31 C108 19 119 9 137 9 C166 9 191 29 191 62 C191 126 102 182 102 182 Z");
+      -webkit-clip-path: path("M102 182 C102 182 13 126 13 62 C13 29 38 9 67 9 C85 9 96 19 102 31 C108 19 119 9 137 9 C166 9 191 29 191 62 C191 126 102 182 102 182 Z");
       animation: heartBeat 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       transform-origin: center center;
     }
@@ -101,13 +100,14 @@
       top: 50%;
       pointer-events: none;
       z-index: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 118, 152, 0.52), rgba(255, 179, 110, 0.14) 62%, transparent 78%);
-      filter: blur(18px);
+      clip-path: path("M112 200 C112 200 10 136 10 66 C10 29 38 7 71 7 C91 7 104 18 112 32 C120 18 133 7 153 7 C186 7 214 29 214 66 C214 136 112 200 112 200 Z");
+      -webkit-clip-path: path("M112 200 C112 200 10 136 10 66 C10 29 38 7 71 7 C91 7 104 18 112 32 C120 18 133 7 153 7 C186 7 214 29 214 66 C214 136 112 200 112 200 Z");
+      background: linear-gradient(160deg, rgba(255, 198, 214, 0.98), rgba(255, 108, 152, 0.92) 55%, rgba(255, 174, 118, 0.85));
+      filter: blur(5px);
       animation: heartGlow 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
-    .msg-row.mine .heart-glow-layer { right: -4px; }
-    .msg-row.other .heart-glow-layer { left: -4px; }
+    .msg-row.mine .heart-glow-layer { right: -10px; }
+    .msg-row.other .heart-glow-layer { left: -10px; }
     .msg-row.mine:has(.msg.heart-msg)::before { right: 0; }
     .msg-row.other:has(.msg.heart-msg)::before { left: 0; }
     .msg.heart-msg .msg-author { font-size: 10px; margin-bottom: 4px; color: #FFC6D4; }
