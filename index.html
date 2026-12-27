@@ -199,6 +199,30 @@
       content: none;
     }
 
+    /* Комбо S1..S9 + F4: шёпот с сохранением рамки и свечения дракончика */
+    .msg.whisper-mode:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      filter: blur(7px);
+      opacity: 0.72;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .msg.whisper-mode.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
+      filter: none;
+      opacity: 1;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .msg.whisper-mode::after {
+      content: "шёпот · нажми";
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      color: #FFD6E8;
+      opacity: 0.85;
+    }
+    .msg.whisper-mode.revealed::after {
+      content: none;
+    }
+
     /* F6 и S1..S9: Обнимашки дракончика со свечением */
     .msg-row.has-hug {
       margin-top: 76px;
@@ -907,10 +931,19 @@
     }
     function parseSecretEffect(rawText) {
       const s = String(rawText || "").trim();
+      const comboMatch = s.match(/^[«"“‟']?\s*(S[1-9])\s*[-_ ]?\s*F4\s*[»"”‟']?\s*:\s*(.+)$/i);
+      if (comboMatch) {
+        const hugCode = comboMatch[1].toLowerCase();
+        return { text: comboMatch[2].trim(), effect: SECRET_EFFECTS[hugCode] || null, whisper: true };
+      }
       const match = s.match(/^[«"“‟']?\s*(F[0-7]|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i);
-      if (!match) return { text: rawText, effect: null };
+      if (!match) return { text: rawText, effect: null, whisper: false };
       const code = match[1].toLowerCase();
-      return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null };
+      return {
+        text: match[2].trim(),
+        effect: SECRET_EFFECTS[code] || null,
+        whisper: code === "f4"
+      };
     }
 
     let typingTimeout = null, peerIsTyping = false, lastPeerData = null, peerReadAt = 0;
@@ -981,10 +1014,15 @@
     function updateMessageBubble(msgId, m) {
       const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc);
       const effect = m.effect || null;
-      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, ts: tsVal, isMine };
+      const isWhisper = Boolean(m.whisper) || effect === "f4";
+      messageStore[msgId] = {
+        id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"),
+        hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, ts: tsVal, isMine
+      };
       const row = document.getElementById("row-" + msgId);
       const bubble = row && row.querySelector(".msg");
       applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData));
+      if (bubble) bubble.classList.toggle("whisper-mode", isWhisper && !isSticker && !m.imageData);
       const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId);
       if (textEl) textEl.textContent = isSticker ? "" : (m.text || "");
       if (metaEl) {
@@ -1026,7 +1064,9 @@
         const isHeart = effect === "heartbeat" && !isSticker && !m.imageData;
         const effectClass = getEffectClass(effect, isSticker, Boolean(m.imageData));
         const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (effectClass ? " " + effectClass : "");
-        if (effect === "f4" && !isSticker && !m.imageData) {
+        const isWhisper = Boolean(m.whisper) || effect === "f4";
+        if (isWhisper && !isSticker && !m.imageData) {
+          div.classList.add("whisper-mode");
           div.addEventListener("click", (e) => {
             if (gestureMode === "swipe") return;
             div.classList.toggle("revealed");
@@ -1118,9 +1158,10 @@
         if (!text && !pendingPhotoData) return;
         clearTimeout(typingTimeout); set(myTypingRef, false);
         if (editingMsgId) { const targetId = editingMsgId; cancelEditing(); await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), { text, edited: true }); return; }
-        const parsed = pendingPhotoData ? { text, effect: null } : parseSecretEffect(text);
+        const parsed = pendingPhotoData ? { text, effect: null, whisper: false } : parseSecretEffect(text);
         const payload = { text: parsed.text, senderId: myId, senderName: myName, ts: Date.now() };
         if (parsed.effect) payload.effect = parsed.effect;
+        if (parsed.whisper) payload.whisper = true;
         if (replyingToMeta) payload.replyTo = replyingToMeta;
         if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; } else { payload.type = "text"; }
         msgInput.value = ""; cancelReply(); clearPendingPhoto();
