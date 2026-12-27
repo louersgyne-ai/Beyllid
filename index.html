@@ -22,11 +22,7 @@
       --other-bubble-bg: #1C1F2B;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-    html, body, #appScreen, #messages, .composer, button {
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
+    html, body, #appScreen, #messages, .composer, button { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
     #loginScreen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 20% 20%, rgba(56, 214, 255, 0.16), transparent 45%), var(--bg); z-index: 50; }
     .login-card { width: 100%; max-width: 360px; background: var(--surface-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 24px; padding: 32px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
@@ -74,337 +70,71 @@
     .msg.mine { background: var(--my-bubble-bg); color: var(--text); border-bottom-right-radius: 4px; border: 1.5px solid var(--accent); box-shadow: 0 0 12px rgba(56, 214, 255, 0.45), inset 0 1px 3px rgba(255, 255, 255, 0.05); }
     .msg.other { background: var(--other-bubble-bg); color: var(--text); border-bottom-left-radius: 4px; border: 1px solid var(--border); }
     .msg.sticker-msg { background: transparent !important; border: none !important; box-shadow: none !important; padding: 2px 4px; max-width: 220px; }
-    .msg.heart-msg {
-      position: relative;
-      width: 204px;
-      height: 192px;
-      max-width: 204px;
-      padding: 40px 24px 48px;
-      border-radius: 0;
-      border: none !important;
-      background: radial-gradient(circle at 50% 34%, #FF7AA2 0%, #C83E6B 52%, #4A172B 100%) !important;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      clip-path: path("M102 182 C102 182 13 126 13 62 C13 29 38 9 67 9 C85 9 96 19 102 31 C108 19 119 9 137 9 C166 9 191 29 191 62 C191 126 102 182 102 182 Z");
-      -webkit-clip-path: path("M102 182 C102 182 13 126 13 62 C13 29 38 9 67 9 C85 9 96 19 102 31 C108 19 119 9 137 9 C166 9 191 29 191 62 C191 126 102 182 102 182 Z");
-      animation: heartBeat 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      transform-origin: center center;
-    }
-    .heart-glow-layer {
-      position: absolute;
-      width: 224px;
-      height: 212px;
-      top: 50%;
-      pointer-events: none;
-      z-index: 1;
-      clip-path: path("M112 200 C112 200 10 136 10 66 C10 29 38 7 71 7 C91 7 104 18 112 32 C120 18 133 7 153 7 C186 7 214 29 214 66 C214 136 112 200 112 200 Z");
-      -webkit-clip-path: path("M112 200 C112 200 10 136 10 66 C10 29 38 7 71 7 C91 7 104 18 112 32 C120 18 133 7 153 7 C186 7 214 29 214 66 C214 136 112 200 112 200 Z");
-      background: linear-gradient(160deg, rgba(255, 198, 214, 0.98), rgba(255, 108, 152, 0.92) 55%, rgba(255, 174, 118, 0.85));
-      filter: blur(5px);
-      animation: heartGlow 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
+    .msg.heart-msg { position: relative; width: 204px; height: 192px; max-width: 204px; padding: 40px 24px 48px; border-radius: 0; border: none !important; background: radial-gradient(circle at 50% 34%, #FF7AA2 0%, #C83E6B 52%, #4A172B 100%) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; clip-path: path("M102 182 C102 182 13 126 13 62 C13 29 38 9 67 9 C85 9 96 19 102 31 C108 19 119 9 137 9 C166 9 191 29 191 62 C191 126 102 182 102 182 Z"); -webkit-clip-path: path("M102 182 C102 182 13 126 13 62 C13 29 38 9 67 9 C85 9 96 19 102 31 C108 19 119 9 137 9 C166 9 191 29 191 62 C191 126 102 182 102 182 Z"); animation: heartBeat 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center center; }
+    .heart-glow-layer { position: absolute; width: 224px; height: 212px; top: 50%; pointer-events: none; z-index: 1; clip-path: path("M112 200 C112 200 10 136 10 66 C10 29 38 7 71 7 C91 7 104 18 112 32 C120 18 133 7 153 7 C186 7 214 29 214 66 C214 136 112 200 112 200 Z"); -webkit-clip-path: path("M112 200 C112 200 10 136 10 66 C10 29 38 7 71 7 C91 7 104 18 112 32 C120 18 133 7 153 7 C186 7 214 29 214 66 C214 136 112 200 112 200 Z"); background: linear-gradient(160deg, rgba(255, 198, 214, 0.98), rgba(255, 108, 152, 0.92) 55%, rgba(255, 174, 118, 0.85)); filter: blur(5px); animation: heartGlow 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     .msg-row.mine .heart-glow-layer { right: -10px; }
     .msg-row.other .heart-glow-layer { left: -10px; }
     .msg-row.mine:has(.msg.heart-msg)::before { right: 0; }
     .msg-row.other:has(.msg.heart-msg)::before { left: 0; }
     .msg.heart-msg .msg-author { font-size: 10px; margin-bottom: 4px; color: #FFC6D4; }
     .msg.heart-msg .reply-quote { max-width: 156px; font-size: 10px; padding: 2px 6px; margin-bottom: 4px; border-left-color: #FF8DA8; }
-    .msg.heart-msg > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      font-size: 13px;
-      line-height: 1.25;
-      max-height: 76px;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      color: #FFF6F8;
-      text-shadow: 0 1px 8px rgba(255, 120, 155, 0.45);
-    }
-    .msg.heart-msg .msg-meta {
-      justify-content: center;
-      margin-top: 6px;
-      font-size: 10px;
-      color: #FFF4F7;
-    }
-    .msg.heart-msg .receipt-ticks.sent svg path,
-    .msg.heart-msg .receipt-ticks.read svg path {
-      stroke: #FFF6F8;
-      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55));
-    }
-
+    .msg.heart-msg > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { font-size: 13px; line-height: 1.25; max-height: 76px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; color: #FFF6F8; text-shadow: 0 1px 8px rgba(255, 120, 155, 0.45); }
+    .msg.heart-msg .msg-meta { justify-content: center; margin-top: 6px; font-size: 10px; color: #FFF4F7; }
+    .msg.heart-msg .receipt-ticks.sent svg path, .msg.heart-msg .receipt-ticks.read svg path { stroke: #FFF6F8; filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)); }
     /* F1: Тёплый плед / уют */
-    .msg.effect-f1 {
-      border-color: rgba(255, 196, 120, 0.85) !important;
-      background: linear-gradient(145deg, rgba(64, 38, 22, 0.96), rgba(30, 20, 18, 0.96)) !important;
-      box-shadow: 0 0 18px rgba(255, 176, 92, 0.48), inset 0 0 14px rgba(255, 198, 126, 0.16);
-      animation: effectWarmBreath 3.6s ease-in-out infinite;
-    }
-    @keyframes effectWarmBreath {
-      0%, 100% { box-shadow: 0 0 12px rgba(255, 176, 92, 0.35), inset 0 0 10px rgba(255, 198, 126, 0.12); }
-      50% { box-shadow: 0 0 24px rgba(255, 196, 112, 0.72), inset 0 0 18px rgba(255, 212, 148, 0.24); }
-    }
-
+    .msg.effect-f1 { border-color: rgba(255, 196, 120, 0.85) !important; background: linear-gradient(145deg, rgba(64, 38, 22, 0.96), rgba(30, 20, 18, 0.96)) !important; box-shadow: 0 0 18px rgba(255, 176, 92, 0.48), inset 0 0 14px rgba(255, 198, 126, 0.16); animation: effectWarmBreath 3.6s ease-in-out infinite; }
+    @keyframes effectWarmBreath { 0%, 100% { box-shadow: 0 0 12px rgba(255, 176, 92, 0.35), inset 0 0 10px rgba(255, 198, 126, 0.12); } 50% { box-shadow: 0 0 24px rgba(255, 196, 112, 0.72), inset 0 0 18px rgba(255, 212, 148, 0.24); } }
     /* F2: Сон / тишина */
-    .msg.effect-f2 {
-      border-color: rgba(128, 148, 235, 0.65) !important;
-      background: linear-gradient(145deg, rgba(20, 24, 48, 0.94), rgba(12, 14, 28, 0.94)) !important;
-      opacity: 0.84;
-      animation: effectSleepFade 4.8s ease-in-out infinite;
-    }
-    @keyframes effectSleepFade {
-      0%, 100% { opacity: 0.78; box-shadow: 0 0 10px rgba(108, 130, 224, 0.22); }
-      50% { opacity: 0.95; box-shadow: 0 0 18px rgba(128, 148, 235, 0.4); }
-    }
-
+    .msg.effect-f2 { border-color: rgba(128, 148, 235, 0.65) !important; background: linear-gradient(145deg, rgba(20, 24, 48, 0.94), rgba(12, 14, 28, 0.94)) !important; opacity: 0.84; animation: effectSleepFade 4.8s ease-in-out infinite; }
+    @keyframes effectSleepFade { 0%, 100% { opacity: 0.78; box-shadow: 0 0 10px rgba(108, 130, 224, 0.22); } 50% { opacity: 0.95; box-shadow: 0 0 18px rgba(128, 148, 235, 0.4); } }
     /* F3: Искра / «ответь сейчас» */
-    .msg.effect-f3 {
-      border-color: #56E6FF !important;
-      background: linear-gradient(145deg, rgba(16, 44, 68, 0.96), rgba(18, 24, 42, 0.96)) !important;
-      animation: effectSparkPulse 1.1s ease-in-out infinite;
-    }
-    @keyframes effectSparkPulse {
-      0%, 100% { box-shadow: 0 0 12px rgba(86, 230, 255, 0.45), 0 0 0 0 rgba(255, 112, 148, 0.35); }
-      50% { box-shadow: 0 0 24px rgba(86, 230, 255, 0.9), 0 0 0 5px rgba(255, 112, 148, 0.14); }
-    }
-
-    /* F4: Секрет / шёпот (проявляется по тапу) */
-    .msg.effect-f4 {
-      border-color: rgba(212, 152, 255, 0.65) !important;
-      background: linear-gradient(145deg, rgba(36, 22, 54, 0.95), rgba(18, 16, 30, 0.96)) !important;
-      box-shadow: 0 0 16px rgba(196, 128, 255, 0.32);
-    }
-    .msg.effect-f4:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      filter: blur(7px);
-      opacity: 0.72;
-      transition: filter 0.25s ease, opacity 0.25s ease;
-    }
-    .msg.effect-f4.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      filter: none;
-      opacity: 1;
-      transition: filter 0.25s ease, opacity 0.25s ease;
-    }
-    .msg.effect-f4::after {
-      content: "шёпот · нажми";
-      display: block;
-      margin-top: 4px;
-      font-size: 10px;
-      letter-spacing: 0.03em;
-      color: #E2BEFF;
-      opacity: 0.85;
-    }
-    .msg.effect-f4.revealed::after {
-      content: none;
-    }
-
-    /* Комбо S1..S9 + F4: шёпот с сохранением рамки и свечения дракончика */
-    .msg.whisper-mode:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      filter: blur(7px);
-      opacity: 0.72;
-      transition: filter 0.25s ease, opacity 0.25s ease;
-    }
-    .msg.whisper-mode.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      filter: none;
-      opacity: 1;
-      transition: filter 0.25s ease, opacity 0.25s ease;
-    }
-    .msg.whisper-mode::after {
-      content: "шёпот · нажми";
-      display: block;
-      margin-top: 4px;
-      font-size: 10px;
-      letter-spacing: 0.03em;
-      color: #FFD6E8;
-      opacity: 0.85;
-    }
-    .msg.whisper-mode.revealed::after {
-      content: none;
-    }
-
-    /* F6 и S1..S9: Обнимашки дракончика со свечением */
-    .msg-row.has-hug {
-      margin-top: 76px;
-    }
-    .hug-back-layer {
-      position: absolute;
-      top: -86px;
-      width: 118px;
-      height: 118px;
-      pointer-events: none;
-      z-index: 1;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(255, 160, 196, 0.45));
-      animation: hugPeek 3.4s ease-in-out infinite;
-    }
+    .msg.effect-f3 { border-color: #56E6FF !important; background: linear-gradient(145deg, rgba(16, 44, 68, 0.96), rgba(18, 24, 42, 0.96)) !important; animation: effectSparkPulse 1.1s ease-in-out infinite; }
+    @keyframes effectSparkPulse { 0%, 100% { box-shadow: 0 0 12px rgba(86, 230, 255, 0.45), 0 0 0 0 rgba(255, 112, 148, 0.35); } 50% { box-shadow: 0 0 24px rgba(86, 230, 255, 0.9), 0 0 0 5px rgba(255, 112, 148, 0.14); } }
+    /* F4: Секрет / шёпот */
+    .msg.effect-f4 { border-color: rgba(212, 152, 255, 0.65) !important; background: linear-gradient(145deg, rgba(36, 22, 54, 0.95), rgba(18, 16, 30, 0.96)) !important; box-shadow: 0 0 16px rgba(196, 128, 255, 0.32); }
+    .msg.effect-f4:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { filter: blur(7px); opacity: 0.72; transition: filter 0.25s ease, opacity 0.25s ease; }
+    .msg.effect-f4.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { filter: none; opacity: 1; transition: filter 0.25s ease, opacity 0.25s ease; }
+    .msg.effect-f4::after { content: "шёпот · нажми"; display: block; margin-top: 4px; font-size: 10px; letter-spacing: 0.03em; color: #E2BEFF; opacity: 0.85; }
+    .msg.effect-f4.revealed::after { content: none; }
+    /* Комбо S1..S9 + F4 */
+    .msg.whisper-mode:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { filter: blur(7px); opacity: 0.72; transition: filter 0.25s ease, opacity 0.25s ease; }
+    .msg.whisper-mode.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { filter: none; opacity: 1; transition: filter 0.25s ease, opacity 0.25s ease; }
+    .msg.whisper-mode::after { content: "шёпот · нажми"; display: block; margin-top: 4px; font-size: 10px; letter-spacing: 0.03em; color: #FFD6E8; opacity: 0.85; }
+    .msg.whisper-mode.revealed::after { content: none; }
+    /* F6 и S1..S9: Обнимашки дракончика */
+    .msg-row.has-hug { margin-top: 76px; }
+    .hug-back-layer { position: absolute; top: -86px; width: 118px; height: 118px; pointer-events: none; z-index: 1; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(255, 160, 196, 0.45)); animation: hugPeek 3.4s ease-in-out infinite; }
     .msg-row.mine .hug-back-layer { right: 16px; }
     .msg-row.other .hug-back-layer { left: 16px; }
-    .msg.effect-f6 {
-      border-color: rgba(255, 186, 214, 0.85) !important;
-      background: linear-gradient(155deg, rgba(38, 22, 48, 0.97), rgba(18, 16, 32, 0.98)) !important;
-      box-shadow: 0 0 20px rgba(255, 146, 188, 0.42), inset 0 0 12px rgba(255, 196, 222, 0.12);
-      z-index: 2;
-    }
-    @keyframes hugPeek {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-4px) rotate(1.5deg); }
-    }
-
-    /* F7: Огненная овечка — кнопка Tap -> шоу с огнём -> текст без рамок */
-    .msg.effect-f7:not(.revealed) {
-      background: linear-gradient(135deg, rgba(64, 20, 16, 0.92), rgba(28, 12, 12, 0.96)) !important;
-      border: 1.5px solid rgba(255, 120, 56, 0.85) !important;
-      box-shadow: 0 0 16px rgba(255, 92, 34, 0.45) !important;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 120px;
-    }
-    .msg.effect-f7:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      display: none;
-    }
-    .f7-tap-btn {
-      background: linear-gradient(135deg, #FF9E3D, #FF4D29);
-      color: #1A0804;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 20px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(255, 92, 34, 0.65);
-      animation: f7TapPulse 1.4s ease-in-out infinite;
-    }
+    .msg.effect-f6 { border-color: rgba(255, 186, 214, 0.85) !important; background: linear-gradient(155deg, rgba(38, 22, 48, 0.97), rgba(18, 16, 32, 0.98)) !important; box-shadow: 0 0 20px rgba(255, 146, 188, 0.42), inset 0 0 12px rgba(255, 196, 222, 0.12); z-index: 2; }
+    @keyframes hugPeek { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+    /* F7: Огненная овечка */
+    .msg.effect-f7:not(.revealed) { background: linear-gradient(135deg, rgba(64, 20, 16, 0.92), rgba(28, 12, 12, 0.96)) !important; border: 1.5px solid rgba(255, 120, 56, 0.85) !important; box-shadow: 0 0 16px rgba(255, 92, 34, 0.45) !important; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 120px; }
+    .msg.effect-f7:not(.revealed) > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { display: none; }
+    .f7-tap-btn { background: linear-gradient(135deg, #FF9E3D, #FF4D29); color: #1A0804; border: none; border-radius: 999px; padding: 8px 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; box-shadow: 0 0 16px rgba(255, 92, 34, 0.65); animation: f7TapPulse 1.4s ease-in-out infinite; }
     .f7-tap-btn:active { transform: scale(0.95); }
-    @keyframes f7TapPulse {
-      0%, 100% { box-shadow: 0 0 10px rgba(255, 92, 34, 0.45); transform: scale(1); }
-      50% { box-shadow: 0 0 22px rgba(255, 158, 61, 0.85); transform: scale(1.04); }
-    }
-    .msg.effect-f7.revealed {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 4px 2px;
-    }
-    .msg.effect-f7.revealed .f7-tap-btn {
-      display: none;
-    }
-    .msg.effect-f7.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: #FFF4DF;
-      text-shadow:
-        0 0 6px #FFD166,
-        0 0 14px #FF7A18,
-        0 0 26px #FF3D00;
-      animation: fireTextFlicker 2.2s ease-in-out infinite, fireTextAppear 0.55s ease-out both;
-    }
-    .msg.effect-f7.revealed .msg-meta {
-      color: #FFD1A9;
-      text-shadow: 0 0 8px rgba(255, 92, 34, 0.7);
-    }
-    @keyframes fireTextAppear {
-      0% { opacity: 0; transform: scale(0.88); filter: blur(4px); }
-      100% { opacity: 1; transform: scale(1); filter: blur(0); }
-    }
-    @keyframes fireTextFlicker {
-      0%, 100% { text-shadow: 0 0 6px #FFD166, 0 0 14px #FF7A18, 0 0 24px #FF3D00; }
-      50% { text-shadow: 0 0 9px #FFE082, 0 0 20px #FF9100, 0 0 34px #FF2A00; }
-    }
-
-    /* Полноэкранный оверлей овечки и пламени */
-    #fireSheepOverlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      overflow: hidden;
-      display: none;
-    }
+    @keyframes f7TapPulse { 0%, 100% { box-shadow: 0 0 10px rgba(255, 92, 34, 0.45); transform: scale(1); } 50% { box-shadow: 0 0 22px rgba(255, 158, 61, 0.85); transform: scale(1.04); } }
+    .msg.effect-f7.revealed { background: transparent !important; border: none !important; box-shadow: none !important; padding: 4px 2px; }
+    .msg.effect-f7.revealed .f7-tap-btn { display: none; }
+    .msg.effect-f7.revealed > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { font-size: 18px; font-weight: 800; line-height: 1.3; color: #FFF4DF; text-shadow: 0 0 6px #FFD166, 0 0 14px #FF7A18, 0 0 26px #FF3D00; animation: fireTextFlicker 2.2s ease-in-out infinite, fireTextAppear 0.55s ease-out both; }
+    .msg.effect-f7.revealed .msg-meta { color: #FFD1A9; text-shadow: 0 0 8px rgba(255, 92, 34, 0.7); }
+    @keyframes fireTextAppear { 0% { opacity: 0; transform: scale(0.88); filter: blur(4px); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
+    @keyframes fireTextFlicker { 0%, 100% { text-shadow: 0 0 6px #FFD166, 0 0 14px #FF7A18, 0 0 24px #FF3D00; } 50% { text-shadow: 0 0 9px #FFE082, 0 0 20px #FF9100, 0 0 34px #FF2A00; } }
+    #fireSheepOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; display: none; }
     #fireSheepOverlay.active { display: block; }
-    .fire-wave {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 88% 58%, rgba(255, 224, 130, 0.96) 0%, rgba(255, 118, 24, 0.92) 32%, rgba(214, 38, 12, 0.75) 62%, rgba(40, 6, 4, 0.15) 100%);
-      opacity: 0;
-      transform: scale(0.2);
-      transform-origin: 90% 58%;
-    }
-    #fireSheepOverlay.active .fire-wave {
-      animation: fireWaveBlast 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes fireWaveBlast {
-      0% { opacity: 0; transform: scale(0.15); }
-      28% { opacity: 0; transform: scale(0.15); }
-      46% { opacity: 0.96; transform: scale(1.45); }
-      68% { opacity: 0.82; transform: scale(1.65); }
-      100% { opacity: 0; transform: scale(1.9); }
-    }
-    .sheep-actor {
-      position: absolute;
-      right: -180px;
-      top: 52%;
-      transform: translateY(-50%);
-      font-size: 112px;
-      line-height: 1;
-      filter: drop-shadow(0 0 22px rgba(255, 120, 32, 0.95));
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .sheep-actor img {
-      width: 140px;
-      height: auto;
-      display: block;
-    }
-    #fireSheepOverlay.active .sheep-actor {
-      animation: sheepEnterBreathExit 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes sheepEnterBreathExit {
-      0% { right: -180px; transform: translateY(-50%) scale(0.85) rotate(-8deg); }
-      24% { right: 8px; transform: translateY(-50%) scale(1.05) rotate(0deg); }
-      38% { right: 16px; transform: translateY(-52%) scale(1.12) rotate(5deg); }
-      66% { right: 10px; transform: translateY(-50%) scale(1.0) rotate(0deg); }
-      100% { right: -180px; transform: translateY(-50%) scale(0.85) rotate(10deg); }
-    }
-
+    .fire-wave { position: absolute; inset: 0; background: radial-gradient(circle at 88% 58%, rgba(255, 224, 130, 0.96) 0%, rgba(255, 118, 24, 0.92) 32%, rgba(214, 38, 12, 0.75) 62%, rgba(40, 6, 4, 0.15) 100%); opacity: 0; transform: scale(0.2); transform-origin: 90% 58%; }
+    #fireSheepOverlay.active .fire-wave { animation: fireWaveBlast 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes fireWaveBlast { 0% { opacity: 0; transform: scale(0.15); } 28% { opacity: 0; transform: scale(0.15); } 46% { opacity: 0.96; transform: scale(1.45); } 68% { opacity: 0.82; transform: scale(1.65); } 100% { opacity: 0; transform: scale(1.9); } }
+    .sheep-actor { position: absolute; right: -180px; top: 52%; transform: translateY(-50%); font-size: 112px; line-height: 1; filter: drop-shadow(0 0 22px rgba(255, 120, 32, 0.95)); display: flex; align-items: center; gap: 4px; }
+    .sheep-actor img { width: 140px; height: auto; display: block; }
+    #fireSheepOverlay.active .sheep-actor { animation: sheepEnterBreathExit 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes sheepEnterBreathExit { 0% { right: -180px; transform: translateY(-50%) scale(0.85) rotate(-8deg); } 24% { right: 8px; transform: translateY(-50%) scale(1.05) rotate(0deg); } 38% { right: 16px; transform: translateY(-52%) scale(1.12) rotate(5deg); } 66% { right: 10px; transform: translateY(-50%) scale(1.0) rotate(0deg); } 100% { right: -180px; transform: translateY(-50%) scale(0.85) rotate(10deg); } }
     /* F5: Вспышка / вау */
-    .msg.effect-f5 {
-      border-color: #FFD27D !important;
-      background: linear-gradient(125deg, #FF6B9D, #FFB86C, #56E6FF, #FF6B9D) !important;
-      background-size: 260% 260% !important;
-      color: #090C16 !important;
-      box-shadow: 0 0 24px rgba(255, 198, 118, 0.75);
-      animation: effectFlashShift 2.2s ease-in-out 2 forwards;
-    }
-    .msg.effect-f5 .msg-author,
-    .msg.effect-f5 .msg-meta {
-      color: #090C16;
-      opacity: 0.92;
-    }
-    @keyframes effectFlashShift {
-      0% { background-position: 0% 50%; transform: scale(1.03); }
-      50% { background-position: 100% 50%; transform: scale(1.01); }
-      100% { background-position: 0% 50%; transform: scale(1); }
-    }
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      14% { transform: scale(1.08); }
-      28% { transform: scale(0.98); }
-      42% { transform: scale(1.12); }
-      70% { transform: scale(1); }
-    }
-    @keyframes heartGlow {
-      0%, 100% { opacity: 0.45; transform: translateY(-50%) scale(1.02); }
-      14% { opacity: 0.95; transform: translateY(-50%) scale(1.14); }
-      28% { opacity: 0.55; transform: translateY(-50%) scale(1.04); }
-      42% { opacity: 1; transform: translateY(-50%) scale(1.18); }
-      70% { opacity: 0.45; transform: translateY(-50%) scale(1.02); }
-    }
+    .msg.effect-f5 { border-color: #FFD27D !important; background: linear-gradient(125deg, #FF6B9D, #FFB86C, #56E6FF, #FF6B9D) !important; background-size: 260% 260% !important; color: #090C16 !important; box-shadow: 0 0 24px rgba(255, 198, 118, 0.75); animation: effectFlashShift 2.2s ease-in-out 2 forwards; }
+    .msg.effect-f5 .msg-author, .msg.effect-f5 .msg-meta { color: #090C16; opacity: 0.92; }
+    @keyframes effectFlashShift { 0% { background-position: 0% 50%; transform: scale(1.03); } 50% { background-position: 100% 50%; transform: scale(1.01); } 100% { background-position: 0% 50%; transform: scale(1); } }
+    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.08); } 28% { transform: scale(0.98); } 42% { transform: scale(1.12); } 70% { transform: scale(1); } }
+    @keyframes heartGlow { 0%, 100% { opacity: 0.45; transform: translateY(-50%) scale(1.02); } 14% { opacity: 0.95; transform: translateY(-50%) scale(1.14); } 28% { opacity: 0.55; transform: translateY(-50%) scale(1.04); } 42% { opacity: 1; transform: translateY(-50%) scale(1.18); } 70% { opacity: 0.45; transform: translateY(-50%) scale(1.02); } }
     .msg-sticker { display: block; width: 184px; max-width: 100%; height: auto; object-fit: contain; background: transparent; border-radius: 14px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); animation: stickerPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both, stickerFloat 4.2s ease-in-out 0.4s infinite; transform-origin: center bottom; }
     .msg-sticker.is-visible { animation: stickerPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both, stickerFloat 4.2s ease-in-out 0.4s infinite; }
     @keyframes stickerPop { 0% { opacity: 0; transform: scale(0.72) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
@@ -441,6 +171,43 @@
     .bar-label { color: var(--accent-glow); font-weight: 600; white-space: nowrap; }
     .bar-preview { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .bar-cancel { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
+
+    /* Живой превью-бар эффектов S/F над строкой ввода */
+    #effectPreviewBar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(28, 22, 46, 0.96), rgba(16, 24, 42, 0.96));
+      border-top: 1px solid rgba(56, 214, 255, 0.35);
+      padding: 7px 14px;
+      font-size: 12.5px;
+    }
+    #effectPreviewBar.open { display: flex; }
+    .effect-preview-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .effect-preview-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 186, 214, 0.45);
+      flex-shrink: 0;
+      display: none;
+    }
+    .effect-preview-thumb.visible { display: block; }
+    .effect-preview-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 214, 255, 0.16);
+      border: 1px solid rgba(56, 214, 255, 0.45);
+      color: var(--accent-glow);
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .effect-preview-text { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.92; }
+
     #emojiPanel { display: none; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 12px; max-height: 230px; overflow-y: auto; }
     #emojiPanel.open { display: block; }
     .panel-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
@@ -477,13 +244,11 @@
       <button id="joinBtn" class="btn">Войти в чат</button>
     </div>
   </div>
+
   <div id="appScreen">
     <header>
       <div class="peer-info">
-        <div class="avatar" id="peerAvatar">
-          B
-          <span class="dot" id="peerDot"></span>
-        </div>
+        <div class="avatar" id="peerAvatar">B<span class="dot" id="peerDot"></span></div>
         <div>
           <div class="peer-name" id="peerName">Beyllid</div>
           <div class="peer-status" id="peerStatus">ожидание собеседника...</div>
@@ -491,17 +256,12 @@
       </div>
       <button class="menu-btn" id="headerMenuBtn" type="button" aria-label="Меню">⋮</button>
       <div id="headerMenu">
-        <button class="header-menu-item" id="openSearchBtn" type="button">
-          <span>Поиск по чату</span>
-        </button>
-        <button class="header-menu-item" id="openStickersMenuBtn" type="button">
-          <span>Стикеры</span>
-        </button>
-        <button class="header-menu-item danger" id="logoutBtn" type="button">
-          <span>Выйти</span>
-        </button>
+        <button class="header-menu-item" id="openSearchBtn" type="button"><span>Поиск по чату</span></button>
+        <button class="header-menu-item" id="openStickersMenuBtn" type="button"><span>Стикеры</span></button>
+        <button class="header-menu-item danger" id="logoutBtn" type="button"><span>Выйти</span></button>
       </div>
     </header>
+
     <div id="searchBar">
       <input id="searchInput" type="text" placeholder="Найти в сообщениях..." autocomplete="off" />
       <span class="search-count" id="searchCount">0/0</span>
@@ -509,7 +269,9 @@
       <button class="search-nav-btn" id="searchNextBtn" type="button">↓</button>
       <button class="bar-cancel" id="closeSearchBtn" type="button" aria-label="Закрыть поиск">✕</button>
     </div>
+
     <div id="messages"></div>
+
     <div id="emojiPanel">
       <div class="panel-tabs">
         <button class="panel-tab active" id="tabEmojiBtn" type="button">Смайлики</button>
@@ -518,6 +280,7 @@
       <div class="emoji-grid" id="emojiGrid"></div>
       <div class="sticker-grid" id="stickerGrid"></div>
     </div>
+
     <div id="replyBar">
       <span class="bar-label" id="replyLabel">Ответ</span>
       <span class="bar-preview" id="replyPreview"></span>
@@ -533,6 +296,16 @@
       <span class="bar-preview" id="editPreview"></span>
       <button class="bar-cancel" id="cancelEditBtn" type="button">✕</button>
     </div>
+
+    <div id="effectPreviewBar" aria-live="polite">
+      <div class="effect-preview-left">
+        <img id="effectPreviewThumb" class="effect-preview-thumb" alt="" />
+        <span id="effectPreviewBadge" class="effect-preview-badge">FX</span>
+        <span id="effectPreviewText" class="effect-preview-text"></span>
+      </div>
+      <button id="clearEffectPrefixBtn" class="bar-cancel" type="button" title="Убрать префикс эффекта">✕</button>
+    </div>
+
     <input id="photoInput" type="file" accept="image/*" hidden />
     <form class="composer" id="msgForm">
       <button id="emojiToggleBtn" class="icon-btn" type="button" aria-label="Смайлики и стикеры">🖤</button>
@@ -545,6 +318,7 @@
       <button id="sendBtn" type="submit">➤</button>
     </form>
   </div>
+
   <div id="actionOverlay">
     <div class="action-sheet">
       <div class="reaction-picker" id="reactionPicker"></div>
@@ -557,14 +331,16 @@
       </div>
     </div>
   </div>
-  <!-- Оверлей шоу огненной овечки (F7) -->
+
   <div id="fireSheepOverlay">
     <div class="fire-wave"></div>
     <div class="sheep-actor" id="sheepActor">🐑</div>
   </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, onChildAdded, onChildChanged, onChildRemoved, onValue, set, update, remove, onDisconnect, serverTimestamp, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
     const firebaseConfig = {
       apiKey: "AIzaSyBL6yyGVa6AZsdrsKciEYRM_JF6b3oQoEM",
       authDomain: "beyllid-messenger.firebaseapp.com",
@@ -576,6 +352,21 @@
     };
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+
+    async function triggerHaptic(style = "light") {
+      try {
+        const capHaptics = window.Capacitor?.Plugins?.Haptics;
+        if (capHaptics?.impact) {
+          const map = { light: "LIGHT", medium: "MEDIUM", heavy: "HEAVY" };
+          await capHaptics.impact({ style: map[style] || "LIGHT" });
+          return;
+        }
+      } catch {}
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(style === "medium" ? [12, 25, 14] : 12);
+      }
+    }
+
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const nameInput = document.getElementById("nameInput");
@@ -626,6 +417,12 @@
     const cancelEditBtn = document.getElementById("cancelEditBtn");
     const fireSheepOverlay = document.getElementById("fireSheepOverlay");
 
+    const effectPreviewBar = document.getElementById("effectPreviewBar");
+    const effectPreviewThumb = document.getElementById("effectPreviewThumb");
+    const effectPreviewBadge = document.getElementById("effectPreviewBadge");
+    const effectPreviewText = document.getElementById("effectPreviewText");
+    const clearEffectPrefixBtn = document.getElementById("clearEffectPrefixBtn");
+
     let fireShowTimer = null;
     function triggerFireSheepShow(bubbleDiv) {
       if (fireSheepOverlay.classList.contains("active")) return;
@@ -633,19 +430,11 @@
       void fireSheepOverlay.offsetWidth;
       fireSheepOverlay.classList.add("active");
       clearTimeout(fireShowTimer);
-      setTimeout(() => {
-        if (bubbleDiv) bubbleDiv.classList.add("revealed");
-      }, 1150);
-      fireShowTimer = setTimeout(() => {
-        fireSheepOverlay.classList.remove("active");
-      }, 2350);
+      setTimeout(() => { if (bubbleDiv) bubbleDiv.classList.add("revealed"); }, 1150);
+      fireShowTimer = setTimeout(() => { fireSheepOverlay.classList.remove("active"); }, 2350);
     }
 
-    const EMOJIS = [
-      "😂", "😊", "🥰", "😍", "😘", "😉", "😎", "🤩", "🥺", "😭", "😤", "🤔", "🤗", "😴", "🫠", "🤪",
-      "❤️", "🖤", "🤍", "💚", "💙", "💜", "🧡", "💛", "💖", "💗", "💓", "💞", "💘", "💔", "❤️‍🔥", "✨",
-      "🔥", "👍", "👎", "🤝", "🙏", "👏", "🙌", "💪", "🙈", "🙉", "🙊", "💀", "👻", "🤡", "🎉", "🥀"
-    ];
+    const EMOJIS = ["😂","😊","🥰","😍","😘","😉","😎","🤩","🥺","😭","😤","🤔","🤗","😴","🫠","🤪","❤️","🖤","🤍","💚","💙","💜","🧡","💛","💖","💗","💓","💞","💘","💔","❤️‍🔥","✨","🔥","👍","👎","🤝","🙏","👏","🙌","💪","🙈","🙉","🙊","💀","👻","🤡","🎉","🥀"];
     const STICKERS = [
       { id: "s1_wait", src: "s1_wait.png", label: "Жду преданно" },
       { id: "s2_sleep", src: "s2_sleep.png", label: "Спи сладко" },
@@ -659,13 +448,9 @@
     ];
     const QUICK_REACTIONS = ["❤️", "😂", "😮", "😢", "🔥", "👍"];
 
-    const stickerObserver = ("IntersectionObserver" in window)
-      ? new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("is-visible");
-          });
-        }, { root: messagesEl, threshold: 0.15 })
-      : null;
+    const stickerObserver = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("is-visible"); });
+    }, { root: messagesEl, threshold: 0.15 }) : null;
 
     function clearSelection() {
       const sel = window.getSelection ? window.getSelection() : null;
@@ -704,6 +489,7 @@
         msgInput.focus();
         msgInput.setSelectionRange(start + emo.length, start + emo.length);
         sendTypingSignal();
+        syncEffectPreviewBar();
       });
       emojiGrid.appendChild(btn);
     });
@@ -829,13 +615,12 @@
             }
             resolve({ dataUrl: bestDataUrl, bytes: estimateBase64Bytes(bestDataUrl) });
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = reject; img.src = reader.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
+
     attachBtn.addEventListener("click", () => photoInput.click());
     photoInput.addEventListener("change", async () => {
       const file = photoInput.files && photoInput.files[0];
@@ -845,10 +630,11 @@
         pendingPhotoData = dataUrl;
         photoPreview.textContent = `${file.name || "фото"} · ~${Math.round(bytes / 1024)} КБ`;
         photoBar.classList.add("open");
+        syncEffectPreviewBar();
       } catch { alert("Не удалось сжать фото"); }
       photoInput.value = "";
     });
-    function clearPendingPhoto() { pendingPhotoData = null; photoBar.classList.remove("open"); photoPreview.textContent = "выбрано"; }
+    function clearPendingPhoto() { pendingPhotoData = null; photoBar.classList.remove("open"); photoPreview.textContent = "выбрано"; syncEffectPreviewBar(); }
     cancelPhotoBtn.addEventListener("click", clearPendingPhoto);
 
     QUICK_REACTIONS.forEach((emo) => {
@@ -861,12 +647,14 @@
     function closeActionOverlay() { activeMsgMeta = null; actionOverlay.classList.remove("open"); clearSelection(); }
     actionOverlay.addEventListener("click", (e) => { if (e.target === actionOverlay) closeActionOverlay(); });
     actionOverlay.addEventListener("contextmenu", (e) => e.preventDefault());
+
     function startReply(msgMeta) { if (!msgMeta) return; replyingToMeta = { id: msgMeta.id, senderName: msgMeta.senderName || "Собеседник", text: msgMeta.text || "", hasImage: Boolean(msgMeta.hasImage || msgMeta.isSticker) }; replyLabel.textContent = `Ответ ${replyingToMeta.senderName}`; replyPreview.textContent = replyingToMeta.text || (replyingToMeta.hasImage ? "Стикер / Фото" : ""); replyBar.classList.add("open"); msgInput.focus(); }
     function cancelReply() { replyingToMeta = null; replyBar.classList.remove("open"); replyPreview.textContent = ""; }
     cancelReplyBtn.addEventListener("click", cancelReply);
     replyMsgBtn.addEventListener("click", () => { if (!activeMsgMeta) return; const target = activeMsgMeta; closeActionOverlay(); startReply(target); });
-    function startEditing(msgMeta) { cancelReply(); editingMsgId = msgMeta.id; editPreview.textContent = msgMeta.text || "подпись к фото"; editBar.classList.add("open"); msgInput.value = msgMeta.text || ""; sendBtn.textContent = "✓"; msgInput.focus(); }
-    function cancelEditing() { editingMsgId = null; editBar.classList.remove("open"); editPreview.textContent = ""; msgInput.value = ""; sendBtn.textContent = "➤"; }
+
+    function startEditing(msgMeta) { cancelReply(); editingMsgId = msgMeta.id; editPreview.textContent = msgMeta.text || "подпись к фото"; editBar.classList.add("open"); msgInput.value = msgMeta.text || ""; sendBtn.textContent = "✓"; msgInput.focus(); syncEffectPreviewBar(); }
+    function cancelEditing() { editingMsgId = null; editBar.classList.remove("open"); editPreview.textContent = ""; msgInput.value = ""; sendBtn.textContent = "➤"; syncEffectPreviewBar(); }
     cancelEditBtn.addEventListener("click", cancelEditing);
     editMsgBtn.addEventListener("click", () => { if (!activeMsgMeta || !activeMsgMeta.isMine) return; const target = activeMsgMeta; closeActionOverlay(); startEditing(target); });
     deleteMsgBtn.addEventListener("click", async () => { if (!activeMsgMeta || !activeMsgMeta.isMine) return; const msgId = activeMsgMeta.id; closeActionOverlay(); if (editingMsgId === msgId) cancelEditing(); if (replyingToMeta && replyingToMeta.id === msgId) cancelReply(); await remove(ref(db, `rooms/${myRoom}/messages/${msgId}`)); });
@@ -875,41 +663,22 @@
     let myRoom = localStorage.getItem("beyllid_room") || "beyllid-room-1";
     let myId = localStorage.getItem("beyllid_id");
     if (!myId) { myId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("beyllid_id", myId); }
+
     const messageReactionsMap = {}, messageStore = {};
-    const SECRET_EFFECTS = {
-      f0: "heartbeat",
-      f1: "f1",
-      f2: "f2",
-      f3: "f3",
-      f4: "f4",
-      f5: "f5",
-      f6: "f6",
-      f7: "f7",
-      s1: "s1",
-      s2: "s2",
-      s3: "s3",
-      s4: "s4",
-      s5: "s5",
-      s6: "s6",
-      s7: "s7",
-      s8: "s8",
-      s9: "s9"
+    const SECRET_EFFECTS = { f0: "heartbeat", f1: "f1", f2: "f2", f3: "f3", f4: "f4", f5: "f5", f6: "f6", f7: "f7", s1: "s1", s2: "s2", s3: "s3", s4: "s4", s5: "s5", s6: "s6", s7: "s7", s8: "s8", s9: "s9" };
+    const STICKER_HUG_MAP = { s1: "s1_wait.png", s2: "s2_sleep.png", s3: "s3_miss.png", s4: "s4_how.png", s5: "s5_warm.png", s6: "s6_want.png", s7: "s7_woke.png", s8: "s8_morning.png", s9: "s9_luck.png" };
+    const EFFECT_DESC_MAP = {
+      f0: "сердцебиение",
+      f1: "тёплый плед",
+      f2: "сон · тишина",
+      f3: "искра · ответь сейчас",
+      f4: "шёпот · скрытие по тапу",
+      f5: "вспышка · вау",
+      f6: "обнимашки дракончика",
+      f7: "огненная овечка"
     };
-    const STICKER_HUG_MAP = {
-      s1: "s1_wait.png",
-      s2: "s2_sleep.png",
-      s3: "s3_miss.png",
-      s4: "s4_how.png",
-      s5: "s5_warm.png",
-      s6: "s6_want.png",
-      s7: "s7_woke.png",
-      s8: "s8_morning.png",
-      s9: "s9_luck.png"
-    };
-    function getHugSrc(effect) {
-      if (effect === "f6") return "s1_wait.png";
-      return STICKER_HUG_MAP[effect] || null;
-    }
+
+    function getHugSrc(effect) { if (effect === "f6") return "s1_wait.png"; return STICKER_HUG_MAP[effect] || null; }
     const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6", "effect-f7"];
     function getEffectClass(effect, isSticker, hasImage) {
       if (!effect || isSticker || hasImage) return null;
@@ -929,22 +698,84 @@
       const cls = getEffectClass(effect, isSticker, hasImage);
       if (cls) bubble.classList.add(cls);
     }
+
     function parseSecretEffect(rawText) {
       const s = String(rawText || "").trim();
       const comboMatch = s.match(/^[«"“‟']?\s*(S[1-9])\s*[-_ ]?\s*F4\s*[»"”‟']?\s*:\s*(.+)$/i);
       if (comboMatch) {
         const hugCode = comboMatch[1].toLowerCase();
-        return { text: comboMatch[2].trim(), effect: SECRET_EFFECTS[hugCode] || null, whisper: true };
+        return { text: comboMatch[2].trim(), effect: SECRET_EFFECTS[hugCode] || null, whisper: true, badge: `${comboMatch[1].toUpperCase()} + F4`, hugCode };
       }
       const match = s.match(/^[«"“‟']?\s*(F[0-7]|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i);
-      if (!match) return { text: rawText, effect: null, whisper: false };
+      if (!match) return { text: rawText, effect: null, whisper: false, badge: "", hugCode: null };
       const code = match[1].toLowerCase();
       return {
         text: match[2].trim(),
         effect: SECRET_EFFECTS[code] || null,
-        whisper: code === "f4"
+        whisper: code === "f4",
+        badge: match[1].toUpperCase(),
+        hugCode: STICKER_HUG_MAP[code] ? code : null
       };
     }
+
+    function syncEffectPreviewBar() {
+      if (!effectPreviewBar || editingMsgId || pendingPhotoData) {
+        effectPreviewBar?.classList.remove("open");
+        return;
+      }
+      const raw = msgInput.value.trim();
+      const prefixOnlyMatch = raw.match(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*$/i);
+      const parsed = parseSecretEffect(raw);
+
+      let badge = "";
+      let desc = "";
+      let hugSrc = null;
+
+      if (parsed.effect) {
+        badge = parsed.badge;
+        const baseDesc = EFFECT_DESC_MAP[parsed.effect] || (parsed.hugCode ? "обнимашки дракончика" : "эффект");
+        desc = parsed.whisper && parsed.hugCode ? `${baseDesc} + шёпот` : baseDesc;
+        hugSrc = getHugSrc(parsed.effect);
+      } else if (prefixOnlyMatch) {
+        const token = prefixOnlyMatch[1].replace(/\s+/g, "").toUpperCase();
+        const comboHug = token.match(/^(S[1-9])[-_]?F4$/);
+        if (comboHug) {
+          const hugKey = comboHug[1].toLowerCase();
+          badge = `${comboHug[1]} + F4`;
+          desc = "обнимашки дракончика + шёпот (введи текст после :)";
+          hugSrc = getHugSrc(hugKey);
+        } else {
+          const key = token.toLowerCase();
+          badge = token;
+          desc = (EFFECT_DESC_MAP[key] || (STICKER_HUG_MAP[key] ? "обнимашки дракончика" : "эффект")) + " (введи текст после :)";
+          hugSrc = getHugSrc(key);
+        }
+      }
+
+      if (!badge) {
+        effectPreviewBar.classList.remove("open");
+        effectPreviewThumb.classList.remove("visible");
+        effectPreviewThumb.removeAttribute("src");
+        return;
+      }
+
+      effectPreviewBadge.textContent = badge;
+      effectPreviewText.textContent = desc;
+      if (hugSrc) {
+        effectPreviewThumb.src = hugSrc;
+        effectPreviewThumb.classList.add("visible");
+      } else {
+        effectPreviewThumb.classList.remove("visible");
+        effectPreviewThumb.removeAttribute("src");
+      }
+      effectPreviewBar.classList.add("open");
+    }
+
+    clearEffectPrefixBtn.addEventListener("click", () => {
+      msgInput.value = msgInput.value.replace(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*/i, "");
+      msgInput.focus();
+      syncEffectPreviewBar();
+    });
 
     let typingTimeout = null, peerIsTyping = false, lastPeerData = null, peerReadAt = 0;
     if (myName) { nameInput.value = myName; roomInput.value = myRoom; startChat(); }
@@ -953,7 +784,8 @@
       const r = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "beyllid-room-1";
       if (!n) return alert("Введи своё имя");
       myName = n; myRoom = r;
-      localStorage.setItem("beyllid_name", myName); localStorage.setItem("beyllid_room", myRoom);
+      localStorage.setItem("beyllid_name", myName);
+      localStorage.setItem("beyllid_room", myRoom);
       startChat();
     });
     logoutBtn.addEventListener("click", () => { localStorage.removeItem("beyllid_name"); location.reload(); });
@@ -991,13 +823,16 @@
       bar.innerHTML = "";
       Object.entries(reactionsObj || {}).forEach(([uid, emo]) => {
         const pill = document.createElement("button");
-        pill.type = "button"; pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : ""); pill.textContent = emo;
+        pill.type = "button";
+        pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : "");
+        pill.textContent = emo;
         pill.addEventListener("click", () => toggleReaction(msgId, emo));
         bar.appendChild(pill);
       });
     }
     function buildReplyQuoteElement(replyTo) {
-      const quote = document.createElement("div"); quote.className = "reply-quote";
+      const quote = document.createElement("div");
+      quote.className = "reply-quote";
       const author = document.createElement("div"); author.className = "reply-quote-author"; author.textContent = replyTo.senderName || "Собеседник";
       const body = document.createElement("div"); body.className = "reply-quote-text"; body.textContent = replyTo.text || (replyTo.hasImage ? "Фото" : "");
       quote.appendChild(author); quote.appendChild(body);
@@ -1015,10 +850,7 @@
       const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc);
       const effect = m.effect || null;
       const isWhisper = Boolean(m.whisper) || effect === "f4";
-      messageStore[msgId] = {
-        id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"),
-        hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, ts: tsVal, isMine
-      };
+      messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, ts: tsVal, isMine };
       const row = document.getElementById("row-" + msgId);
       const bubble = row && row.querySelector(".msg");
       applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData));
@@ -1028,15 +860,19 @@
       if (metaEl) {
         const timeText = document.createElement("span");
         timeText.textContent = `${m.edited ? "ред. " : ""}${formatTime(m.ts)}`.trim();
-        metaEl.innerHTML = ""; metaEl.appendChild(timeText);
+        metaEl.innerHTML = "";
+        metaEl.appendChild(timeText);
         if (isMine) { const ticks = document.createElement("span"); ticks.className = "receipt-ticks sent"; metaEl.appendChild(ticks); renderReceiptTicks(metaEl, tsVal); }
       }
       renderReactionsBar(msgId, m.reactions);
     }
 
     function startChat() {
-      loginScreen.style.display = "none"; appScreen.style.display = "flex"; messagesEl.innerHTML = "";
-      cancelEditing(); cancelReply(); clearPendingPhoto();
+      loginScreen.style.display = "none";
+      appScreen.style.display = "flex";
+      messagesEl.innerHTML = "";
+      cancelEditing(); cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
+
       const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`), myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
       onValue(ref(db, ".info/connected"), (snap) => {
         if (snap.val() === true) {
@@ -1050,7 +886,12 @@
       onValue(ref(db, `rooms/${myRoom}/users`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); lastPeerData = entry ? entry[1] : null; updatePeerStatusUI(); refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/readAt`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); peerReadAt = entry ? Number(entry[1] || 0) : 0; refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/typing`), (snap) => { peerIsTyping = Boolean(Object.entries(snap.val() || {}).find(([id, val]) => id !== myId && val === true)); updatePeerStatusUI(); });
-      msgInput.addEventListener("input", () => { if (msgInput.value.trim().length > 0) sendTypingSignal(); else { clearTimeout(typingTimeout); set(myTypingRef, false); } });
+
+      msgInput.addEventListener("input", () => {
+        if (msgInput.value.trim().length > 0) sendTypingSignal();
+        else { clearTimeout(typingTimeout); set(myTypingRef, false); }
+        syncEffectPreviewBar();
+      });
 
       const msgsRef = query(ref(db, `rooms/${myRoom}/messages`), limitToLast(100));
       onChildAdded(msgsRef, (snap) => {
@@ -1058,32 +899,31 @@
         if (!m || document.getElementById("row-" + msgId)) return;
         const isMine = m.senderId === myId, isSticker = m.type === "sticker" || Boolean(m.stickerSrc);
         const row = document.createElement("div"); row.className = "msg-row " + (isMine ? "mine" : "other"); row.id = "row-" + msgId;
-        const swipeHint = document.createElement("div"); swipeHint.className = "swipe-reply-hint";
-        swipeHint.innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg>`;
+        const swipeHint = document.createElement("div"); swipeHint.className = "swipe-reply-hint"; swipeHint.innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg>`;
         const effect = m.effect || null;
         const isHeart = effect === "heartbeat" && !isSticker && !m.imageData;
         const effectClass = getEffectClass(effect, isSticker, Boolean(m.imageData));
-        const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (effectClass ? " " + effectClass : "");
+
+        const div = document.createElement("div");
+        div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (effectClass ? " " + effectClass : "");
         const isWhisper = Boolean(m.whisper) || effect === "f4";
+        let gestureMode = null;
+
         if (isWhisper && !isSticker && !m.imageData) {
           div.classList.add("whisper-mode");
           div.addEventListener("click", (e) => {
             if (gestureMode === "swipe") return;
+            const willReveal = !div.classList.contains("revealed");
             div.classList.toggle("revealed");
+            triggerHaptic(willReveal ? "medium" : "light");
             e.stopPropagation();
           });
         }
         if (!isMine) { const author = document.createElement("div"); author.className = "msg-author"; author.textContent = m.senderName || "Собеседник"; div.appendChild(author); }
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (effect === "f7" && !isSticker && !m.imageData) {
-          const tapBtn = document.createElement("button");
-          tapBtn.type = "button";
-          tapBtn.className = "f7-tap-btn";
-          tapBtn.textContent = "Tap 🔥";
-          tapBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            triggerFireSheepShow(div);
-          });
+          const tapBtn = document.createElement("button"); tapBtn.type = "button"; tapBtn.className = "f7-tap-btn"; tapBtn.textContent = "Tap 🔥";
+          tapBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerFireSheepShow(div); });
           div.appendChild(tapBtn);
         }
         if (isSticker) {
@@ -1091,16 +931,27 @@
           if (stickerObserver) stickerObserver.observe(sImg);
           div.appendChild(sImg);
         } else if (m.imageData) {
-          const img = document.createElement("img"); img.className = "msg-photo"; img.src = m.imageData; img.alt = "Фото"; img.draggable = false; div.appendChild(img);
+          const img = document.createElement("img"); img.className = "msg-photo"; img.src = m.imageData; img.alt = "Фото"; img.draggable = false;
+          div.appendChild(img);
         }
         const text = document.createElement("div"); text.id = "text-" + msgId; text.textContent = isSticker ? "" : (m.text || "");
         if (!isSticker) div.appendChild(text);
         const meta = document.createElement("div"); meta.className = "msg-meta"; meta.id = "meta-" + msgId; div.appendChild(meta);
 
-        let pressTimer = null, pointerIdActive = null, startX = 0, startY = 0, swipeDx = 0, gestureMode = null, swipeTriggered = false;
+        let pressTimer = null, pointerIdActive = null, startX = 0, startY = 0, swipeDx = 0, swipeTriggered = false;
         const SWIPE_THRESHOLD = 54;
-        function resetSwipeVisual() { div.classList.remove("returning"); div.classList.add("returning"); div.style.transform = "translateX(0px)"; swipeHint.style.opacity = "0"; swipeHint.style.transform = "translateY(-50%) scale(0.75)"; swipeHint.classList.remove("armed"); setTimeout(() => div.classList.remove("returning"), 190); }
-        div.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; pointerIdActive = e.pointerId; startX = e.clientX; startY = e.clientY; swipeDx = 0; gestureMode = null; swipeTriggered = false; div.classList.remove("returning"); clearSelection(); pressTimer = setTimeout(() => { if (gestureMode === null) { pointerIdActive = null; openActionOverlay(messageStore[msgId]); } }, 420); });
+        function resetSwipeVisual() {
+          div.classList.remove("returning"); div.classList.add("returning");
+          div.style.transform = "translateX(0px)";
+          swipeHint.style.opacity = "0"; swipeHint.style.transform = "translateY(-50%) scale(0.75)"; swipeHint.classList.remove("armed");
+          setTimeout(() => div.classList.remove("returning"), 190);
+        }
+        div.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          pointerIdActive = e.pointerId; startX = e.clientX; startY = e.clientY; swipeDx = 0; gestureMode = null; swipeTriggered = false;
+          div.classList.remove("returning"); clearSelection();
+          pressTimer = setTimeout(() => { if (gestureMode === null) { pointerIdActive = null; openActionOverlay(messageStore[msgId]); } }, 420);
+        });
         div.addEventListener("pointermove", (e) => {
           if (e.pointerId !== pointerIdActive) return;
           const dx = e.clientX - startX, dy = e.clientY - startY;
@@ -1110,61 +961,74 @@
             else return;
           }
           if (gestureMode === "swipe") {
-            swipeDx = Math.max(0, Math.min(dx, 96)); div.style.transform = `translateX(${swipeDx}px)`;
+            swipeDx = Math.max(0, Math.min(dx, 96));
+            div.style.transform = `translateX(${swipeDx}px)`;
             const progress = Math.min(swipeDx / SWIPE_THRESHOLD, 1);
-            swipeHint.style.opacity = String(progress); swipeHint.style.transform = `translateY(-50%) scale(${0.75 + progress * 0.3})`;
-            const armed = swipeDx >= SWIPE_THRESHOLD; swipeHint.classList.toggle("armed", armed);
-            if (armed && !swipeTriggered && navigator.vibrate) { swipeTriggered = true; navigator.vibrate(12); }
+            swipeHint.style.opacity = String(progress);
+            swipeHint.style.transform = `translateY(-50%) scale(${0.75 + progress * 0.3})`;
+            const armed = swipeDx >= SWIPE_THRESHOLD;
+            swipeHint.classList.toggle("armed", armed);
+            if (armed && !swipeTriggered) { swipeTriggered = true; triggerHaptic("light"); }
           }
         });
         function finishPointerGesture(e) {
-          if (e.pointerId !== pointerIdActive) return; clearTimeout(pressTimer);
+          if (e.pointerId !== pointerIdActive) return;
+          clearTimeout(pressTimer);
           const shouldReply = gestureMode === "swipe" && swipeDx >= SWIPE_THRESHOLD;
           try { if (div.hasPointerCapture && div.hasPointerCapture(e.pointerId)) div.releasePointerCapture(e.pointerId); } catch {}
-          pointerIdActive = null; gestureMode = null; resetSwipeVisual();
+          pointerIdActive = null; resetSwipeVisual();
           if (shouldReply) { clearSelection(); startReply(messageStore[msgId]); }
+          setTimeout(() => { gestureMode = null; }, 0);
         }
-        div.addEventListener("pointerup", finishPointerGesture); div.addEventListener("pointercancel", finishPointerGesture);
+        div.addEventListener("pointerup", finishPointerGesture);
+        div.addEventListener("pointercancel", finishPointerGesture);
         div.addEventListener("contextmenu", (e) => { e.preventDefault(); openActionOverlay(messageStore[msgId]); });
 
         const reactsBar = document.createElement("div"); reactsBar.className = "reactions-bar"; reactsBar.id = "reacts-" + msgId;
         row.appendChild(swipeHint);
-        if (isHeart) {
-          const glowEl = document.createElement("div");
-          glowEl.className = "heart-glow-layer";
-          row.appendChild(glowEl);
-        }
+        if (isHeart) { const glowEl = document.createElement("div"); glowEl.className = "heart-glow-layer"; row.appendChild(glowEl); }
         const hugSrc = getHugSrc(effect);
         if (hugSrc && !isSticker && !m.imageData) {
           row.classList.add("has-hug");
-          const hugImg = document.createElement("img");
-          hugImg.className = "hug-back-layer";
-          hugImg.src = hugSrc;
-          hugImg.alt = "";
-          hugImg.draggable = false;
+          const hugImg = document.createElement("img"); hugImg.className = "hug-back-layer"; hugImg.src = hugSrc; hugImg.alt = ""; hugImg.draggable = false;
           row.appendChild(hugImg);
         }
-        row.appendChild(div); row.appendChild(reactsBar); messagesEl.appendChild(row);
-        updateMessageBubble(msgId, m); messagesEl.scrollTop = messagesEl.scrollHeight;
+        row.appendChild(div); row.appendChild(reactsBar);
+        messagesEl.appendChild(row);
+        updateMessageBubble(msgId, m);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
         if (!isMine) markRoomRead();
         if (searchBar.classList.contains("open") && searchInput.value.trim()) applySearch();
       });
+
       onChildChanged(msgsRef, (snap) => { const m = snap.val(); if (m) updateMessageBubble(snap.key, m); });
-      onChildRemoved(msgsRef, (snap) => { const msgId = snap.key; delete messageStore[msgId]; delete messageReactionsMap[msgId]; if (editingMsgId === msgId) cancelEditing(); if (replyingToMeta && replyingToMeta.id === msgId) cancelReply(); const row = document.getElementById("row-" + msgId); if (row) row.remove(); });
+      onChildRemoved(msgsRef, (snap) => {
+        const msgId = snap.key;
+        delete messageStore[msgId]; delete messageReactionsMap[msgId];
+        if (editingMsgId === msgId) cancelEditing();
+        if (replyingToMeta && replyingToMeta.id === msgId) cancelReply();
+        const row = document.getElementById("row-" + msgId);
+        if (row) row.remove();
+      });
 
       msgForm.onsubmit = async (e) => {
         e.preventDefault();
         const text = msgInput.value.trim();
         if (!text && !pendingPhotoData) return;
         clearTimeout(typingTimeout); set(myTypingRef, false);
-        if (editingMsgId) { const targetId = editingMsgId; cancelEditing(); await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), { text, edited: true }); return; }
+        if (editingMsgId) {
+          const targetId = editingMsgId; cancelEditing();
+          await update(ref(db, `rooms/${myRoom}/messages/${targetId}`), { text, edited: true });
+          return;
+        }
         const parsed = pendingPhotoData ? { text, effect: null, whisper: false } : parseSecretEffect(text);
         const payload = { text: parsed.text, senderId: myId, senderName: myName, ts: Date.now() };
         if (parsed.effect) payload.effect = parsed.effect;
         if (parsed.whisper) payload.whisper = true;
         if (replyingToMeta) payload.replyTo = replyingToMeta;
-        if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; } else { payload.type = "text"; }
-        msgInput.value = ""; cancelReply(); clearPendingPhoto();
+        if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; }
+        else { payload.type = "text"; }
+        msgInput.value = ""; cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
         await push(ref(db, `rooms/${myRoom}/messages`), payload);
       };
     }
