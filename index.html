@@ -126,9 +126,15 @@
     .receipt-ticks.sent svg path { stroke: var(--muted); }
     .receipt-ticks.read svg path { stroke: var(--accent-glow); filter: drop-shadow(0 0 2px rgba(56, 214, 255, 0.55)); }
     .msg-author { font-size: 11px; font-weight: 600; color: var(--accent-glow); margin-bottom: 2px; }
-    .reactions-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; z-index: 2; }
-    .reaction-pill { background: #1C1F2B; border: 1px solid var(--border); border-radius: 12px; padding: 2px 7px; font-size: 13px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
-    .reaction-pill.mine-reaction { border-color: rgba(56, 214, 255, 0.65); background: rgba(43, 127, 255, 0.2); }
+
+    /* Левитирующие обычные реакции (смайлики) без рамки и с подсветкой */
+    .reactions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; padding: 0 8px; z-index: 4; }
+    .msg-row.mine .reactions-bar { justify-content: flex-end; }
+    .msg-row.other .reactions-bar { justify-content: flex-start; }
+    .reaction-pill { background: transparent; border: none; padding: 0 2px; font-size: 26px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 0 8px rgba(255, 128, 185, 0.72)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55)); animation: reactionFloat 3.2s ease-in-out infinite; transform-origin: center bottom; }
+    .reaction-pill:nth-child(2n) { animation-delay: -1.3s; }
+    .reaction-pill.mine-reaction { filter: drop-shadow(0 0 11px rgba(255, 158, 206, 0.96)) drop-shadow(0 0 18px rgba(56, 214, 255, 0.55)); }
+    @keyframes reactionFloat { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2.5deg); } }
 
     /* Левитирующие стикер-реакции S1..S9 (без текста, крупнее, розовая подсветка) */
     .sticker-reactions-layer { display: none; flex-wrap: wrap; gap: 8px; margin-top: -10px; padding: 0 8px; z-index: 4; }
@@ -195,7 +201,7 @@
     .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     #msgInput { flex: 1 1 auto; min-width: 0; width: 100%; background: #0D0F16; border: 1.5px solid var(--accent); box-shadow: 0 0 10px rgba(56, 214, 255, 0.35); border-radius: 20px; padding: 11px 13px; color: var(--text); font-size: 15px; outline: none; user-select: text; -webkit-user-select: text; }
     #sendBtn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%); border: none; color: #050B18; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 40px; font-weight: 800; font-size: 17px; }
-    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5, .hug-back-layer, .f7-tap-btn, .sticker-reaction-badge { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5, .hug-back-layer, .f7-tap-btn, .sticker-reaction-badge, .reaction-pill { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -410,47 +416,8 @@
     function closeActionOverlay() { activeMsgMeta = null; actionOverlay.classList.remove("open"); clearSelection(); }
     actionOverlay.addEventListener("click", (e) => { if (e.target === actionOverlay) closeActionOverlay(); });
     actionOverlay.addEventListener("contextmenu", (e) => e.preventDefault());
-
-    function openFramePicker(msgId) {
-      const meta = messageStore[msgId];
-      if (!meta || meta.isSticker || meta.hasImage) return;
-      framePickerGrid.innerHTML = "";
-      STICKERS.forEach((st) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "frame-option-btn";
-        btn.innerHTML = `<img src="${st.src}" alt="" /><span>${st.code}</span>`;
-        btn.addEventListener("click", async () => {
-          const effKey = st.code.toLowerCase();
-          if (meta.isMine) {
-            await update(ref(db, `rooms/${myRoom}/messages/${msgId}`), { effect: effKey });
-          } else {
-            msgInput.value = `${st.code}: ${msgInput.value}`.trim();
-            msgInput.focus();
-            syncEffectPreviewBar();
-          }
-          triggerHaptic("light");
-          framePickerOverlay.classList.remove("open");
-        });
-        framePickerGrid.appendChild(btn);
-      });
-      const clearBtn = document.createElement("button");
-      clearBtn.type = "button";
-      clearBtn.className = "frame-option-btn";
-      clearBtn.style.gridColumn = "1 / -1";
-      clearBtn.textContent = meta.isMine ? "Убрать рамку" : "Закрыть";
-      clearBtn.addEventListener("click", async () => {
-        if (meta.isMine) {
-          await update(ref(db, `rooms/${myRoom}/messages/${msgId}`), { effect: null, whisper: false });
-        }
-        framePickerOverlay.classList.remove("open");
-      });
-      framePickerGrid.appendChild(clearBtn);
-      framePickerOverlay.classList.add("open");
-      triggerHaptic("light");
-    }
+    function openFramePicker(msgId) { const meta = messageStore[msgId]; if (!meta || meta.isSticker || meta.hasImage) return; framePickerGrid.innerHTML = ""; STICKERS.forEach((st) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "frame-option-btn"; btn.innerHTML = `<img src="${st.src}" alt="" /><span>${st.code}</span>`; btn.addEventListener("click", async () => { const effKey = st.code.toLowerCase(); if (meta.isMine) { await update(ref(db, `rooms/${myRoom}/messages/${msgId}`), { effect: effKey }); } else { msgInput.value = `${st.code}: ${msgInput.value}`.trim(); msgInput.focus(); syncEffectPreviewBar(); } triggerHaptic("light"); framePickerOverlay.classList.remove("open"); }); framePickerGrid.appendChild(btn); }); const clearBtn = document.createElement("button"); clearBtn.type = "button"; clearBtn.className = "frame-option-btn"; clearBtn.style.gridColumn = "1 / -1"; clearBtn.textContent = meta.isMine ? "Убрать рамку" : "Закрыть"; clearBtn.addEventListener("click", async () => { if (meta.isMine) { await update(ref(db, `rooms/${myRoom}/messages/${msgId}`), { effect: null, whisper: false }); } framePickerOverlay.classList.remove("open"); }); framePickerGrid.appendChild(clearBtn); framePickerOverlay.classList.add("open"); triggerHaptic("light"); }
     framePickerOverlay.addEventListener("click", (e) => { if (e.target === framePickerOverlay) framePickerOverlay.classList.remove("open"); });
-
     function startReply(msgMeta) { if (!msgMeta) return; replyingToMeta = { id: msgMeta.id, senderName: msgMeta.senderName || "Собеседник", text: msgMeta.text || "", hasImage: Boolean(msgMeta.hasImage || msgMeta.isSticker) }; replyLabel.textContent = `Ответ ${replyingToMeta.senderName}`; replyPreview.textContent = (replyingToMeta.text || (replyingToMeta.hasImage ? "Стикер / Фото" : "")) + " · S1–S9 = стикер-реакция"; replyBar.classList.add("open"); msgInput.focus(); }
     function cancelReply() { replyingToMeta = null; replyBar.classList.remove("open"); replyPreview.textContent = ""; }
     cancelReplyBtn.addEventListener("click", cancelReply);
@@ -477,24 +444,7 @@
     function syncEffectPreviewBar() { if (!effectPreviewBar || editingMsgId || pendingPhotoData) { effectPreviewBar?.classList.remove("open"); return; } const raw = msgInput.value.trim(); const prefixOnlyMatch = raw.match(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*$/i); const parsed = parseSecretEffect(raw); let badge = "", desc = "", hugSrc = null; if (parsed.effect) { badge = parsed.badge; const baseDesc = EFFECT_DESC_MAP[parsed.effect] || (parsed.hugCode ? "обнимашки дракончика" : "эффект"); desc = parsed.whisper && parsed.hugCode ? `${baseDesc} + шёпот` : baseDesc; hugSrc = getHugSrc(parsed.effect); } else if (prefixOnlyMatch) { const token = prefixOnlyMatch[1].replace(/\s+/g, "").toUpperCase(); const comboHug = token.match(/^(S[1-9])[-_]?F4$/); if (comboHug) { const hugKey = comboHug[1].toLowerCase(); badge = `${comboHug[1]} + F4`; desc = "обнимашки дракончика + шёпот (введи текст после :)"; hugSrc = getHugSrc(hugKey); } else { const key = token.toLowerCase(); badge = token; desc = (EFFECT_DESC_MAP[key] || (STICKER_HUG_MAP[key] ? "обнимашки дракончика" : "эффект")) + (replyingToMeta && STICKER_HUG_MAP[key] ? " · отправится как стикер-реакция" : " (введи текст после :)"); hugSrc = getHugSrc(key); } } if (!badge) { effectPreviewBar.classList.remove("open"); effectPreviewThumb.classList.remove("visible"); effectPreviewThumb.removeAttribute("src"); return; } effectPreviewBadge.textContent = badge; effectPreviewText.textContent = desc; if (hugSrc) { effectPreviewThumb.src = hugSrc; effectPreviewThumb.classList.add("visible"); } else { effectPreviewThumb.classList.remove("visible"); effectPreviewThumb.removeAttribute("src"); } effectPreviewBar.classList.add("open"); }
     clearEffectPrefixBtn.addEventListener("click", () => { msgInput.value = msgInput.value.replace(/^[«"“‟']?\s*(S[1-9]\s*[-_ ]?\s*F4|F[0-7]|S[1-9])\s*[»"”‟']?\s*:?\s*/i, ""); msgInput.focus(); syncEffectPreviewBar(); });
     async function toggleStickerReaction(targetMsgId, stickerData) { if (!myRoom || !myId || !targetMsgId) return; const r = ref(db, `rooms/${myRoom}/messages/${targetMsgId}/stickerReactions/${myId}`); const existing = messageStore[targetMsgId]?.stickerReactions?.[myId]; if (existing && existing.stickerSrc === stickerData.stickerSrc) { await remove(r); } else { await set(r, { code: stickerData.code, stickerId: stickerData.stickerId, stickerSrc: stickerData.stickerSrc, label: stickerData.label, senderName: myName, ts: Date.now() }); } triggerHaptic("light"); }
-    function renderStickerReactions(msgId, stickerReactionsObj) {
-      const layer = document.getElementById("sticker-reacts-" + msgId);
-      if (!layer) return;
-      layer.innerHTML = "";
-      const entries = Object.entries(stickerReactionsObj || {});
-      if (!entries.length) { layer.style.display = "none"; return; }
-      layer.style.display = "flex";
-      entries.forEach(([uid, item]) => {
-        if (!item?.stickerSrc) return;
-        const badge = document.createElement("button");
-        badge.type = "button";
-        badge.className = "sticker-reaction-badge" + (uid === myId ? " mine-reaction" : "");
-        badge.title = `${item.senderName || ""}: ${item.label || item.code || ""}`.trim();
-        badge.innerHTML = `<img src="${item.stickerSrc}" alt="Стикер" loading="lazy" />`;
-        badge.addEventListener("click", (e) => { e.stopPropagation(); if (uid === myId) { remove(ref(db, `rooms/${myRoom}/messages/${msgId}/stickerReactions/${myId}`)); triggerHaptic("light"); } else { toggleStickerReaction(msgId, item); } });
-        layer.appendChild(badge);
-      });
-    }
+    function renderStickerReactions(msgId, stickerReactionsObj) { const layer = document.getElementById("sticker-reacts-" + msgId); if (!layer) return; layer.innerHTML = ""; const entries = Object.entries(stickerReactionsObj || {}); if (!entries.length) { layer.style.display = "none"; return; } layer.style.display = "flex"; entries.forEach(([uid, item]) => { if (!item?.stickerSrc) return; const badge = document.createElement("button"); badge.type = "button"; badge.className = "sticker-reaction-badge" + (uid === myId ? " mine-reaction" : ""); badge.title = `${item.senderName || ""}: ${item.label || item.code || ""}`.trim(); badge.innerHTML = `<img src="${item.stickerSrc}" alt="Стикер" loading="lazy" />`; badge.addEventListener("click", (e) => { e.stopPropagation(); if (uid === myId) { remove(ref(db, `rooms/${myRoom}/messages/${msgId}/stickerReactions/${myId}`)); triggerHaptic("light"); } else { toggleStickerReaction(msgId, item); } }); layer.appendChild(badge); }); }
     let typingTimeout = null, peerIsTyping = false, lastPeerData = null, peerReadAt = 0;
     if (myName) { nameInput.value = myName; roomInput.value = myRoom; startChat(); }
     joinBtn.addEventListener("click", () => { const n = nameInput.value.trim(); const r = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "beyllid-room-1"; if (!n) return alert("Введи своё имя"); myName = n; myRoom = r; localStorage.setItem("beyllid_name", myName); localStorage.setItem("beyllid_room", myRoom); startChat(); });
