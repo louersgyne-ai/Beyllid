@@ -22,8 +22,11 @@
     #appScreen { display: none; flex-direction: column; height: 100dvh; max-width: 720px; width: 100%; margin: 0 auto; position: relative; min-width: 0; }
     header { background: var(--surface-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; z-index: 15; position: relative; }
     .peer-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .avatar { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, #162238, #1E355C); border: 1px solid rgba(56, 214, 255, 0.35); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent-glow); font-size: 17px; position: relative; flex-shrink: 0; }
-    .dot { position: absolute; bottom: -2px; right: -2px; width: 11px; height: 11px; border-radius: 50%; background: #555E70; border: 2px solid var(--surface); }
+    .avatar { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, #162238, #1E355C); border: 1px solid rgba(56, 214, 255, 0.35); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent-glow); font-size: 17px; position: relative; flex-shrink: 0; cursor: pointer; overflow: visible; }
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: none; }
+    .avatar.has-img .avatar-img { display: block; }
+    .avatar.has-img .avatar-letter { display: none; }
+    .dot { position: absolute; bottom: -2px; right: -2px; width: 11px; height: 11px; border-radius: 50%; background: #555E70; border: 2px solid var(--surface); z-index: 2; }
     .dot.online { background: var(--accent-glow); box-shadow: 0 0 10px var(--accent); }
     .peer-name { font-weight: 700; font-size: 16px; line-height: 1.2; }
     .peer-status { font-size: 12px; color: var(--muted); transition: color 0.2s; }
@@ -36,6 +39,8 @@
     .header-menu-item:last-child { border-bottom: none; }
     .header-menu-item:active { background: rgba(255, 255, 255, 0.06); }
     .header-menu-item.danger { color: var(--danger); }
+    .menu-avatar-preview { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; border: 1px solid rgba(56, 214, 255, 0.45); display: none; }
+    .menu-avatar-preview.visible { display: block; }
     #searchBar { display: none; background: #11141D; border-bottom: 1px solid var(--border); padding: 8px 12px; align-items: center; gap: 8px; z-index: 10; }
     #searchBar.open { display: flex; }
     #searchInput { flex: 1; min-width: 0; background: #090B11; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; color: var(--text); font-size: 14px; outline: none; }
@@ -119,7 +124,7 @@
     .msg.other .reply-quote { background: rgba(255, 255, 255, 0.06); border-left-color: var(--muted); }
     .reply-quote-author { font-weight: 700; margin-bottom: 1px; }
     .reply-quote-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
-    .msg-photo { display: block; width: 100%; max-width: 260px; max-height: 320px; object-fit: cover; border-radius: 12px; margin-bottom: 6px; }
+    .msg-photo { display: block; width: 100%; max-width: 260px; max-height: 320px; object-fit: cover; border-radius: 12px; margin-bottom: 6px; cursor: zoom-in; }
     .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 11px; line-height: 1; margin-top: 5px; opacity: 0.86; }
     .receipt-ticks { display: inline-flex; align-items: center; justify-content: center; height: 12px; flex-shrink: 0; }
     .receipt-ticks svg { width: 22px; height: 12px; display: block; overflow: visible; }
@@ -145,6 +150,12 @@
     .sticker-reaction-badge img { width: 58px; height: 58px; object-fit: contain; display: block; filter: drop-shadow(0 0 10px rgba(255, 128, 185, 0.85)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); }
     .sticker-reaction-badge.mine-reaction img { filter: drop-shadow(0 0 13px rgba(255, 158, 206, 0.98)) drop-shadow(0 0 22px rgba(255, 92, 168, 0.55)); }
     @keyframes stickerReactionFloat { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+
+    /* Просмотрщик фото на весь экран */
+    #photoLightbox { display: none; position: fixed; inset: 0; background: rgba(5, 6, 10, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 80; align-items: center; justify-content: center; padding: 18px; }
+    #photoLightbox.open { display: flex; animation: popIn 0.14s ease-out; }
+    #photoLightboxImg { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85); }
+    #closeLightboxBtn { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
     /* Быстрый выбор рамки S1..S9 по двойному тапу */
     #framePickerOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 45; align-items: center; justify-content: center; padding: 16px; }
@@ -217,7 +228,11 @@
   <div id="appScreen">
     <header>
       <div class="peer-info">
-        <div class="avatar" id="peerAvatar">B<span class="dot" id="peerDot"></span></div>
+        <div class="avatar" id="peerAvatar" title="Нажми, чтобы открыть фото">
+          <span class="avatar-letter" id="peerAvatarLetter">B</span>
+          <img class="avatar-img" id="peerAvatarImg" alt="Аватар" />
+          <span class="dot" id="peerDot"></span>
+        </div>
         <div>
           <div class="peer-name" id="peerName">Beyllid</div>
           <div class="peer-status" id="peerStatus">ожидание собеседника...</div>
@@ -225,6 +240,10 @@
       </div>
       <button class="menu-btn" id="headerMenuBtn" type="button" aria-label="Меню">⋮</button>
       <div id="headerMenu">
+        <button class="header-menu-item" id="setAvatarBtn" type="button">
+          <span>Мой аватар</span>
+          <img class="menu-avatar-preview" id="menuAvatarPreview" alt="" />
+        </button>
         <button class="header-menu-item" id="openSearchBtn" type="button"><span>Поиск по чату</span></button>
         <button class="header-menu-item" id="openStickersMenuBtn" type="button"><span>Стикеры</span></button>
         <button class="header-menu-item danger" id="logoutBtn" type="button"><span>Выйти</span></button>
@@ -270,6 +289,7 @@
       <button id="clearEffectPrefixBtn" class="bar-cancel" type="button" title="Убрать префикс эффекта">✕</button>
     </div>
     <input id="photoInput" type="file" accept="image/*" hidden />
+    <input id="avatarInput" type="file" accept="image/*" hidden />
     <form class="composer" id="msgForm">
       <button id="emojiToggleBtn" class="icon-btn" type="button" aria-label="Смайлики и стикеры">🖤</button>
       <button id="attachBtn" class="icon-btn" type="button" aria-label="Прикрепить фото">
@@ -300,6 +320,10 @@
       <div class="frame-picker-grid" id="framePickerGrid"></div>
     </div>
   </div>
+  <div id="photoLightbox" aria-modal="true" role="dialog">
+    <button id="closeLightboxBtn" type="button" aria-label="Закрыть фото">✕</button>
+    <img id="photoLightboxImg" alt="Фото" />
+  </div>
   <div id="fireSheepOverlay">
     <div class="fire-wave"></div>
     <div class="sheep-actor" id="sheepActor">🐑</div>
@@ -319,6 +343,9 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const headerMenuBtn = document.getElementById("headerMenuBtn");
     const headerMenu = document.getElementById("headerMenu");
+    const setAvatarBtn = document.getElementById("setAvatarBtn");
+    const menuAvatarPreview = document.getElementById("menuAvatarPreview");
+    const avatarInput = document.getElementById("avatarInput");
     const openSearchBtn = document.getElementById("openSearchBtn");
     const openStickersMenuBtn = document.getElementById("openStickersMenuBtn");
     const searchBar = document.getElementById("searchBar");
@@ -342,6 +369,8 @@
     const cancelReplyBtn = document.getElementById("cancelReplyBtn");
     const peerNameEl = document.getElementById("peerName");
     const peerAvatarEl = document.getElementById("peerAvatar");
+    const peerAvatarLetterEl = document.getElementById("peerAvatarLetter");
+    const peerAvatarImgEl = document.getElementById("peerAvatarImg");
     const peerStatusEl = document.getElementById("peerStatus");
     const peerDotEl = document.getElementById("peerDot");
     const emojiToggleBtn = document.getElementById("emojiToggleBtn");
@@ -355,6 +384,9 @@
     const stickerReactionPicker = document.getElementById("stickerReactionPicker");
     const framePickerOverlay = document.getElementById("framePickerOverlay");
     const framePickerGrid = document.getElementById("framePickerGrid");
+    const photoLightbox = document.getElementById("photoLightbox");
+    const photoLightboxImg = document.getElementById("photoLightboxImg");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
     const ownerActions = document.getElementById("ownerActions");
     const replyMsgBtn = document.getElementById("replyMsgBtn");
     const editMsgBtn = document.getElementById("editMsgBtn");
@@ -368,6 +400,24 @@
     const effectPreviewBadge = document.getElementById("effectPreviewBadge");
     const effectPreviewText = document.getElementById("effectPreviewText");
     const clearEffectPrefixBtn = document.getElementById("clearEffectPrefixBtn");
+
+    function openLightbox(src) {
+      if (!src) return;
+      photoLightboxImg.src = src;
+      photoLightbox.classList.add("open");
+    }
+    function closeLightbox() {
+      photoLightbox.classList.remove("open");
+      photoLightboxImg.removeAttribute("src");
+    }
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+    photoLightbox.addEventListener("click", (e) => {
+      if (e.target === photoLightbox) closeLightbox();
+    });
+    peerAvatarEl.addEventListener("click", () => {
+      if (lastPeerData?.avatar) openLightbox(lastPeerData.avatar);
+    });
+
     let fireShowTimer = null;
     function triggerFireSheepShow(bubbleDiv) { if (fireSheepOverlay.classList.contains("active")) return; fireSheepOverlay.classList.remove("active"); void fireSheepOverlay.offsetWidth; fireSheepOverlay.classList.add("active"); clearTimeout(fireShowTimer); setTimeout(() => { if (bubbleDiv) bubbleDiv.classList.add("revealed"); }, 1150); fireShowTimer = setTimeout(() => { fireSheepOverlay.classList.remove("active"); }, 2350); }
     const EMOJIS = ["😂","😊","🥰","😍","😘","😉","😎","🤩","🥺","😭","😤","🤔","🤗","😴","🫠","🤪","❤️","🖤","🤍","💚","💙","💜","🧡","💛","💖","💗","💓","💞","💘","💔","❤️‍🔥","✨","🔥","👍","👎","🤝","🙏","👏","🙌","💪","🙈","🙉","🙊","💀","👻","🤡","🎉","🥀"];
@@ -406,10 +456,16 @@
     let pendingPhotoData = null, activeMsgMeta = null, editingMsgId = null, replyingToMeta = null;
     function estimateBase64Bytes(dataUrl) { const base64 = (dataUrl || "").split(",")[1] || ""; return Math.floor((base64.length * 3) / 4); }
     function compressImageSmart(file, { maxBytes = 220 * 1024, startSide = 960, minSide = 520 } = {}) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { let side = startSide, quality = 0.72, bestDataUrl = ""; for (let step = 0; step < 6; step++) { let { width, height } = img; if (width > side || height > side) { if (width >= height) { height = Math.round((height * side) / width); width = side; } else { width = Math.round((width * side) / height); height = side; } } const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height; canvas.getContext("2d").drawImage(img, 0, 0, width, height); bestDataUrl = canvas.toDataURL("image/jpeg", quality); if (estimateBase64Bytes(bestDataUrl) <= maxBytes) break; if (quality > 0.48) quality = Number((quality - 0.12).toFixed(2)); else if (side > minSide) { side = Math.max(minSide, Math.round(side * 0.78)); quality = 0.65; } else break; } resolve({ dataUrl: bestDataUrl, bytes: estimateBase64Bytes(bestDataUrl) }); }; img.onerror = reject; img.src = reader.result; }; reader.onerror = reject; reader.readAsDataURL(file); }); }
+    function compressAvatarSquare(file, size = 256) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size; const ctx = canvas.getContext("2d"); const minDim = Math.min(img.width, img.height); const sx = (img.width - minDim) / 2; const sy = (img.height - minDim) / 2; ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size); resolve(canvas.toDataURL("image/jpeg", 0.8)); }; img.onerror = reject; img.src = reader.result; }; reader.onerror = reject; reader.readAsDataURL(file); }); }
     attachBtn.addEventListener("click", () => photoInput.click());
     photoInput.addEventListener("change", async () => { const file = photoInput.files?.[0]; if (!file) return; try { const { dataUrl, bytes } = await compressImageSmart(file); pendingPhotoData = dataUrl; photoPreview.textContent = `${file.name || "фото"} · ~${Math.round(bytes / 1024)} КБ`; photoBar.classList.add("open"); syncEffectPreviewBar(); } catch { alert("Не удалось сжать фото"); } photoInput.value = ""; });
     function clearPendingPhoto() { pendingPhotoData = null; photoBar.classList.remove("open"); photoPreview.textContent = "выбрано"; syncEffectPreviewBar(); }
     cancelPhotoBtn.addEventListener("click", clearPendingPhoto);
+    let myAvatar = localStorage.getItem("beyllid_avatar") || "";
+    function syncMyAvatarPreview() { if (myAvatar) { menuAvatarPreview.src = myAvatar; menuAvatarPreview.classList.add("visible"); } else { menuAvatarPreview.classList.remove("visible"); menuAvatarPreview.removeAttribute("src"); } }
+    syncMyAvatarPreview();
+    setAvatarBtn.addEventListener("click", () => { headerMenu.classList.remove("open"); headerMenuBtn.classList.remove("active"); avatarInput.click(); });
+    avatarInput.addEventListener("change", async () => { const file = avatarInput.files?.[0]; if (!file) return; try { const dataUrl = await compressAvatarSquare(file); myAvatar = dataUrl; localStorage.setItem("beyllid_avatar", myAvatar); syncMyAvatarPreview(); if (myRoom && myId) { await update(ref(db, `rooms/${myRoom}/users/${myId}`), { avatar: myAvatar }); } triggerHaptic("light"); } catch { alert("Не удалось обновить аватар"); } avatarInput.value = ""; });
     QUICK_REACTIONS.forEach((emo) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "react-btn"; btn.textContent = emo; btn.addEventListener("click", async () => { if (activeMsgMeta) await toggleReaction(activeMsgMeta.id, emo); closeActionOverlay(); }); reactionPicker.appendChild(btn); });
     STICKERS.forEach((st) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "sticker-react-btn"; btn.title = `${st.code}: ${st.label}`; btn.innerHTML = `<img src="${st.src}" alt="${st.code}" loading="lazy" /><span>${st.code}</span>`; btn.addEventListener("click", async () => { if (!activeMsgMeta) return; const targetId = activeMsgMeta.id; closeActionOverlay(); await toggleStickerReaction(targetId, { code: st.code, stickerId: st.id, stickerSrc: st.src, label: st.label }); }); stickerReactionPicker.appendChild(btn); });
     function openActionOverlay(msgMeta) { if (!msgMeta) return; clearSelection(); activeMsgMeta = msgMeta; ownerActions.style.display = msgMeta.isMine ? "block" : "none"; actionOverlay.classList.add("open"); triggerHaptic("light"); }
@@ -450,7 +506,7 @@
     joinBtn.addEventListener("click", () => { const n = nameInput.value.trim(); const r = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "beyllid-room-1"; if (!n) return alert("Введи своё имя"); myName = n; myRoom = r; localStorage.setItem("beyllid_name", myName); localStorage.setItem("beyllid_room", myRoom); startChat(); });
     logoutBtn.addEventListener("click", () => { localStorage.removeItem("beyllid_name"); location.reload(); });
     function formatTime(ts) { if (!ts) return ""; return new Date(ts).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); }
-    function updatePeerStatusUI() { if (!lastPeerData) { peerNameEl.textContent = "Beyllid"; peerStatusEl.textContent = "ожидание собеседника..."; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); return; } peerNameEl.textContent = lastPeerData.name || "Собеседник"; peerAvatarEl.firstChild.textContent = (lastPeerData.name || "B")[0].toUpperCase(); if (peerIsTyping) { peerStatusEl.textContent = "печатает..."; peerStatusEl.classList.add("typing"); peerDotEl.classList.add("online"); } else if (lastPeerData.online) { peerStatusEl.textContent = "в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.add("online"); } else { peerStatusEl.textContent = lastPeerData.lastSeen ? `был(а) в ${formatTime(lastPeerData.lastSeen)}` : "не в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); } }
+    function updatePeerStatusUI() { if (!lastPeerData) { peerNameEl.textContent = "Beyllid"; peerAvatarLetterEl.textContent = "B"; peerAvatarEl.classList.remove("has-img"); peerAvatarImgEl.removeAttribute("src"); peerStatusEl.textContent = "ожидание собеседника..."; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); return; } peerNameEl.textContent = lastPeerData.name || "Собеседник"; peerAvatarLetterEl.textContent = (lastPeerData.name || "B")[0].toUpperCase(); if (lastPeerData.avatar) { peerAvatarImgEl.src = lastPeerData.avatar; peerAvatarEl.classList.add("has-img"); } else { peerAvatarEl.classList.remove("has-img"); peerAvatarImgEl.removeAttribute("src"); } if (peerIsTyping) { peerStatusEl.textContent = "печатает..."; peerStatusEl.classList.add("typing"); peerDotEl.classList.add("online"); } else if (lastPeerData.online) { peerStatusEl.textContent = "в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.add("online"); } else { peerStatusEl.textContent = lastPeerData.lastSeen ? `был(а) в ${formatTime(lastPeerData.lastSeen)}` : "не в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); } }
     function renderReceiptTicks(metaEl, msgTs) { if (!metaEl) return; const ticksEl = metaEl.querySelector(".receipt-ticks"); if (!ticksEl) return; const tsNum = typeof msgTs === "number" ? msgTs : 0; if (peerReadAt && tsNum && peerReadAt >= tsNum) { ticksEl.className = "receipt-ticks read"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M2.2 6.6L5.5 9.8L12.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 6.6L10.9 9.8L19.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; } else { ticksEl.className = "receipt-ticks sent"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M6.8 6.6L10.1 9.8L17.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; } }
     function refreshAllReceipts() { Object.entries(messageStore).forEach(([msgId, meta]) => { if (meta.isMine) renderReceiptTicks(document.getElementById("meta-" + msgId), meta.ts); }); }
     function markRoomRead() { if (document.visibilityState !== "hidden") set(ref(db, `rooms/${myRoom}/readAt/${myId}`), Date.now()); }
@@ -463,7 +519,16 @@
       loginScreen.style.display = "none"; appScreen.style.display = "flex"; messagesEl.innerHTML = "";
       cancelEditing(); cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
       const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`), myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`);
-      onValue(ref(db, ".info/connected"), (snap) => { if (snap.val() === true) { onDisconnect(myPresenceRef).set({ name: myName, online: false, lastSeen: serverTimestamp() }); onDisconnect(myTypingRef).set(false); set(myPresenceRef, { name: myName, online: true, lastSeen: serverTimestamp() }); markRoomRead(); } });
+      onValue(ref(db, ".info/connected"), (snap) => {
+        if (snap.val() === true) {
+          onDisconnect(myPresenceRef).update({ online: false, lastSeen: serverTimestamp() });
+          onDisconnect(myTypingRef).set(false);
+          const presencePayload = { name: myName, online: true, lastSeen: serverTimestamp() };
+          if (myAvatar) presencePayload.avatar = myAvatar;
+          update(myPresenceRef, presencePayload);
+          markRoomRead();
+        }
+      });
       document.addEventListener("visibilitychange", markRoomRead);
       onValue(ref(db, `rooms/${myRoom}/users`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); lastPeerData = entry ? entry[1] : null; updatePeerStatusUI(); refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/readAt`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); peerReadAt = entry ? Number(entry[1] || 0) : 0; refreshAllReceipts(); });
@@ -485,7 +550,19 @@
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (effect === "f7" && !isSticker && !m.imageData) { const tapBtn = document.createElement("button"); tapBtn.type = "button"; tapBtn.className = "f7-tap-btn"; tapBtn.textContent = "Tap 🔥"; tapBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerFireSheepShow(div); }); div.appendChild(tapBtn); }
         if (isSticker) { const sImg = document.createElement("img"); sImg.className = "msg-sticker"; sImg.src = m.stickerSrc || `${m.stickerId}.png`; sImg.alt = m.text || "Стикер"; sImg.draggable = false; div.appendChild(sImg); }
-        else if (m.imageData) { const img = document.createElement("img"); img.className = "msg-photo"; img.src = m.imageData; img.alt = "Фото"; img.draggable = false; div.appendChild(img); }
+        else if (m.imageData) {
+          const img = document.createElement("img");
+          img.className = "msg-photo";
+          img.src = m.imageData;
+          img.alt = "Фото";
+          img.draggable = false;
+          img.addEventListener("click", (e) => {
+            if (gestureMode === "swipe") return;
+            e.stopPropagation();
+            openLightbox(m.imageData);
+          });
+          div.appendChild(img);
+        }
         const text = document.createElement("div"); text.id = "text-" + msgId; text.textContent = isSticker ? "" : (m.text || ""); if (!isSticker) div.appendChild(text);
         const meta = document.createElement("div"); meta.className = "msg-meta"; meta.id = "meta-" + msgId; div.appendChild(meta);
         let pressTimer = null, pointerIdActive = null, startX = 0, startY = 0, swipeDx = 0, swipeTriggered = false;
