@@ -70,7 +70,7 @@
     .msg.heart-msg > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { font-size: 13px; line-height: 1.25; max-height: 76px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; color: #FFF6F8; text-shadow: 0 1px 8px rgba(255, 120, 155, 0.45); }
     .msg.heart-msg .msg-meta { justify-content: center; margin-top: 6px; font-size: 10px; color: #FFF4F7; }
     .msg.heart-msg .receipt-ticks.sent svg path, .msg.heart-msg .receipt-ticks.read svg path { stroke: #FFF6F8; filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)); }
-    /* F1..F9 */
+    /* F1..F10 */
     .msg.effect-f1 { border-color: rgba(255, 196, 120, 0.85) !important; background: linear-gradient(145deg, rgba(64, 38, 22, 0.96), rgba(30, 20, 18, 0.96)) !important; box-shadow: 0 0 18px rgba(255, 176, 92, 0.48), inset 0 0 14px rgba(255, 198, 126, 0.16); animation: effectWarmBreath 3.6s ease-in-out infinite; }
     @keyframes effectWarmBreath { 0%, 100% { box-shadow: 0 0 12px rgba(255, 176, 92, 0.35), inset 0 0 10px rgba(255, 198, 126, 0.12); } 50% { box-shadow: 0 0 24px rgba(255, 196, 112, 0.72), inset 0 0 18px rgba(255, 212, 148, 0.24); } }
     .msg.effect-f2 { border-color: rgba(128, 148, 235, 0.65) !important; background: linear-gradient(145deg, rgba(20, 24, 48, 0.94), rgba(12, 14, 28, 0.94)) !important; opacity: 0.84; animation: effectSleepFade 4.8s ease-in-out infinite; }
@@ -103,13 +103,44 @@
     .msg.effect-f7.revealed .msg-meta { color: #FFD1A9; text-shadow: 0 0 8px rgba(255, 92, 34, 0.7); }
     @keyframes fireTextAppear { 0% { opacity: 0; transform: scale(0.88); filter: blur(4px); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
     @keyframes fireTextFlicker { 0%, 100% { text-shadow: 0 0 6px #FFD166, 0 0 14px #FF7A18, 0 0 24px #FF3D00; } 50% { text-shadow: 0 0 9px #FFE082, 0 0 20px #FF9100, 0 0 34px #FF2A00; } }
-    /* F8: розовая рамка пузыря с подсветкой как у стикер-реакций */
     .msg.effect-f8 { border: 1.5px solid rgba(255, 158, 206, 0.92) !important; background: linear-gradient(155deg, rgba(48, 20, 38, 0.97), rgba(20, 14, 26, 0.98)) !important; box-shadow: 0 0 14px rgba(255, 128, 185, 0.72), 0 0 28px rgba(255, 92, 168, 0.35), inset 0 0 14px rgba(255, 180, 218, 0.16) !important; animation: effectPinkGlow 3.2s ease-in-out infinite; }
     @keyframes effectPinkGlow { 0%, 100% { box-shadow: 0 0 12px rgba(255, 128, 185, 0.58), 0 0 24px rgba(255, 92, 168, 0.28), inset 0 0 12px rgba(255, 180, 218, 0.14); } 50% { box-shadow: 0 0 20px rgba(255, 158, 206, 0.95), 0 0 38px rgba(255, 92, 168, 0.52), inset 0 0 18px rgba(255, 200, 230, 0.24); } }
-    /* F9: без рамки, крупный курсив с переливающимся неоновым свечением */
     .msg.effect-f9 { background: transparent !important; border: none !important; box-shadow: none !important; padding: 6px 4px; }
     .msg.effect-f9 > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { font-size: 20px; font-style: italic; font-weight: 700; line-height: 1.32; color: #F4FAFF; text-shadow: 0 0 8px rgba(102, 236, 255, 0.85), 0 0 18px rgba(255, 122, 198, 0.65), 0 0 30px rgba(164, 124, 255, 0.55); animation: effectAuroraItalic 3.4s ease-in-out infinite; }
     @keyframes effectAuroraItalic { 0%, 100% { color: #F2FAFF; text-shadow: 0 0 8px rgba(102, 236, 255, 0.9), 0 0 18px rgba(255, 122, 198, 0.62), 0 0 30px rgba(164, 124, 255, 0.45); } 50% { color: #FFF4FA; text-shadow: 0 0 10px rgba(255, 142, 208, 0.95), 0 0 22px rgba(176, 132, 255, 0.78), 0 0 36px rgba(86, 230, 255, 0.62); } }
+
+    /* F10: компактный левитирующий конверт-погремушка в ленте */
+    .msg.effect-f10 { background: linear-gradient(150deg, rgba(66, 22, 34, 0.96), rgba(24, 18, 36, 0.98)) !important; border: 1.5px solid rgba(255, 206, 122, 0.88) !important; box-shadow: 0 0 18px rgba(255, 184, 92, 0.42), 0 0 28px rgba(255, 92, 148, 0.25) !important; padding: 12px 14px; min-width: 196px; animation: envelopeLevitateRattle 3.2s ease-in-out infinite; }
+    .msg.effect-f10 > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { display: none; }
+    .f10-envelope-btn { width: 100%; background: transparent; border: none; color: #FFF5E4; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 0; }
+    .f10-envelope-icon { font-size: 38px; line-height: 1; filter: drop-shadow(0 0 12px rgba(255, 210, 120, 0.85)); }
+    .f10-envelope-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #FFE3AE; }
+    .f10-envelope-hint { font-size: 11px; color: #FFD2E4; opacity: 0.9; }
+    @keyframes envelopeLevitateRattle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      10% { transform: translateY(-4px) rotate(-4deg); }
+      16% { transform: translateY(-4px) rotate(4.5deg); }
+      22% { transform: translateY(-3px) rotate(-3deg); }
+      28% { transform: translateY(-2px) rotate(0deg); }
+      55% { transform: translateY(-7px) rotate(1deg); }
+      82% { transform: translateY(-3px) rotate(-2.5deg); }
+      88% { transform: translateY(-3px) rotate(2.5deg); }
+    }
+
+    /* Оверлей развёрнутой открытки F10 */
+    #cardOverlay { display: none; position: fixed; inset: 0; background: rgba(5, 6, 12, 0.84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 95; align-items: center; justify-content: center; padding: 18px; }
+    #cardOverlay.open { display: flex; animation: popIn 0.24s cubic-bezier(0.22, 1.25, 0.36, 1); }
+    .holiday-card { position: relative; width: 100%; max-width: 400px; min-height: 310px; border-radius: 26px; padding: 28px 24px 22px; background: radial-gradient(circle at 50% 0%, rgba(255, 214, 130, 0.24), transparent 55%), linear-gradient(160deg, #3A1222 0%, #17192B 58%, #0E1524 100%); border: 1.5px solid rgba(255, 212, 134, 0.72); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 36px rgba(255, 180, 92, 0.28); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    #cardSparkCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .holiday-card-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; gap: 16px; }
+    .holiday-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #FFE3AE; opacity: 0.9; }
+    .holiday-card-audio { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 224, 150, 0.4); color: #FFF3D6; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .holiday-handwriting { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive; font-style: italic; font-size: 27px; line-height: 1.38; color: #FFF8EC; text-align: center; text-shadow: 0 0 12px rgba(255, 215, 128, 0.75), 0 0 26px rgba(255, 118, 168, 0.45); word-break: break-word; padding: 14px 4px; clip-path: inset(0 100% 0 0); animation: handwriteReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes handwriteReveal { 0% { clip-path: inset(0 100% 0 0); opacity: 0.4; } 100% { clip-path: inset(0 0 0 0); opacity: 1; } }
+    .holiday-card-footer { border-top: 1px solid rgba(255, 224, 160, 0.22); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .holiday-signature { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-style: italic; font-size: 20px; color: #FFD996; text-align: right; text-shadow: 0 0 10px rgba(255, 196, 100, 0.55); }
+    .holiday-fold-hint { font-size: 11px; color: var(--muted); text-align: center; }
+
     #fireSheepOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; display: none; }
     #fireSheepOverlay.active { display: block; }
     .fire-wave { position: absolute; inset: 0; background: radial-gradient(circle at 88% 58%, rgba(255, 224, 130, 0.96) 0%, rgba(255, 118, 24, 0.92) 32%, rgba(214, 38, 12, 0.75) 62%, rgba(40, 6, 4, 0.15) 100%); opacity: 0; transform: scale(0.2); transform-origin: 90% 58%; }
@@ -138,7 +169,6 @@
     .receipt-ticks.sent svg path { stroke: var(--muted); }
     .receipt-ticks.read svg path { stroke: var(--accent-glow); filter: drop-shadow(0 0 2px rgba(56, 214, 255, 0.55)); }
     .msg-author { font-size: 11px; font-weight: 600; color: var(--accent-glow); margin-bottom: 2px; }
-    /* Левитирующие обычные реакции (смайлики) без рамки и с подсветкой */
     .reactions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; padding: 0 8px; z-index: 4; }
     .msg-row.mine .reactions-bar { justify-content: flex-end; }
     .msg-row.other .reactions-bar { justify-content: flex-start; }
@@ -146,7 +176,6 @@
     .reaction-pill:nth-child(2n) { animation-delay: -1.3s; }
     .reaction-pill.mine-reaction { filter: drop-shadow(0 0 11px rgba(255, 158, 206, 0.96)) drop-shadow(0 0 18px rgba(56, 214, 255, 0.55)); }
     @keyframes reactionFloat { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2.5deg); } }
-    /* Левитирующие стикер-реакции S1..S9 (без текста, крупнее, розовая подсветка) */
     .sticker-reactions-layer { display: none; flex-wrap: wrap; gap: 8px; margin-top: -10px; padding: 0 8px; z-index: 4; }
     .msg-row.mine .sticker-reactions-layer { justify-content: flex-end; }
     .msg-row.other .sticker-reactions-layer { justify-content: flex-start; }
@@ -155,12 +184,10 @@
     .sticker-reaction-badge img { width: 58px; height: 58px; object-fit: contain; display: block; filter: drop-shadow(0 0 10px rgba(255, 128, 185, 0.85)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); }
     .sticker-reaction-badge.mine-reaction img { filter: drop-shadow(0 0 13px rgba(255, 158, 206, 0.98)) drop-shadow(0 0 22px rgba(255, 92, 168, 0.55)); }
     @keyframes stickerReactionFloat { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
-    /* Просмотрщик фото на весь экран */
     #photoLightbox { display: none; position: fixed; inset: 0; background: rgba(5, 6, 10, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 80; align-items: center; justify-content: center; padding: 18px; }
     #photoLightbox.open { display: flex; animation: popIn 0.14s ease-out; }
     #photoLightboxImg { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85); }
     #closeLightboxBtn { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    /* Быстрый выбор рамки S1..S9 по двойному тапу */
     #framePickerOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 45; align-items: center; justify-content: center; padding: 16px; }
     #framePickerOverlay.open { display: flex; }
     .frame-picker-card { width: 100%; max-width: 320px; background: #14161F; border: 1px solid rgba(255, 158, 206, 0.45); border-radius: 18px; padding: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); animation: popIn 0.12s ease-out; }
@@ -214,7 +241,7 @@
     .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     #msgInput { flex: 1 1 auto; min-width: 0; width: 100%; background: #0D0F16; border: 1.5px solid var(--accent); box-shadow: 0 0 10px rgba(56, 214, 255, 0.35); border-radius: 20px; padding: 11px 13px; color: var(--text); font-size: 15px; outline: none; user-select: text; -webkit-user-select: text; }
     #sendBtn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #38D6FF 0%, #2B7FFF 55%, #1652C7 100%); border: none; color: #050B18; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 40px; font-weight: 800; font-size: 17px; }
-    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5, .msg.effect-f8, .msg.effect-f9 > div:not(.msg-author):not(.reply-quote):not(.msg-meta), .hug-back-layer, .f7-tap-btn, .sticker-reaction-badge, .reaction-pill { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .msg-sticker, .sticker-btn, .msg.heart-msg, .heart-glow-layer, .msg.effect-f1, .msg.effect-f2, .msg.effect-f3, .msg.effect-f5, .msg.effect-f8, .msg.effect-f9 > div:not(.msg-author):not(.reply-quote):not(.msg-meta), .msg.effect-f10, .hug-back-layer, .f7-tap-btn, .sticker-reaction-badge, .reaction-pill { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -327,6 +354,22 @@
     <button id="closeLightboxBtn" type="button" aria-label="Закрыть фото">✕</button>
     <img id="photoLightboxImg" alt="Фото" />
   </div>
+  <div id="cardOverlay" aria-modal="true" role="dialog">
+    <div class="holiday-card" id="holidayCard">
+      <canvas id="cardSparkCanvas"></canvas>
+      <div class="holiday-card-inner">
+        <div class="holiday-card-top">
+          <span id="cardSenderLabel">Открытка</span>
+          <button class="holiday-card-audio" id="cardAudioBtn" type="button">♪ Звук вкл</button>
+        </div>
+        <div class="holiday-handwriting" id="cardHandwritingText"></div>
+        <div class="holiday-card-footer">
+          <div class="holiday-signature" id="cardSignature"></div>
+          <div class="holiday-fold-hint">Нажми ещё раз, чтобы свернуть конверт</div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="soonModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:90; align-items:center; justify-content:center; padding:16px;">
     <div style="width:100%; max-width:520px; max-height:82dvh; overflow:auto; background:#14161F; border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -418,6 +461,13 @@
     const photoLightbox = document.getElementById("photoLightbox");
     const photoLightboxImg = document.getElementById("photoLightboxImg");
     const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const cardOverlay = document.getElementById("cardOverlay");
+    const holidayCard = document.getElementById("holidayCard");
+    const cardSparkCanvas = document.getElementById("cardSparkCanvas");
+    const cardSenderLabel = document.getElementById("cardSenderLabel");
+    const cardAudioBtn = document.getElementById("cardAudioBtn");
+    const cardHandwritingText = document.getElementById("cardHandwritingText");
+    const cardSignature = document.getElementById("cardSignature");
     const ownerActions = document.getElementById("ownerActions");
     const replyMsgBtn = document.getElementById("replyMsgBtn");
     const editMsgBtn = document.getElementById("editMsgBtn");
@@ -432,6 +482,129 @@
     const effectPreviewText = document.getElementById("effectPreviewText");
     const clearEffectPrefixBtn = document.getElementById("clearEffectPrefixBtn");
 
+    // Личная подпись для открытки F10 (заменишь на свою, когда скинешь)
+    const MY_CARD_SIGNATURE = "SIGNATURE_PLACEHOLDER";
+
+    // Новогодний рингтон (Web Audio API, без внешних файлов)
+    let audioCtx = null, ringtoneTimer = null, ringtoneStep = 0, ringtoneEnabled = true, sparkRaf = null;
+    const JINGLE_NOTES = [
+      [659.25, 0.22], [659.25, 0.22], [659.25, 0.44],
+      [659.25, 0.22], [659.25, 0.22], [659.25, 0.44],
+      [659.25, 0.22], [783.99, 0.22], [523.25, 0.28], [587.33, 0.18], [659.25, 0.52]
+    ];
+    function playBellNote(freq, dur) {
+      if (!ringtoneEnabled) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.03);
+    }
+    function startHolidayRingtone() {
+      stopHolidayRingtone();
+      if (!ringtoneEnabled) return;
+      ringtoneStep = 0;
+      const tick = () => {
+        const [freq, dur] = JINGLE_NOTES[ringtoneStep % JINGLE_NOTES.length];
+        playBellNote(freq, dur);
+        ringtoneStep++;
+        ringtoneTimer = setTimeout(tick, dur * 1000 + 80);
+      };
+      tick();
+    }
+    function stopHolidayRingtone() {
+      if (ringtoneTimer) { clearTimeout(ringtoneTimer); ringtoneTimer = null; }
+    }
+    function startCardParticles() {
+      stopCardParticles();
+      const ctx = cardSparkCanvas.getContext("2d");
+      if (!ctx) return;
+      const resize = () => {
+        const rect = holidayCard.getBoundingClientRect();
+        cardSparkCanvas.width = Math.max(1, Math.floor(rect.width));
+        cardSparkCanvas.height = Math.max(1, Math.floor(rect.height));
+      };
+      resize();
+      const colors = ["#FFD97D", "#FF7EB6", "#7CE8FF", "#FFF6D6", "#B794FF"];
+      const particles = Array.from({ length: 64 }, () => ({
+        x: Math.random() * cardSparkCanvas.width,
+        y: Math.random() * cardSparkCanvas.height,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: Math.random() * 1.5 + 0.5,
+        size: Math.random() * 4 + 1.5,
+        spark: Math.random() > 0.55,
+        alpha: Math.random(),
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      const draw = () => {
+        ctx.clearRect(0, 0, cardSparkCanvas.width, cardSparkCanvas.height);
+        for (const p of particles) {
+          p.x += p.vx + Math.sin(p.y * 0.03) * 0.35;
+          p.y += p.vy;
+          p.alpha = 0.45 + 0.55 * Math.sin(Date.now() * 0.008 + p.x);
+          if (p.y > cardSparkCanvas.height + 10) { p.y = -10; p.x = Math.random() * cardSparkCanvas.width; }
+          if (p.x < -10) p.x = cardSparkCanvas.width + 10;
+          if (p.x > cardSparkCanvas.width + 10) p.x = -10;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.15, Math.min(1, p.alpha));
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = p.spark ? 10 : 2;
+          if (p.spark) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 0.7);
+          }
+          ctx.restore();
+        }
+        sparkRaf = requestAnimationFrame(draw);
+      };
+      draw();
+    }
+    function stopCardParticles() {
+      if (sparkRaf) { cancelAnimationFrame(sparkRaf); sparkRaf = null; }
+    }
+    function openHolidayCard(meta) {
+      if (!meta) return;
+      cardSenderLabel.textContent = `Открытка от ${meta.senderName || "Beyllid"}`;
+      cardHandwritingText.textContent = meta.text || "С праздником!";
+      cardSignature.textContent = meta.signature || MY_CARD_SIGNATURE;
+      cardHandwritingText.style.animation = "none";
+      void cardHandwritingText.offsetWidth;
+      cardHandwritingText.style.animation = "";
+      cardOverlay.classList.add("open");
+      triggerHaptic("medium");
+      startCardParticles();
+      startHolidayRingtone();
+    }
+    function closeHolidayCard() {
+      stopHolidayRingtone();
+      stopCardParticles();
+      cardOverlay.classList.remove("open");
+    }
+    cardAudioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      ringtoneEnabled = !ringtoneEnabled;
+      cardAudioBtn.textContent = ringtoneEnabled ? "♪ Звук вкл" : "♪ Звук выкл";
+      if (ringtoneEnabled) startHolidayRingtone();
+      else stopHolidayRingtone();
+    });
+    holidayCard.addEventListener("click", closeHolidayCard);
+    cardOverlay.addEventListener("click", (e) => { if (e.target === cardOverlay) closeHolidayCard(); });
+
     function openLightbox(src) { if (!src) return; photoLightboxImg.src = src; photoLightbox.classList.add("open"); }
     function closeLightbox() { photoLightbox.classList.remove("open"); photoLightboxImg.removeAttribute("src"); }
     closeLightboxBtn.addEventListener("click", closeLightbox);
@@ -439,67 +612,25 @@
     peerAvatarEl.addEventListener("click", () => { if (lastPeerData?.avatar) openLightbox(lastPeerData.avatar); });
 
     const SOON_PASS = "19998";
-    function closeSoonModal() {
-      soonPassInput.value = "";
-      soonError.textContent = "";
-      soonContent.style.display = "none";
-      soonTableWrap.innerHTML = "";
-      soonModal.style.display = "none";
-    }
-    function formatDuration(ms) {
-      if (!ms || ms < 0) return "—";
-      const sec = Math.floor(ms / 1000);
-      const min = Math.floor(sec / 60);
-      const h = Math.floor(min / 60);
-      if (h > 0) return `${h}ч ${min % 60}м`;
-      if (min > 0) return `${min}м ${sec % 60}с`;
-      return `${sec}с`;
-    }
-    openSoonBtn.addEventListener("click", () => {
-      headerMenu.classList.remove("open");
-      headerMenuBtn.classList.remove("active");
-      closeSoonModal();
-      soonModal.style.display = "flex";
-      soonPassInput.focus();
-    });
+    function closeSoonModal() { soonPassInput.value = ""; soonError.textContent = ""; soonContent.style.display = "none"; soonTableWrap.innerHTML = ""; soonModal.style.display = "none"; }
+    function formatDuration(ms) { if (!ms || ms < 0) return "—"; const sec = Math.floor(ms / 1000); const min = Math.floor(sec / 60); const h = Math.floor(min / 60); if (h > 0) return `${h}ч ${min % 60}м`; if (min > 0) return `${min}м ${sec % 60}с`; return `${sec}с`; }
+    openSoonBtn.addEventListener("click", () => { headerMenu.classList.remove("open"); headerMenuBtn.classList.remove("active"); closeSoonModal(); soonModal.style.display = "flex"; soonPassInput.focus(); });
     closeSoonBtn.addEventListener("click", closeSoonModal);
     soonModal.addEventListener("click", (e) => { if (e.target === soonModal) closeSoonModal(); });
     soonUnlockBtn.addEventListener("click", async () => {
-      const pass = soonPassInput.value;
-      soonPassInput.value = "";
-      soonError.textContent = "";
-      if (pass !== SOON_PASS) {
-        soonError.textContent = "Неверный пароль";
-        return;
-      }
+      const pass = soonPassInput.value; soonPassInput.value = ""; soonError.textContent = "";
+      if (pass !== SOON_PASS) { soonError.textContent = "Неверный пароль"; return; }
       try {
         const snap = await get(ref(db, `rooms/${myRoom}/_sessions`));
-        const items = Object.values(snap.val() || {})
-          .filter((s) => s && s.start)
-          .sort((a, b) => (b.start || 0) - (a.start || 0))
-          .slice(0, 60);
+        const items = Object.values(snap.val() || {}).filter((s) => s && s.start).sort((a, b) => (b.start || 0) - (a.start || 0)).slice(0, 60);
         let totalMs = 0;
-        const rows = items.map((s) => {
-          const start = Number(s.start || 0);
-          const end = Number(s.end || s.lastPing || start);
-          const dur = Math.max(0, end - start);
-          totalMs += dur;
-          const d1 = new Date(start).toLocaleString("ru-RU");
-          const d2 = s.end ? new Date(Number(s.end)).toLocaleTimeString("ru-RU") : `~${new Date(end).toLocaleTimeString("ru-RU")}`;
-          return `<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${s.name || s.userId || "—"}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d1}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d2}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${formatDuration(dur)}</td></tr>`;
-        }).join("");
+        const rows = items.map((s) => { const start = Number(s.start || 0); const end = Number(s.end || s.lastPing || start); const dur = Math.max(0, end - start); totalMs += dur; const d1 = new Date(start).toLocaleString("ru-RU"); const d2 = s.end ? new Date(Number(s.end)).toLocaleTimeString("ru-RU") : `~${new Date(end).toLocaleTimeString("ru-RU")}`; return `<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${s.name || s.userId || "—"}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d1}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d2}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${formatDuration(dur)}</td></tr>`; }).join("");
         soonSummary.textContent = `Записей: ${items.length} · Суммарно: ${formatDuration(totalMs)}`;
-        soonTableWrap.innerHTML = items.length
-          ? `<table style="width:100%;border-collapse:collapse;"><thead><tr style="color:#8A93A6;text-align:left;"><th>Кто</th><th>Вход</th><th>Выход</th><th>Время</th></tr></thead><tbody>${rows}</tbody></table>`
-          : "Сессий пока нет.";
+        soonTableWrap.innerHTML = items.length ? `<table style="width:100%;border-collapse:collapse;"><thead><tr style="color:#8A93A6;text-align:left;"><th>Кто</th><th>Вход</th><th>Выход</th><th>Время</th></tr></thead><tbody>${rows}</tbody></table>` : "Сессий пока нет.";
         soonContent.style.display = "block";
-      } catch {
-        soonError.textContent = "Нет доступа к _sessions";
-      }
+      } catch { soonError.textContent = "Нет доступа к _sessions"; }
     });
-    soonPassInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); soonUnlockBtn.click(); }
-    });
+    soonPassInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); soonUnlockBtn.click(); } });
 
     let fireShowTimer = null;
     function triggerFireSheepShow(bubbleDiv) { if (fireSheepOverlay.classList.contains("active")) return; fireSheepOverlay.classList.remove("active"); void fireSheepOverlay.offsetWidth; fireSheepOverlay.classList.add("active"); clearTimeout(fireShowTimer); setTimeout(() => { if (bubbleDiv) bubbleDiv.classList.add("revealed"); }, 1150); fireShowTimer = setTimeout(() => { fireSheepOverlay.classList.remove("active"); }, 2350); }
@@ -571,21 +702,21 @@
     let myId = localStorage.getItem("beyllid_id");
     if (!myId) { myId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("beyllid_id", myId); }
     const messageReactionsMap = {}, messageStore = {};
-    const SECRET_EFFECTS = { f0: "heartbeat", f1: "f1", f2: "f2", f3: "f3", f4: "f4", f5: "f5", f6: "f6", f7: "f7", f8: "f8", f9: "f9", s1: "s1", s2: "s2", s3: "s3", s4: "s4", s5: "s5", s6: "s6", s7: "s7", s8: "s8", s9: "s9" };
+    const SECRET_EFFECTS = { f0: "heartbeat", f1: "f1", f2: "f2", f3: "f3", f4: "f4", f5: "f5", f6: "f6", f7: "f7", f8: "f8", f9: "f9", f10: "f10", s1: "s1", s2: "s2", s3: "s3", s4: "s4", s5: "s5", s6: "s6", s7: "s7", s8: "s8", s9: "s9" };
     const STICKER_HUG_MAP = { s1: "s1_wait.png", s2: "s2_sleep.png", s3: "s3_miss.png", s4: "s4_how.png", s5: "s5_warm.png", s6: "s6_want.png", s7: "s7_woke.png", s8: "s8_morning.png", s9: "s9_luck.png" };
-    const EFFECT_DESC_MAP = { f0: "сердцебиение", f1: "тёплый плед", f2: "сон · тишина", f3: "искра · ответь сейчас", f4: "шёпот · скрытие по тапу", f5: "вспышка · вау", f6: "обнимашки дракончика", f7: "огненная овечка", f8: "розовая рамка с подсветкой", f9: "крупный курсив со свечением" };
+    const EFFECT_DESC_MAP = { f0: "сердцебиение", f1: "тёплый плед", f2: "сон · тишина", f3: "искра · ответь сейчас", f4: "шёпот · скрытие по тапу", f5: "вспышка · вау", f6: "обнимашки дракончика", f7: "огненная овечка", f8: "розовая рамка с подсветкой", f9: "крупный курсив со свечением", f10: "новогодняя открытка-конверт" };
     function getHugSrc(effect) { if (effect === "f6") return "s1_wait.png"; return STICKER_HUG_MAP[effect] || null; }
-    const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6", "effect-f7", "effect-f8", "effect-f9"];
-    function getEffectClass(effect, isSticker, hasImage) { if (!effect || isSticker || hasImage) return null; if (effect === "heartbeat") return "heart-msg"; if (effect === "f1") return "effect-f1"; if (effect === "f2") return "effect-f2"; if (effect === "f3") return "effect-f3"; if (effect === "f4") return "effect-f4"; if (effect === "f5") return "effect-f5"; if (effect === "f6" || STICKER_HUG_MAP[effect]) return "effect-f6"; if (effect === "f7") return "effect-f7"; if (effect === "f8") return "effect-f8"; if (effect === "f9") return "effect-f9"; return null; }
+    const EFFECT_CLASSES = ["heart-msg", "effect-f1", "effect-f2", "effect-f3", "effect-f4", "effect-f5", "effect-f6", "effect-f7", "effect-f8", "effect-f9", "effect-f10"];
+    function getEffectClass(effect, isSticker, hasImage) { if (!effect || isSticker || hasImage) return null; if (effect === "heartbeat") return "heart-msg"; if (effect === "f1") return "effect-f1"; if (effect === "f2") return "effect-f2"; if (effect === "f3") return "effect-f3"; if (effect === "f4") return "effect-f4"; if (effect === "f5") return "effect-f5"; if (effect === "f6" || STICKER_HUG_MAP[effect]) return "effect-f6"; if (effect === "f7") return "effect-f7"; if (effect === "f8") return "effect-f8"; if (effect === "f9") return "effect-f9"; if (effect === "f10") return "effect-f10"; return null; }
     function applyBubbleEffect(bubble, effect, isSticker, hasImage) { if (!bubble) return; EFFECT_CLASSES.forEach((cls) => bubble.classList.remove(cls)); const cls = getEffectClass(effect, isSticker, hasImage); if (cls) bubble.classList.add(cls); }
     function parseSecretEffect(rawText) {
       const s = String(rawText || "").trim();
-      const comboMatch = s.match(/^[«"“‟']?\s*(S[1-9]|F[89])\s*[-_ +]?\s*F4\s*[»"”‟']?\s*:\s*(.+)$/i);
+      const comboMatch = s.match(/^[«"“‟']?\s*(S[1-9]|F(?:8|9|10))\s*[-_ +]?\s*F4\s*[»"”‟']?\s*:\s*(.+)$/i);
       if (comboMatch) {
         const baseCode = comboMatch[1].toLowerCase();
         return { text: comboMatch[2].trim(), effect: SECRET_EFFECTS[baseCode] || null, whisper: true, badge: `${comboMatch[1].toUpperCase()} + F4`, hugCode: STICKER_HUG_MAP[baseCode] ? baseCode : null };
       }
-      const match = s.match(/^[«"“‟']?\s*(F[0-9]|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i);
+      const match = s.match(/^[«"“‟']?\s*(F(?:10|[0-9])|S[1-9])\s*[»"”‟']?\s*:\s*(.+)$/i);
       if (!match) return { text: rawText, effect: null, whisper: false, badge: "", hugCode: null };
       const code = match[1].toLowerCase();
       return { text: match[2].trim(), effect: SECRET_EFFECTS[code] || null, whisper: code === "f4", badge: match[1].toUpperCase(), hugCode: STICKER_HUG_MAP[code] ? code : null };
@@ -594,17 +725,17 @@
     function syncEffectPreviewBar() {
       if (!effectPreviewBar || editingMsgId || pendingPhotoData) { effectPreviewBar?.classList.remove("open"); return; }
       const raw = msgInput.value.trim();
-      const prefixOnlyMatch = raw.match(/^[«"“‟']?\s*((?:S[1-9]|F[89])\s*[-_ +]?\s*F4|F[0-9]|S[1-9])\s*[»"”‟']?\s*:?\s*$/i);
+      const prefixOnlyMatch = raw.match(/^[«"“‟']?\s*((?:S[1-9]|F(?:8|9|10))\s*[-_ +]?\s*F4|F(?:10|[0-9])|S[1-9])\s*[»"”‟']?\s*:?\s*$/i);
       const parsed = parseSecretEffect(raw);
       let badge = "", desc = "", hugSrc = null;
       if (parsed.effect) {
         badge = parsed.badge;
         const baseDesc = EFFECT_DESC_MAP[parsed.effect] || (parsed.hugCode ? "обнимашки дракончика" : "эффект");
-        desc = parsed.whisper && (parsed.hugCode || parsed.effect === "f8" || parsed.effect === "f9") ? `${baseDesc} + шёпот` : baseDesc;
+        desc = parsed.whisper ? `${baseDesc} + шёпот` : baseDesc;
         hugSrc = getHugSrc(parsed.effect);
       } else if (prefixOnlyMatch) {
         const token = prefixOnlyMatch[1].replace(/[\s+]+/g, "").toUpperCase();
-        const comboMatch = token.match(/^(S[1-9]|F[89])[-_]?F4$/);
+        const comboMatch = token.match(/^(S[1-9]|F(?:8|9|10))[-_]?F4$/);
         if (comboMatch) {
           const baseKey = comboMatch[1].toLowerCase();
           badge = `${comboMatch[1]} + F4`;
@@ -625,7 +756,7 @@
       effectPreviewBar.classList.add("open");
     }
     clearEffectPrefixBtn.addEventListener("click", () => {
-      msgInput.value = msgInput.value.replace(/^[«"“‟']?\s*((?:S[1-9]|F[89])\s*[-_ +]?\s*F4|F[0-9]|S[1-9])\s*[»"”‟']?\s*:?\s*/i, "");
+      msgInput.value = msgInput.value.replace(/^[«"“‟']?\s*((?:S[1-9]|F(?:8|9|10))\s*[-_ +]?\s*F4|F(?:10|[0-9])|S[1-9])\s*[»"”‟']?\s*:?\s*/i, "");
       msgInput.focus();
       syncEffectPreviewBar();
     });
@@ -644,21 +775,16 @@
     async function toggleReaction(msgId, emoji) { const r = ref(db, `rooms/${myRoom}/messages/${msgId}/reactions/${myId}`); if (messageReactionsMap[msgId]?.[myId] === emoji) await remove(r); else await set(r, emoji); }
     function renderReactionsBar(msgId, reactionsObj) { messageReactionsMap[msgId] = reactionsObj || {}; const bar = document.getElementById("reacts-" + msgId); if (!bar) return; bar.innerHTML = ""; Object.entries(reactionsObj || {}).forEach(([uid, emo]) => { const pill = document.createElement("button"); pill.type = "button"; pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : ""); pill.textContent = emo; pill.addEventListener("click", () => toggleReaction(msgId, emo)); bar.appendChild(pill); }); }
     function buildReplyQuoteElement(replyTo) { const quote = document.createElement("div"); quote.className = "reply-quote"; const author = document.createElement("div"); author.className = "reply-quote-author"; author.textContent = replyTo.senderName || "Собеседник"; const body = document.createElement("div"); body.className = "reply-quote-text"; body.textContent = replyTo.text || (replyTo.hasImage ? "Фото" : ""); quote.appendChild(author); quote.appendChild(body); quote.addEventListener("click", (e) => { e.stopPropagation(); const targetRow = document.getElementById("row-" + replyTo.id); if (!targetRow) return; targetRow.scrollIntoView({ behavior: "smooth", block: "center" }); const bubble = targetRow.querySelector(".msg"); if (bubble) { bubble.classList.add("highlight-match"); setTimeout(() => bubble.classList.remove("highlight-match"), 1200); } }); return quote; }
-    function updateMessageBubble(msgId, m) { const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc); const effect = m.effect || null, isWhisper = Boolean(m.whisper) || effect === "f4"; messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, stickerReactions: m.stickerReactions || null, ts: tsVal, isMine }; const row = document.getElementById("row-" + msgId), bubble = row?.querySelector(".msg"); applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData)); if (bubble) bubble.classList.toggle("whisper-mode", isWhisper && !isSticker && !m.imageData); const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId); if (textEl) textEl.textContent = isSticker ? "" : (m.text || ""); if (metaEl) { const timeText = document.createElement("span"); timeText.textContent = `${m.edited ? "ред. " : ""}${formatTime(m.ts)}`.trim(); metaEl.innerHTML = ""; metaEl.appendChild(timeText); if (isMine) { const ticks = document.createElement("span"); ticks.className = "receipt-ticks sent"; metaEl.appendChild(ticks); renderReceiptTicks(metaEl, tsVal); } } renderReactionsBar(msgId, m.reactions); renderStickerReactions(msgId, m.stickerReactions); }
+    function updateMessageBubble(msgId, m) { const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc); const effect = m.effect || null, isWhisper = Boolean(m.whisper) || effect === "f4"; messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), signature: m.signature || MY_CARD_SIGNATURE, hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, stickerReactions: m.stickerReactions || null, ts: tsVal, isMine }; const row = document.getElementById("row-" + msgId), bubble = row?.querySelector(".msg"); applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData)); if (bubble) bubble.classList.toggle("whisper-mode", isWhisper && !isSticker && !m.imageData); const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId); if (textEl) textEl.textContent = isSticker ? "" : (m.text || ""); if (metaEl) { const timeText = document.createElement("span"); timeText.textContent = `${m.edited ? "ред. " : ""}${formatTime(m.ts)}`.trim(); metaEl.innerHTML = ""; metaEl.appendChild(timeText); if (isMine) { const ticks = document.createElement("span"); ticks.className = "receipt-ticks sent"; metaEl.appendChild(ticks); renderReceiptTicks(metaEl, tsVal); } } renderReactionsBar(msgId, m.reactions); renderStickerReactions(msgId, m.stickerReactions); }
 
-    let currentSessionRef = null;
-    let sessionPingTimer = null;
+    let currentSessionRef = null, sessionPingTimer = null, chatListenersInitialized = false;
     function startPresenceSession() {
       if (!myRoom || !myId) return;
       if (sessionPingTimer) clearInterval(sessionPingTimer);
       currentSessionRef = push(ref(db, `rooms/${myRoom}/_sessions`));
       set(currentSessionRef, { userId: myId, name: myName, start: serverTimestamp(), lastPing: serverTimestamp() }).catch(() => {});
       onDisconnect(currentSessionRef).update({ end: serverTimestamp(), lastPing: serverTimestamp() });
-      sessionPingTimer = setInterval(() => {
-        if (currentSessionRef && document.visibilityState === "visible") {
-          update(currentSessionRef, { lastPing: serverTimestamp() }).catch(() => {});
-        }
-      }, 30000);
+      sessionPingTimer = setInterval(() => { if (currentSessionRef && document.visibilityState === "visible") update(currentSessionRef, { lastPing: serverTimestamp() }).catch(() => {}); }, 30000);
     }
 
     function startChat() {
@@ -676,14 +802,14 @@
           startPresenceSession();
         }
       });
-      document.addEventListener("visibilitychange", () => {
-        markRoomRead();
-        if (currentSessionRef) update(currentSessionRef, { lastPing: serverTimestamp() }).catch(() => {});
-      });
+      if (!chatListenersInitialized) {
+        chatListenersInitialized = true;
+        document.addEventListener("visibilitychange", () => { markRoomRead(); if (currentSessionRef) update(currentSessionRef, { lastPing: serverTimestamp() }).catch(() => {}); });
+        msgInput.addEventListener("input", () => { if (!myRoom || !myId) return; if (msgInput.value.trim().length > 0) sendTypingSignal(); else { clearTimeout(typingTimeout); set(ref(db, `rooms/${myRoom}/typing/${myId}`), false); } syncEffectPreviewBar(); });
+      }
       onValue(ref(db, `rooms/${myRoom}/users`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); lastPeerData = entry ? entry[1] : null; updatePeerStatusUI(); refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/readAt`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); peerReadAt = entry ? Number(entry[1] || 0) : 0; refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/typing`), (snap) => { peerIsTyping = Boolean(Object.entries(snap.val() || {}).find(([id, val]) => id !== myId && val === true)); updatePeerStatusUI(); });
-      msgInput.addEventListener("input", () => { if (msgInput.value.trim().length > 0) sendTypingSignal(); else { clearTimeout(typingTimeout); set(myTypingRef, false); } syncEffectPreviewBar(); });
       const msgsRef = query(ref(db, `rooms/${myRoom}/messages`), limitToLast(100));
       onChildAdded(msgsRef, (snap) => {
         const m = snap.val(), msgId = snap.key;
@@ -695,7 +821,17 @@
         const div = document.createElement("div"); div.className = "msg " + (isMine ? "mine" : "other") + (isSticker ? " sticker-msg" : "") + (effectClass ? " " + effectClass : "");
         const isWhisper = Boolean(m.whisper) || effect === "f4";
         let gestureMode = null;
-        if (isWhisper && !isSticker && !m.imageData) { div.classList.add("whisper-mode"); div.addEventListener("click", (e) => { if (gestureMode === "swipe") return; const willReveal = !div.classList.contains("revealed"); div.classList.toggle("revealed"); triggerHaptic(willReveal ? "medium" : "light"); e.stopPropagation(); }); }
+        if (effect === "f10" && !isSticker && !m.imageData) {
+          const envBtn = document.createElement("button");
+          envBtn.type = "button";
+          envBtn.className = "f10-envelope-btn";
+          envBtn.innerHTML = `<span class="f10-envelope-icon">✉️</span><span class="f10-envelope-title">Новогодняя открытка</span><span class="f10-envelope-hint">нажми, чтобы развернуть</span>`;
+          envBtn.addEventListener("click", (e) => { if (gestureMode === "swipe") return; e.stopPropagation(); openHolidayCard(messageStore[msgId] || m); });
+          div.appendChild(envBtn);
+        } else if (isWhisper && !isSticker && !m.imageData) {
+          div.classList.add("whisper-mode");
+          div.addEventListener("click", (e) => { if (gestureMode === "swipe") return; const willReveal = !div.classList.contains("revealed"); div.classList.toggle("revealed"); triggerHaptic(willReveal ? "medium" : "light"); e.stopPropagation(); });
+        }
         if (!isMine) { const author = document.createElement("div"); author.className = "msg-author"; author.textContent = m.senderName || "Собеседник"; div.appendChild(author); }
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (effect === "f7" && !isSticker && !m.imageData) { const tapBtn = document.createElement("button"); tapBtn.type = "button"; tapBtn.className = "f7-tap-btn"; tapBtn.textContent = "Tap 🔥"; tapBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerFireSheepShow(div); }); div.appendChild(tapBtn); }
@@ -738,6 +874,7 @@
         const payload = { text: parsed.text, senderId: myId, senderName: myName, ts: Date.now() };
         if (parsed.effect) payload.effect = parsed.effect;
         if (parsed.whisper) payload.whisper = true;
+        if (parsed.effect === "f10") payload.signature = MY_CARD_SIGNATURE;
         if (replyingToMeta) payload.replyTo = replyingToMeta;
         if (pendingPhotoData) { payload.type = "image"; payload.imageData = pendingPhotoData; } else { payload.type = "text"; }
         msgInput.value = ""; cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
