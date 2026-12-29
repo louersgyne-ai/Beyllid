@@ -131,7 +131,6 @@
     .receipt-ticks.sent svg path { stroke: var(--muted); }
     .receipt-ticks.read svg path { stroke: var(--accent-glow); filter: drop-shadow(0 0 2px rgba(56, 214, 255, 0.55)); }
     .msg-author { font-size: 11px; font-weight: 600; color: var(--accent-glow); margin-bottom: 2px; }
-
     /* Левитирующие обычные реакции (смайлики) без рамки и с подсветкой */
     .reactions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; padding: 0 8px; z-index: 4; }
     .msg-row.mine .reactions-bar { justify-content: flex-end; }
@@ -140,7 +139,6 @@
     .reaction-pill:nth-child(2n) { animation-delay: -1.3s; }
     .reaction-pill.mine-reaction { filter: drop-shadow(0 0 11px rgba(255, 158, 206, 0.96)) drop-shadow(0 0 18px rgba(56, 214, 255, 0.55)); }
     @keyframes reactionFloat { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2.5deg); } }
-
     /* Левитирующие стикер-реакции S1..S9 (без текста, крупнее, розовая подсветка) */
     .sticker-reactions-layer { display: none; flex-wrap: wrap; gap: 8px; margin-top: -10px; padding: 0 8px; z-index: 4; }
     .msg-row.mine .sticker-reactions-layer { justify-content: flex-end; }
@@ -150,13 +148,11 @@
     .sticker-reaction-badge img { width: 58px; height: 58px; object-fit: contain; display: block; filter: drop-shadow(0 0 10px rgba(255, 128, 185, 0.85)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); }
     .sticker-reaction-badge.mine-reaction img { filter: drop-shadow(0 0 13px rgba(255, 158, 206, 0.98)) drop-shadow(0 0 22px rgba(255, 92, 168, 0.55)); }
     @keyframes stickerReactionFloat { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
-
     /* Просмотрщик фото на весь экран */
     #photoLightbox { display: none; position: fixed; inset: 0; background: rgba(5, 6, 10, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 80; align-items: center; justify-content: center; padding: 18px; }
     #photoLightbox.open { display: flex; animation: popIn 0.14s ease-out; }
     #photoLightboxImg { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85); }
     #closeLightboxBtn { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-
     /* Быстрый выбор рамки S1..S9 по двойному тапу */
     #framePickerOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 45; align-items: center; justify-content: center; padding: 16px; }
     #framePickerOverlay.open { display: flex; }
@@ -166,7 +162,6 @@
     .frame-option-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
     .frame-option-btn img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255, 136, 192, 0.65)); }
     .frame-option-btn:active { border-color: #FF8EC7; background: rgba(255, 110, 180, 0.16); }
-
     #actionOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 40; align-items: center; justify-content: center; padding: 16px; }
     #actionOverlay.open { display: flex; }
     .action-sheet { width: fit-content; min-width: 228px; max-width: 310px; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: popIn 0.12s ease-out; }
@@ -246,6 +241,7 @@
         </button>
         <button class="header-menu-item" id="openSearchBtn" type="button"><span>Поиск по чату</span></button>
         <button class="header-menu-item" id="openStickersMenuBtn" type="button"><span>Стикеры</span></button>
+        <button class="header-menu-item" id="openSoonBtn" type="button"><span>Скоро</span></button>
         <button class="header-menu-item danger" id="logoutBtn" type="button"><span>Выйти</span></button>
       </div>
     </header>
@@ -324,13 +320,32 @@
     <button id="closeLightboxBtn" type="button" aria-label="Закрыть фото">✕</button>
     <img id="photoLightboxImg" alt="Фото" />
   </div>
+  <div id="soonModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:90; align-items:center; justify-content:center; padding:16px;">
+    <div style="width:100%; max-width:520px; max-height:82dvh; overflow:auto; background:#14161F; border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:16px;">Скоро</strong>
+        <button id="closeSoonBtn" type="button" style="background:none; border:none; color:#8A93A6; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div id="soonAuthBox" style="display:flex; gap:8px;">
+        <input id="soonPassInput" type="password" placeholder="Пароль" autocomplete="off"
+          style="flex:1; background:#0D0F16; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px 12px; color:#F2F5F9; outline:none;" />
+        <button id="soonUnlockBtn" type="button"
+          style="background:#2B7FFF; color:#050B18; border:none; border-radius:12px; padding:0 16px; font-weight:700; cursor:pointer;">Войти</button>
+      </div>
+      <div id="soonError" style="color:#FF5C77; font-size:12px; margin-top:8px; min-height:16px;"></div>
+      <div id="soonContent" style="display:none; margin-top:10px;">
+        <div id="soonSummary" style="font-size:13px; color:#8A93A6; margin-bottom:10px;"></div>
+        <div id="soonTableWrap" style="font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
   <div id="fireSheepOverlay">
     <div class="fire-wave"></div>
     <div class="sheep-actor" id="sheepActor">🐑</div>
   </div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, onChildAdded, onChildChanged, onChildRemoved, onValue, set, update, remove, onDisconnect, serverTimestamp, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, push, get, onChildAdded, onChildChanged, onChildRemoved, onValue, set, update, remove, onDisconnect, serverTimestamp, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     const firebaseConfig = { apiKey: "AIzaSyBL6yyGVa6AZsdrsKciEYRM_JF6b3oQoEM", authDomain: "beyllid-messenger.firebaseapp.com", databaseURL: "https://beyllid-messenger-default-rtdb.firebaseio.com", projectId: "beyllid-messenger", storageBucket: "beyllid-messenger.firebasestorage.app", messagingSenderId: "862538941069", appId: "1:862538941069:web:877f005ff1876ba00ed8c4" };
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
@@ -348,6 +363,15 @@
     const avatarInput = document.getElementById("avatarInput");
     const openSearchBtn = document.getElementById("openSearchBtn");
     const openStickersMenuBtn = document.getElementById("openStickersMenuBtn");
+    const openSoonBtn = document.getElementById("openSoonBtn");
+    const soonModal = document.getElementById("soonModal");
+    const closeSoonBtn = document.getElementById("closeSoonBtn");
+    const soonPassInput = document.getElementById("soonPassInput");
+    const soonUnlockBtn = document.getElementById("soonUnlockBtn");
+    const soonError = document.getElementById("soonError");
+    const soonContent = document.getElementById("soonContent");
+    const soonSummary = document.getElementById("soonSummary");
+    const soonTableWrap = document.getElementById("soonTableWrap");
     const searchBar = document.getElementById("searchBar");
     const searchInput = document.getElementById("searchInput");
     const searchCount = document.getElementById("searchCount");
@@ -401,21 +425,73 @@
     const effectPreviewText = document.getElementById("effectPreviewText");
     const clearEffectPrefixBtn = document.getElementById("clearEffectPrefixBtn");
 
-    function openLightbox(src) {
-      if (!src) return;
-      photoLightboxImg.src = src;
-      photoLightbox.classList.add("open");
-    }
-    function closeLightbox() {
-      photoLightbox.classList.remove("open");
-      photoLightboxImg.removeAttribute("src");
-    }
+    function openLightbox(src) { if (!src) return; photoLightboxImg.src = src; photoLightbox.classList.add("open"); }
+    function closeLightbox() { photoLightbox.classList.remove("open"); photoLightboxImg.removeAttribute("src"); }
     closeLightboxBtn.addEventListener("click", closeLightbox);
-    photoLightbox.addEventListener("click", (e) => {
-      if (e.target === photoLightbox) closeLightbox();
+    photoLightbox.addEventListener("click", (e) => { if (e.target === photoLightbox) closeLightbox(); });
+    peerAvatarEl.addEventListener("click", () => { if (lastPeerData?.avatar) openLightbox(lastPeerData.avatar); });
+
+    const SOON_PASS = "19998";
+    function closeSoonModal() {
+      soonPassInput.value = "";
+      soonError.textContent = "";
+      soonContent.style.display = "none";
+      soonTableWrap.innerHTML = "";
+      soonModal.style.display = "none";
+    }
+    function formatDuration(ms) {
+      if (!ms || ms < 0) return "—";
+      const sec = Math.floor(ms / 1000);
+      const min = Math.floor(sec / 60);
+      const h = Math.floor(min / 60);
+      if (h > 0) return `${h}ч ${min % 60}м`;
+      if (min > 0) return `${min}м ${sec % 60}с`;
+      return `${sec}с`;
+    }
+    openSoonBtn.addEventListener("click", () => {
+      headerMenu.classList.remove("open");
+      headerMenuBtn.classList.remove("active");
+      closeSoonModal();
+      soonModal.style.display = "flex";
+      soonPassInput.focus();
     });
-    peerAvatarEl.addEventListener("click", () => {
-      if (lastPeerData?.avatar) openLightbox(lastPeerData.avatar);
+    closeSoonBtn.addEventListener("click", closeSoonModal);
+    soonModal.addEventListener("click", (e) => { if (e.target === soonModal) closeSoonModal(); });
+    soonUnlockBtn.addEventListener("click", async () => {
+      const pass = soonPassInput.value;
+      soonPassInput.value = "";
+      soonError.textContent = "";
+      if (pass !== SOON_PASS) {
+        soonError.textContent = "Неверный пароль";
+        return;
+      }
+      try {
+        const snap = await get(ref(db, `rooms/${myRoom}/_sessions`));
+        const items = Object.values(snap.val() || {})
+          .filter((s) => s && s.start)
+          .sort((a, b) => (b.start || 0) - (a.start || 0))
+          .slice(0, 60);
+        let totalMs = 0;
+        const rows = items.map((s) => {
+          const start = Number(s.start || 0);
+          const end = Number(s.end || s.lastPing || start);
+          const dur = Math.max(0, end - start);
+          totalMs += dur;
+          const d1 = new Date(start).toLocaleString("ru-RU");
+          const d2 = s.end ? new Date(Number(s.end)).toLocaleTimeString("ru-RU") : `~${new Date(end).toLocaleTimeString("ru-RU")}`;
+          return `<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${s.name || s.userId || "—"}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d1}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d2}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${formatDuration(dur)}</td></tr>`;
+        }).join("");
+        soonSummary.textContent = `Записей: ${items.length} · Суммарно: ${formatDuration(totalMs)}`;
+        soonTableWrap.innerHTML = items.length
+          ? `<table style="width:100%;border-collapse:collapse;"><thead><tr style="color:#8A93A6;text-align:left;"><th>Кто</th><th>Вход</th><th>Выход</th><th>Время</th></tr></thead><tbody>${rows}</tbody></table>`
+          : "Сессий пока нет.";
+        soonContent.style.display = "block";
+      } catch {
+        soonError.textContent = "Нет доступа к _sessions";
+      }
+    });
+    soonPassInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); soonUnlockBtn.click(); }
     });
 
     let fireShowTimer = null;
@@ -515,6 +591,22 @@
     function renderReactionsBar(msgId, reactionsObj) { messageReactionsMap[msgId] = reactionsObj || {}; const bar = document.getElementById("reacts-" + msgId); if (!bar) return; bar.innerHTML = ""; Object.entries(reactionsObj || {}).forEach(([uid, emo]) => { const pill = document.createElement("button"); pill.type = "button"; pill.className = "reaction-pill" + (uid === myId ? " mine-reaction" : ""); pill.textContent = emo; pill.addEventListener("click", () => toggleReaction(msgId, emo)); bar.appendChild(pill); }); }
     function buildReplyQuoteElement(replyTo) { const quote = document.createElement("div"); quote.className = "reply-quote"; const author = document.createElement("div"); author.className = "reply-quote-author"; author.textContent = replyTo.senderName || "Собеседник"; const body = document.createElement("div"); body.className = "reply-quote-text"; body.textContent = replyTo.text || (replyTo.hasImage ? "Фото" : ""); quote.appendChild(author); quote.appendChild(body); quote.addEventListener("click", (e) => { e.stopPropagation(); const targetRow = document.getElementById("row-" + replyTo.id); if (!targetRow) return; targetRow.scrollIntoView({ behavior: "smooth", block: "center" }); const bubble = targetRow.querySelector(".msg"); if (bubble) { bubble.classList.add("highlight-match"); setTimeout(() => bubble.classList.remove("highlight-match"), 1200); } }); return quote; }
     function updateMessageBubble(msgId, m) { const isMine = m.senderId === myId, tsVal = typeof m.ts === "number" ? m.ts : 0, isSticker = m.type === "sticker" || Boolean(m.stickerSrc); const effect = m.effect || null, isWhisper = Boolean(m.whisper) || effect === "f4"; messageStore[msgId] = { id: msgId, text: m.text || "", senderName: m.senderName || (isMine ? myName : "Собеседник"), hasImage: Boolean(m.imageData), isSticker, effect, whisper: isWhisper, stickerReactions: m.stickerReactions || null, ts: tsVal, isMine }; const row = document.getElementById("row-" + msgId), bubble = row?.querySelector(".msg"); applyBubbleEffect(bubble, effect, isSticker, Boolean(m.imageData)); if (bubble) bubble.classList.toggle("whisper-mode", isWhisper && !isSticker && !m.imageData); const textEl = document.getElementById("text-" + msgId), metaEl = document.getElementById("meta-" + msgId); if (textEl) textEl.textContent = isSticker ? "" : (m.text || ""); if (metaEl) { const timeText = document.createElement("span"); timeText.textContent = `${m.edited ? "ред. " : ""}${formatTime(m.ts)}`.trim(); metaEl.innerHTML = ""; metaEl.appendChild(timeText); if (isMine) { const ticks = document.createElement("span"); ticks.className = "receipt-ticks sent"; metaEl.appendChild(ticks); renderReceiptTicks(metaEl, tsVal); } } renderReactionsBar(msgId, m.reactions); renderStickerReactions(msgId, m.stickerReactions); }
+
+    let currentSessionRef = null;
+    let sessionPingTimer = null;
+    function startPresenceSession() {
+      if (!myRoom || !myId) return;
+      if (sessionPingTimer) clearInterval(sessionPingTimer);
+      currentSessionRef = push(ref(db, `rooms/${myRoom}/_sessions`));
+      set(currentSessionRef, { userId: myId, name: myName, start: serverTimestamp(), lastPing: serverTimestamp() }).catch(() => {});
+      onDisconnect(currentSessionRef).update({ end: serverTimestamp(), lastPing: serverTimestamp() });
+      sessionPingTimer = setInterval(() => {
+        if (currentSessionRef && document.visibilityState === "visible") {
+          update(currentSessionRef, { lastPing: serverTimestamp() }).catch(() => {});
+        }
+      }, 30000);
+    }
+
     function startChat() {
       loginScreen.style.display = "none"; appScreen.style.display = "flex"; messagesEl.innerHTML = "";
       cancelEditing(); cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
@@ -527,9 +619,13 @@
           if (myAvatar) presencePayload.avatar = myAvatar;
           update(myPresenceRef, presencePayload);
           markRoomRead();
+          startPresenceSession();
         }
       });
-      document.addEventListener("visibilitychange", markRoomRead);
+      document.addEventListener("visibilitychange", () => {
+        markRoomRead();
+        if (currentSessionRef) update(currentSessionRef, { lastPing: serverTimestamp() }).catch(() => {});
+      });
       onValue(ref(db, `rooms/${myRoom}/users`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); lastPeerData = entry ? entry[1] : null; updatePeerStatusUI(); refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/readAt`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); peerReadAt = entry ? Number(entry[1] || 0) : 0; refreshAllReceipts(); });
       onValue(ref(db, `rooms/${myRoom}/typing`), (snap) => { peerIsTyping = Boolean(Object.entries(snap.val() || {}).find(([id, val]) => id !== myId && val === true)); updatePeerStatusUI(); });
@@ -550,19 +646,7 @@
         if (m.replyTo) div.appendChild(buildReplyQuoteElement(m.replyTo));
         if (effect === "f7" && !isSticker && !m.imageData) { const tapBtn = document.createElement("button"); tapBtn.type = "button"; tapBtn.className = "f7-tap-btn"; tapBtn.textContent = "Tap 🔥"; tapBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerFireSheepShow(div); }); div.appendChild(tapBtn); }
         if (isSticker) { const sImg = document.createElement("img"); sImg.className = "msg-sticker"; sImg.src = m.stickerSrc || `${m.stickerId}.png`; sImg.alt = m.text || "Стикер"; sImg.draggable = false; div.appendChild(sImg); }
-        else if (m.imageData) {
-          const img = document.createElement("img");
-          img.className = "msg-photo";
-          img.src = m.imageData;
-          img.alt = "Фото";
-          img.draggable = false;
-          img.addEventListener("click", (e) => {
-            if (gestureMode === "swipe") return;
-            e.stopPropagation();
-            openLightbox(m.imageData);
-          });
-          div.appendChild(img);
-        }
+        else if (m.imageData) { const img = document.createElement("img"); img.className = "msg-photo"; img.src = m.imageData; img.alt = "Фото"; img.draggable = false; img.addEventListener("click", (e) => { if (gestureMode === "swipe") return; e.stopPropagation(); openLightbox(m.imageData); }); div.appendChild(img); }
         const text = document.createElement("div"); text.id = "text-" + msgId; text.textContent = isSticker ? "" : (m.text || ""); if (!isSticker) div.appendChild(text);
         const meta = document.createElement("div"); meta.className = "msg-meta"; meta.id = "meta-" + msgId; div.appendChild(meta);
         let pressTimer = null, pointerIdActive = null, startX = 0, startY = 0, swipeDx = 0, swipeTriggered = false;
