@@ -41,6 +41,21 @@
     .header-menu-item.danger { color: var(--danger); }
     .menu-avatar-preview { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; border: 1px solid rgba(56, 214, 255, 0.45); display: none; }
     .menu-avatar-preview.visible { display: block; }
+    .menu-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .menu-badge.on { color: var(--accent-glow); border-color: rgba(56, 214, 255, 0.55); background: rgba(56, 214, 255, 0.14); }
+    #compassBar { display: none; background: linear-gradient(90deg, rgba(16, 22, 38, 0.96), rgba(14, 18, 28, 0.96)); border-bottom: 1px solid rgba(56, 214, 255, 0.25); padding: 8px 14px; align-items: center; justify-content: space-between; gap: 10px; z-index: 21; }
+    #compassBar.open { display: flex; }
+    .compass-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .compass-dial { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(56, 214, 255, 0.18), rgba(10, 14, 24, 0.95)); border: 1px solid rgba(56, 214, 255, 0.55); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; box-shadow: 0 0 12px rgba(56, 214, 255, 0.22); }
+    .compass-arrow { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; transform-origin: center center; will-change: transform; color: var(--accent-glow); }
+    .compass-arrow.muted { color: var(--muted); opacity: 0.65; }
+    .compass-arrow svg { width: 18px; height: 18px; display: block; }
+    .compass-info { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .compass-dist { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .compass-status { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .compass-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .compass-perm-btn { display: none; background: rgba(56, 214, 255, 0.14); border: 1px solid rgba(56, 214, 255, 0.45); color: var(--accent-glow); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .compass-perm-btn.show { display: inline-flex; }
     #searchBar { display: none; background: #11141D; border-bottom: 1px solid var(--border); padding: 8px 12px; align-items: center; gap: 8px; z-index: 20; }
     #searchBar.open { display: flex; }
     #searchInput { flex: 1; min-width: 0; background: #090B11; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; color: var(--text); font-size: 14px; outline: none; }
@@ -266,12 +281,35 @@
           <span>Мой аватар</span>
           <img class="menu-avatar-preview" id="menuAvatarPreview" alt="" />
         </button>
+        <button class="header-menu-item" id="toggleCompassBtn" type="button">
+          <span>Компас</span>
+          <span class="menu-badge" id="compassMenuBadge">выкл</span>
+        </button>
         <button class="header-menu-item" id="openSearchBtn" type="button"><span>Поиск по чату</span></button>
         <button class="header-menu-item" id="openStickersMenuBtn" type="button"><span>Стикеры</span></button>
         <button class="header-menu-item" id="openSoonBtn" type="button"><span>Скоро</span></button>
         <button class="header-menu-item danger" id="logoutBtn" type="button"><span>Выйти</span></button>
       </div>
     </header>
+    <div id="compassBar" aria-live="polite">
+      <div class="compass-left">
+        <div class="compass-dial">
+          <div class="compass-arrow muted" id="compassArrow">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L19 20L12 16L5 20L12 2Z" />
+            </svg>
+          </div>
+        </div>
+        <div class="compass-info">
+          <div class="compass-dist" id="compassDist">—</div>
+          <div class="compass-status" id="compassStatus">компас выключен</div>
+        </div>
+      </div>
+      <div class="compass-actions">
+        <button class="compass-perm-btn" id="compassSensorBtn" type="button">Датчик</button>
+        <button class="bar-cancel" id="closeCompassBtn" type="button" aria-label="Выключить компас">✕</button>
+      </div>
+    </div>
     <div id="searchBar">
       <input id="searchInput" type="text" placeholder="Найти в сообщениях..." autocomplete="off" />
       <span class="search-count" id="searchCount">0/0</span>
@@ -417,6 +455,14 @@
     const setAvatarBtn = document.getElementById("setAvatarBtn");
     const menuAvatarPreview = document.getElementById("menuAvatarPreview");
     const avatarInput = document.getElementById("avatarInput");
+    const toggleCompassBtn = document.getElementById("toggleCompassBtn");
+    const compassMenuBadge = document.getElementById("compassMenuBadge");
+    const compassBar = document.getElementById("compassBar");
+    const compassArrow = document.getElementById("compassArrow");
+    const compassDist = document.getElementById("compassDist");
+    const compassStatus = document.getElementById("compassStatus");
+    const compassSensorBtn = document.getElementById("compassSensorBtn");
+    const closeCompassBtn = document.getElementById("closeCompassBtn");
     const openSearchBtn = document.getElementById("openSearchBtn");
     const openStickersMenuBtn = document.getElementById("openStickersMenuBtn");
     const openSoonBtn = document.getElementById("openSoonBtn");
@@ -508,6 +554,232 @@
 
     const MY_CARD_SIGNATURE = "SIGNATURE_PLACEHOLDER";
 
+    // =========================================================
+    // КОМПАС (НАПРАВЛЕНИЕ + ПРИБЛИЗИТЕЛЬНОЕ РАССТОЯНИЕ)
+    // =========================================================
+    let compassEnabled = false;
+    let compassWatchId = null;
+    let compassOrientationAttached = false;
+    let compassDisplayAngle = 0;
+    let compassTargetAngle = 0;
+    let compassRaf = null;
+    let compassLastPushAt = 0;
+    let compassLastPushedLoc = null;
+    let myLoc = null;
+    let peerLoc = null;
+    let myHeading = null;
+    let compassGeoError = "";
+    const COMPASS_TTL_MS = 5 * 60 * 1000;
+
+    function toRad(deg) { return (deg * Math.PI) / 180; }
+    function toDeg(rad) { return (rad * 180) / Math.PI; }
+    function calcDistanceMeters(a, b) {
+      const R = 6371000;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const lat1 = toRad(a.lat);
+      const lat2 = toRad(b.lat);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    }
+    function calcBearingDeg(a, b) {
+      const lat1 = toRad(a.lat), lat2 = toRad(b.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const y = Math.sin(dLng) * Math.cos(lat2);
+      const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+      return (toDeg(Math.atan2(y, x)) + 360) % 360;
+    }
+    function formatApproxDistance(meters) {
+      if (!Number.isFinite(meters) || meters < 0) return "—";
+      if (meters < 100) return "~50–100 м";
+      if (meters < 1000) return `~${Math.round(meters / 50) * 50} м`;
+      if (meters < 10000) return `~${(Math.round((meters / 1000) * 10) / 10).toFixed(1)} км`;
+      return `~${Math.round(meters / 1000)} км`;
+    }
+    function animateCompassArrow() {
+      const diff = ((compassTargetAngle - compassDisplayAngle + 540) % 360) - 180;
+      if (Math.abs(diff) < 0.35) {
+        compassDisplayAngle = compassTargetAngle;
+        compassArrow.style.transform = `rotate(${compassDisplayAngle.toFixed(1)}deg)`;
+        compassRaf = null;
+        return;
+      }
+      compassDisplayAngle += diff * 0.22;
+      compassArrow.style.transform = `rotate(${compassDisplayAngle.toFixed(1)}deg)`;
+      compassRaf = requestAnimationFrame(animateCompassArrow);
+    }
+    function setCompassAngle(deg) {
+      compassTargetAngle = deg;
+      if (!compassRaf) compassRaf = requestAnimationFrame(animateCompassArrow);
+    }
+    function updateCompassUI() {
+      compassMenuBadge.textContent = compassEnabled ? "вкл" : "выкл";
+      compassMenuBadge.classList.toggle("on", compassEnabled);
+      compassBar.classList.toggle("open", compassEnabled);
+      if (!compassEnabled) return;
+
+      if (compassGeoError) {
+        compassDist.textContent = "Геолокация недоступна";
+        compassStatus.textContent = compassGeoError;
+        compassArrow.classList.add("muted");
+        return;
+      }
+      if (!myLoc) {
+        compassDist.textContent = "Поиск координат...";
+        compassStatus.textContent = "ждём твою геолокацию";
+        compassArrow.classList.add("muted");
+        return;
+      }
+      if (!peerLoc || typeof peerLoc.lat !== "number" || typeof peerLoc.lng !== "number") {
+        compassDist.textContent = "Ожидание...";
+        compassStatus.textContent = "ждём, пока собеседник включит компас";
+        compassArrow.classList.add("muted");
+        return;
+      }
+      const dist = calcDistanceMeters(myLoc, peerLoc);
+      const bearing = calcBearingDeg(myLoc, peerLoc);
+      const isStale = peerLoc.ts && Date.now() - Number(peerLoc.ts) > COMPASS_TTL_MS;
+      compassDist.textContent = formatApproxDistance(dist);
+
+      if (typeof myHeading === "number" && Number.isFinite(myHeading)) {
+        const rel = (bearing - myHeading + 360) % 360;
+        setCompassAngle(rel);
+        compassArrow.classList.toggle("muted", Boolean(isStale));
+        compassStatus.textContent = isStale
+          ? "позиция собеседника устарела"
+          : `направление к собеседнику · ${Math.round(bearing)}°`;
+      } else {
+        setCompassAngle(bearing);
+        compassArrow.classList.toggle("muted", Boolean(isStale));
+        compassStatus.textContent = isStale
+          ? "позиция устарела · курс к северу"
+          : `курс к северу: ${Math.round(bearing)}° (нет датчика)`;
+      }
+    }
+    function handleCompassOrientation(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === "number" && Number.isFinite(e.webkitCompassHeading)) {
+        heading = e.webkitCompassHeading;
+      } else if (typeof e.alpha === "number" && (e.absolute === true || e.type === "deviceorientationabsolute")) {
+        heading = (360 - e.alpha) % 360;
+      }
+      if (heading !== null) {
+        myHeading = heading;
+        compassSensorBtn.classList.remove("show");
+        updateCompassUI();
+      }
+    }
+    function attachCompassOrientationListeners() {
+      if (compassOrientationAttached) return;
+      compassOrientationAttached = true;
+      window.addEventListener("deviceorientationabsolute", handleCompassOrientation, true);
+      window.addEventListener("deviceorientation", handleCompassOrientation, true);
+    }
+    function detachCompassOrientationListeners() {
+      if (!compassOrientationAttached) return;
+      compassOrientationAttached = false;
+      window.removeEventListener("deviceorientationabsolute", handleCompassOrientation, true);
+      window.removeEventListener("deviceorientation", handleCompassOrientation, true);
+    }
+    async function requestCompassSensorPermission() {
+      if (typeof DeviceOrientationEvent === "undefined") {
+        compassSensorBtn.classList.remove("show");
+        return;
+      }
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res === "granted") {
+            attachCompassOrientationListeners();
+            compassSensorBtn.classList.remove("show");
+          } else {
+            compassSensorBtn.classList.add("show");
+          }
+        } catch {
+          compassSensorBtn.classList.add("show");
+        }
+      } else {
+        attachCompassOrientationListeners();
+      }
+    }
+    function pushMyLocation(loc) {
+      if (!myRoom || !myId) return;
+      const now = Date.now();
+      const movedEnough = !compassLastPushedLoc || calcDistanceMeters(compassLastPushedLoc, loc) >= 15;
+      if (!movedEnough && now - compassLastPushAt < 3000) return;
+      compassLastPushAt = now;
+      compassLastPushedLoc = { lat: loc.lat, lng: loc.lng };
+      set(ref(db, `rooms/${myRoom}/locations/${myId}`), {
+        lat: Number(loc.lat.toFixed(6)),
+        lng: Number(loc.lng.toFixed(6)),
+        accuracy: Math.round(loc.accuracy || 0),
+        ts: now
+      }).catch(() => {});
+    }
+    function startCompass() {
+      if (compassEnabled) return;
+      compassEnabled = true;
+      compassGeoError = "";
+      updateCompassUI();
+      requestCompassSensorPermission();
+      if (!navigator.geolocation) {
+        compassGeoError = "браузер не поддерживает геолокацию";
+        updateCompassUI();
+        return;
+      }
+      compassWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          compassGeoError = "";
+          myLoc = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            accuracy: pos.coords.accuracy
+          };
+          pushMyLocation(myLoc);
+          updateCompassUI();
+        },
+        (err) => {
+          compassGeoError =
+            err?.code === 1
+              ? "разреши доступ к геолокации"
+              : err?.code === 2
+              ? "сигнал GPS недоступен"
+              : "таймаут получения гео";
+          updateCompassUI();
+        },
+        { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+      );
+      if (myRoom && myId) {
+        onDisconnect(ref(db, `rooms/${myRoom}/locations/${myId}`)).remove();
+      }
+    }
+    function stopCompass() {
+      compassEnabled = false;
+      compassGeoError = "";
+      compassSensorBtn.classList.remove("show");
+      if (compassWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(compassWatchId);
+        compassWatchId = null;
+      }
+      detachCompassOrientationListeners();
+      if (compassRaf) {
+        cancelAnimationFrame(compassRaf);
+        compassRaf = null;
+      }
+      if (myRoom && myId) {
+        remove(ref(db, `rooms/${myRoom}/locations/${myId}`)).catch(() => {});
+      }
+      compassLastPushedLoc = null;
+      updateCompassUI();
+    }
+    toggleCompassBtn.addEventListener("click", () => {
+      headerMenu.classList.remove("open");
+      headerMenuBtn.classList.remove("active");
+      if (compassEnabled) stopCompass(); else startCompass();
+    });
+    closeCompassBtn.addEventListener("click", stopCompass);
+    compassSensorBtn.addEventListener("click", requestCompassSensorPermission);
+
     let audioCtx = null, ringtoneTimer = null, ringtoneStep = 0, ringtoneEnabled = true, sparkRaf = null;
     const JINGLE_NOTES = [
       [659.25, 0.22], [659.25, 0.22], [659.25, 0.44],
@@ -556,8 +828,8 @@
         osc.stop(t0 + offset + dur + 0.02);
       };
 
-      thump(0, 66, 38, 0.34, 0.16);      // lub
-      thump(0.18, 54, 34, 0.22, 0.14);   // dub
+      thump(0, 66, 38, 0.34, 0.16);
+      thump(0.18, 54, 34, 0.22, 0.14);
     }
 
     function startCardParticles() { stopCardParticles(); const ctx = cardSparkCanvas.getContext("2d"); if (!ctx) return; const resize = () => { const rect = holidayCard.getBoundingClientRect(); cardSparkCanvas.width = Math.max(1, Math.floor(rect.width)); cardSparkCanvas.height = Math.max(1, Math.floor(rect.height)); }; resize(); const colors = ["#FFD97D", "#FF7EB6", "#7CE8FF", "#FFF6D6", "#B794FF"]; const particles = Array.from({ length: 64 }, () => ({ x: Math.random() * cardSparkCanvas.width, y: Math.random() * cardSparkCanvas.height, vx: (Math.random() - 0.5) * 1.6, vy: Math.random() * 1.5 + 0.5, size: Math.random() * 4 + 1.5, spark: Math.random() > 0.55, alpha: Math.random(), color: colors[Math.floor(Math.random() * colors.length)] })); const draw = () => { ctx.clearRect(0, 0, cardSparkCanvas.width, cardSparkCanvas.height); for (const p of particles) { p.x += p.vx + Math.sin(p.y * 0.03) * 0.35; p.y += p.vy; p.alpha = 0.45 + 0.55 * Math.sin(Date.now() * 0.008 + p.x); if (p.y > cardSparkCanvas.height + 10) { p.y = -10; p.x = Math.random() * cardSparkCanvas.width; } if (p.x < -10) p.x = cardSparkCanvas.width + 10; if (p.x > cardSparkCanvas.width + 10) p.x = -10; ctx.save(); ctx.globalAlpha = Math.max(0.15, Math.min(1, p.alpha)); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = p.spark ? 10 : 2; if (p.spark) { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill(); } else { ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 0.7); } ctx.restore(); } sparkRaf = requestAnimationFrame(draw); }; draw(); }
@@ -1034,7 +1306,6 @@
         publishMyPulse(false, nx, ny, true);
       };
 
-      // Тач-ветка (основная для телефона — без конфликтов с pointercancel)
       messagesEl.addEventListener("touchstart", (e) => {
         if (activeTouchId !== null || isInteractiveTarget(e.target)) return;
         const t = e.changedTouches?.[0];
@@ -1061,7 +1332,6 @@
       messagesEl.addEventListener("touchend", finishTouch, { passive: false });
       messagesEl.addEventListener("touchcancel", finishTouch, { passive: false });
 
-      // Мышь / десктоп
       messagesEl.addEventListener("pointerdown", (e) => {
         if (e.pointerType !== "mouse" || e.button !== 0 || isInteractiveTarget(e.target)) return;
         startGesture(e.pointerId, e.clientX, e.clientY);
@@ -1081,7 +1351,7 @@
     function showDbError(err) { const code = err?.code || err?.message || "unknown"; peerStatusEl.textContent = `Ошибка БД: ${code}`; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); }
     if (myName && myRoom) { nameInput.value = myName; roomInput.value = myRoom; try { startChat(); } catch (err) { appScreen.style.display = "none"; loginScreen.style.display = "flex"; console.error(err); } }
     joinBtn.addEventListener("click", () => { const n = nameInput.value.trim(); const r = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "beyllid-room-1"; if (!n) return alert("Введи своё имя"); myName = n; myRoom = r; localStorage.setItem("beyllid_name", myName); localStorage.setItem("beyllid_room", myRoom); startChat(); });
-    logoutBtn.addEventListener("click", () => { localStorage.removeItem("beyllid_name"); localStorage.removeItem("beyllid_room"); location.reload(); });
+    logoutBtn.addEventListener("click", () => { stopCompass(); localStorage.removeItem("beyllid_name"); localStorage.removeItem("beyllid_room"); location.reload(); });
     function formatTime(ts) { if (!ts) return ""; return new Date(ts).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); }
     function updatePeerStatusUI() { if (!lastPeerData) { peerNameEl.textContent = "Beyllid"; peerAvatarLetterEl.textContent = "B"; peerAvatarEl.classList.remove("has-img"); peerAvatarImgEl.removeAttribute("src"); peerStatusEl.textContent = "ожидание собеседника..."; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); return; } peerNameEl.textContent = lastPeerData.name || "Собеседник"; peerAvatarLetterEl.textContent = (lastPeerData.name || "B")[0].toUpperCase(); if (lastPeerData.avatar) { peerAvatarImgEl.src = lastPeerData.avatar; peerAvatarEl.classList.add("has-img"); } else { peerAvatarEl.classList.remove("has-img"); peerAvatarImgEl.removeAttribute("src"); } if (peerIsTyping) { peerStatusEl.textContent = "печатает..."; peerStatusEl.classList.add("typing"); peerDotEl.classList.add("online"); } else if (lastPeerData.online) { peerStatusEl.textContent = "в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.add("online"); } else { peerStatusEl.textContent = lastPeerData.lastSeen ? `был(а) в ${formatTime(lastPeerData.lastSeen)}` : "не в сети"; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); } }
     function renderReceiptTicks(metaEl, msgTs) { if (!metaEl) return; const ticksEl = metaEl.querySelector(".receipt-ticks"); if (!ticksEl) return; const tsNum = typeof msgTs === "number" ? msgTs : 0; if (peerReadAt && tsNum && peerReadAt >= tsNum) { ticksEl.className = "receipt-ticks read"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M2.2 6.6L5.5 9.8L12.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 6.6L10.9 9.8L19.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; } else { ticksEl.className = "receipt-ticks sent"; ticksEl.innerHTML = `<svg viewBox="0 0 22 12"><path d="M6.8 6.6L10.1 9.8L17.6 2.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`; } }
@@ -1099,12 +1369,13 @@
     function startChat() {
       loginScreen.style.display = "none"; appScreen.style.display = "flex"; messagesEl.innerHTML = "";
       cancelEditing(); cancelReply(); clearPendingPhoto(); syncEffectPreviewBar();
-      const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`), myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`), myPulseRef = ref(db, `rooms/${myRoom}/pulse/${myId}`);
+      const myPresenceRef = ref(db, `rooms/${myRoom}/users/${myId}`), myTypingRef = ref(db, `rooms/${myRoom}/typing/${myId}`), myPulseRef = ref(db, `rooms/${myRoom}/pulse/${myId}`), myLocRef = ref(db, `rooms/${myRoom}/locations/${myId}`);
       onValue(ref(db, ".info/connected"), (snap) => {
         if (snap.val() === true) {
           onDisconnect(myPresenceRef).update({ online: false, lastSeen: serverTimestamp() });
           onDisconnect(myTypingRef).set(false);
           onDisconnect(myPulseRef).update({ active: false, releaseAt: serverTimestamp() });
+          onDisconnect(myLocRef).remove();
           const presencePayload = { name: myName, online: true, lastSeen: serverTimestamp() };
           if (myAvatar) presencePayload.avatar = myAvatar;
           update(myPresenceRef, presencePayload).catch(showDbError);
@@ -1121,6 +1392,11 @@
       onValue(ref(db, `rooms/${myRoom}/users`), (snap) => { const usersObj = snap.val() || {}; syncPulsePalettesFromUsers(usersObj); const entry = Object.entries(usersObj).find(([id]) => id !== myId); lastPeerData = entry ? entry[1] : null; updatePeerStatusUI(); refreshAllReceipts(); }, showDbError);
       onValue(ref(db, `rooms/${myRoom}/readAt`), (snap) => { const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId); peerReadAt = entry ? Number(entry[1] || 0) : 0; refreshAllReceipts(); }, showDbError);
       onValue(ref(db, `rooms/${myRoom}/typing`), (snap) => { peerIsTyping = Boolean(Object.entries(snap.val() || {}).find(([id, val]) => id !== myId && val === true)); updatePeerStatusUI(); }, showDbError);
+      onValue(ref(db, `rooms/${myRoom}/locations`), (snap) => {
+        const entry = Object.entries(snap.val() || {}).find(([id]) => id !== myId);
+        peerLoc = entry ? entry[1] : null;
+        if (compassEnabled) updateCompassUI();
+      }, showDbError);
       onValue(ref(db, `rooms/${myRoom}/pulse`), (snap) => {
         const data = snap.val() || {};
         const now = Date.now();
