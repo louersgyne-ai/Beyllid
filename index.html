@@ -108,26 +108,13 @@
     .msg.effect-f9 { background: transparent !important; border: none !important; box-shadow: none !important; padding: 6px 4px; }
     .msg.effect-f9 > div:not(.msg-author):not(.reply-quote):not(.msg-meta) { font-size: 20px; font-style: italic; font-weight: 700; line-height: 1.32; color: #F4FAFF; text-shadow: 0 0 8px rgba(102, 236, 255, 0.85), 0 0 18px rgba(255, 122, 198, 0.65), 0 0 30px rgba(164, 124, 255, 0.55); animation: effectAuroraItalic 3.4s ease-in-out infinite; }
     @keyframes effectAuroraItalic { 0%, 100% { color: #F2FAFF; text-shadow: 0 0 8px rgba(102, 236, 255, 0.9), 0 0 18px rgba(255, 122, 198, 0.62), 0 0 30px rgba(164, 124, 255, 0.45); } 50% { color: #FFF4FA; text-shadow: 0 0 10px rgba(255, 142, 208, 0.95), 0 0 22px rgba(176, 132, 255, 0.78), 0 0 36px rgba(86, 230, 255, 0.62); } }
-
-    /* F10: компактный левитирующий конверт-погремушка в ленте */
     .msg.effect-f10 { background: linear-gradient(150deg, rgba(66, 22, 34, 0.96), rgba(24, 18, 36, 0.98)) !important; border: 1.5px solid rgba(255, 206, 122, 0.88) !important; box-shadow: 0 0 18px rgba(255, 184, 92, 0.42), 0 0 28px rgba(255, 92, 148, 0.25) !important; padding: 12px 14px; min-width: 196px; animation: envelopeLevitateRattle 3.2s ease-in-out infinite; }
     .msg.effect-f10 > div:not(.msg-author):not(.reply-quote):not(.msg-meta):not(.f10-envelope-btn) { display: none; }
     .f10-envelope-btn { width: 100%; background: transparent; border: none; color: #FFF5E4; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 0; }
     .f10-envelope-icon { font-size: 38px; line-height: 1; filter: drop-shadow(0 0 12px rgba(255, 210, 120, 0.85)); }
     .f10-envelope-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #FFE3AE; }
     .f10-envelope-hint { font-size: 11px; color: #FFD2E4; opacity: 0.9; }
-    @keyframes envelopeLevitateRattle {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      10% { transform: translateY(-4px) rotate(-4deg); }
-      16% { transform: translateY(-4px) rotate(4.5deg); }
-      22% { transform: translateY(-3px) rotate(-3deg); }
-      28% { transform: translateY(-2px) rotate(0deg); }
-      55% { transform: translateY(-7px) rotate(1deg); }
-      82% { transform: translateY(-3px) rotate(-2.5deg); }
-      88% { transform: translateY(-3px) rotate(2.5deg); }
-    }
-
-    /* Оверлей развёрнутой открытки F10 */
+    @keyframes envelopeLevitateRattle { 0%, 100% { transform: translateY(0px) rotate(0deg); } 10% { transform: translateY(-4px) rotate(-4deg); } 16% { transform: translateY(-4px) rotate(4.5deg); } 22% { transform: translateY(-3px) rotate(-3deg); } 28% { transform: translateY(-2px) rotate(0deg); } 55% { transform: translateY(-7px) rotate(1deg); } 82% { transform: translateY(-3px) rotate(-2.5deg); } 88% { transform: translateY(-3px) rotate(2.5deg); } }
     #cardOverlay { display: none; position: fixed; inset: 0; background: rgba(5, 6, 12, 0.84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 95; align-items: center; justify-content: center; padding: 18px; }
     #cardOverlay.open { display: flex; animation: popIn 0.24s cubic-bezier(0.22, 1.25, 0.36, 1); }
     .holiday-card { position: relative; width: 100%; max-width: 400px; min-height: 310px; border-radius: 26px; padding: 28px 24px 22px; background: radial-gradient(circle at 50% 0%, rgba(255, 214, 130, 0.24), transparent 55%), linear-gradient(160deg, #3A1222 0%, #17192B 58%, #0E1524 100%); border: 1.5px solid rgba(255, 212, 134, 0.72); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 36px rgba(255, 180, 92, 0.28); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
@@ -140,7 +127,6 @@
     .holiday-card-footer { border-top: 1px solid rgba(255, 224, 160, 0.22); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
     .holiday-signature { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-style: italic; font-size: 20px; color: #FFD996; text-align: right; text-shadow: 0 0 10px rgba(255, 196, 100, 0.55); }
     .holiday-fold-hint { font-size: 11px; color: var(--muted); text-align: center; }
-
     #fireSheepOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; display: none; }
     #fireSheepOverlay.active { display: block; }
     .fire-wave { position: absolute; inset: 0; background: radial-gradient(circle at 88% 58%, rgba(255, 224, 130, 0.96) 0%, rgba(255, 118, 24, 0.92) 32%, rgba(214, 38, 12, 0.75) 62%, rgba(40, 6, 4, 0.15) 100%); opacity: 0; transform: scale(0.2); transform-origin: 90% 58%; }
@@ -384,8 +370,18 @@
       </div>
       <div id="soonError" style="color:#FF5C77; font-size:12px; margin-top:8px; min-height:16px;"></div>
       <div id="soonContent" style="display:none; margin-top:10px;">
-        <div id="soonSummary" style="font-size:13px; color:#8A93A6; margin-bottom:10px;"></div>
-        <div id="soonTableWrap" style="font-size:12px;"></div>
+        <div id="soonTabs" style="display:flex; gap:8px; margin-bottom:10px;">
+          <button id="soonTabSessions" type="button" style="flex:1; padding:8px; border-radius:10px; border:1px solid #2B7FFF; background:rgba(43,127,255,0.2); color:#F2F5F9; font-weight:700; cursor:pointer;">Сессии</button>
+          <button id="soonTabDeleted" type="button" style="flex:1; padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:#0D0F16; color:#8A93A6; font-weight:700; cursor:pointer;">Удалённые</button>
+        </div>
+        <div id="soonSessionsPanel">
+          <div id="soonSummary" style="font-size:13px; color:#8A93A6; margin-bottom:10px;"></div>
+          <div id="soonTableWrap" style="font-size:12px;"></div>
+        </div>
+        <div id="soonDeletedPanel" style="display:none;">
+          <div id="soonDeletedSummary" style="font-size:13px; color:#8A93A6; margin-bottom:10px;"></div>
+          <div id="soonDeletedWrap" style="display:flex; flex-direction:column; gap:8px; font-size:12px;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -420,8 +416,14 @@
     const soonUnlockBtn = document.getElementById("soonUnlockBtn");
     const soonError = document.getElementById("soonError");
     const soonContent = document.getElementById("soonContent");
+    const soonTabSessions = document.getElementById("soonTabSessions");
+    const soonTabDeleted = document.getElementById("soonTabDeleted");
+    const soonSessionsPanel = document.getElementById("soonSessionsPanel");
+    const soonDeletedPanel = document.getElementById("soonDeletedPanel");
     const soonSummary = document.getElementById("soonSummary");
     const soonTableWrap = document.getElementById("soonTableWrap");
+    const soonDeletedSummary = document.getElementById("soonDeletedSummary");
+    const soonDeletedWrap = document.getElementById("soonDeletedWrap");
     const searchBar = document.getElementById("searchBar");
     const searchInput = document.getElementById("searchInput");
     const searchCount = document.getElementById("searchCount");
@@ -482,126 +484,31 @@
     const effectPreviewText = document.getElementById("effectPreviewText");
     const clearEffectPrefixBtn = document.getElementById("clearEffectPrefixBtn");
 
-    // Личная подпись для открытки F10 (заменишь на свою, когда скинешь)
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     const MY_CARD_SIGNATURE = "SIGNATURE_PLACEHOLDER";
 
-    // Новогодний рингтон (Web Audio API, без внешних файлов)
     let audioCtx = null, ringtoneTimer = null, ringtoneStep = 0, ringtoneEnabled = true, sparkRaf = null;
     const JINGLE_NOTES = [
       [659.25, 0.22], [659.25, 0.22], [659.25, 0.44],
       [659.25, 0.22], [659.25, 0.22], [659.25, 0.44],
       [659.25, 0.22], [783.99, 0.22], [523.25, 0.28], [587.33, 0.18], [659.25, 0.52]
     ];
-    function playBellNote(freq, dur) {
-      if (!ringtoneEnabled) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.03);
-    }
-    function startHolidayRingtone() {
-      stopHolidayRingtone();
-      if (!ringtoneEnabled) return;
-      ringtoneStep = 0;
-      const tick = () => {
-        const [freq, dur] = JINGLE_NOTES[ringtoneStep % JINGLE_NOTES.length];
-        playBellNote(freq, dur);
-        ringtoneStep++;
-        ringtoneTimer = setTimeout(tick, dur * 1000 + 80);
-      };
-      tick();
-    }
-    function stopHolidayRingtone() {
-      if (ringtoneTimer) { clearTimeout(ringtoneTimer); ringtoneTimer = null; }
-    }
-    function startCardParticles() {
-      stopCardParticles();
-      const ctx = cardSparkCanvas.getContext("2d");
-      if (!ctx) return;
-      const resize = () => {
-        const rect = holidayCard.getBoundingClientRect();
-        cardSparkCanvas.width = Math.max(1, Math.floor(rect.width));
-        cardSparkCanvas.height = Math.max(1, Math.floor(rect.height));
-      };
-      resize();
-      const colors = ["#FFD97D", "#FF7EB6", "#7CE8FF", "#FFF6D6", "#B794FF"];
-      const particles = Array.from({ length: 64 }, () => ({
-        x: Math.random() * cardSparkCanvas.width,
-        y: Math.random() * cardSparkCanvas.height,
-        vx: (Math.random() - 0.5) * 1.6,
-        vy: Math.random() * 1.5 + 0.5,
-        size: Math.random() * 4 + 1.5,
-        spark: Math.random() > 0.55,
-        alpha: Math.random(),
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-      const draw = () => {
-        ctx.clearRect(0, 0, cardSparkCanvas.width, cardSparkCanvas.height);
-        for (const p of particles) {
-          p.x += p.vx + Math.sin(p.y * 0.03) * 0.35;
-          p.y += p.vy;
-          p.alpha = 0.45 + 0.55 * Math.sin(Date.now() * 0.008 + p.x);
-          if (p.y > cardSparkCanvas.height + 10) { p.y = -10; p.x = Math.random() * cardSparkCanvas.width; }
-          if (p.x < -10) p.x = cardSparkCanvas.width + 10;
-          if (p.x > cardSparkCanvas.width + 10) p.x = -10;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0.15, Math.min(1, p.alpha));
-          ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = p.spark ? 10 : 2;
-          if (p.spark) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 0.7);
-          }
-          ctx.restore();
-        }
-        sparkRaf = requestAnimationFrame(draw);
-      };
-      draw();
-    }
-    function stopCardParticles() {
-      if (sparkRaf) { cancelAnimationFrame(sparkRaf); sparkRaf = null; }
-    }
-    function openHolidayCard(meta) {
-      if (!meta) return;
-      cardSenderLabel.textContent = `Открытка от ${meta.senderName || "Beyllid"}`;
-      cardHandwritingText.textContent = meta.text || "С праздником!";
-      cardSignature.textContent = meta.signature || MY_CARD_SIGNATURE;
-      cardHandwritingText.style.animation = "none";
-      void cardHandwritingText.offsetWidth;
-      cardHandwritingText.style.animation = "";
-      cardOverlay.classList.add("open");
-      triggerHaptic("medium");
-      startCardParticles();
-      startHolidayRingtone();
-    }
-    function closeHolidayCard() {
-      stopHolidayRingtone();
-      stopCardParticles();
-      cardOverlay.classList.remove("open");
-    }
-    cardAudioBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      ringtoneEnabled = !ringtoneEnabled;
-      cardAudioBtn.textContent = ringtoneEnabled ? "♪ Звук вкл" : "♪ Звук выкл";
-      if (ringtoneEnabled) startHolidayRingtone();
-      else stopHolidayRingtone();
-    });
+    function playBellNote(freq, dur) { if (!ringtoneEnabled) return; const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {}); const now = audioCtx.currentTime; const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0008, now + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.03); }
+    function startHolidayRingtone() { stopHolidayRingtone(); if (!ringtoneEnabled) return; ringtoneStep = 0; const tick = () => { const [freq, dur] = JINGLE_NOTES[ringtoneStep % JINGLE_NOTES.length]; playBellNote(freq, dur); ringtoneStep++; ringtoneTimer = setTimeout(tick, dur * 1000 + 80); }; tick(); }
+    function stopHolidayRingtone() { if (ringtoneTimer) { clearTimeout(ringtoneTimer); ringtoneTimer = null; } }
+    function startCardParticles() { stopCardParticles(); const ctx = cardSparkCanvas.getContext("2d"); if (!ctx) return; const resize = () => { const rect = holidayCard.getBoundingClientRect(); cardSparkCanvas.width = Math.max(1, Math.floor(rect.width)); cardSparkCanvas.height = Math.max(1, Math.floor(rect.height)); }; resize(); const colors = ["#FFD97D", "#FF7EB6", "#7CE8FF", "#FFF6D6", "#B794FF"]; const particles = Array.from({ length: 64 }, () => ({ x: Math.random() * cardSparkCanvas.width, y: Math.random() * cardSparkCanvas.height, vx: (Math.random() - 0.5) * 1.6, vy: Math.random() * 1.5 + 0.5, size: Math.random() * 4 + 1.5, spark: Math.random() > 0.55, alpha: Math.random(), color: colors[Math.floor(Math.random() * colors.length)] })); const draw = () => { ctx.clearRect(0, 0, cardSparkCanvas.width, cardSparkCanvas.height); for (const p of particles) { p.x += p.vx + Math.sin(p.y * 0.03) * 0.35; p.y += p.vy; p.alpha = 0.45 + 0.55 * Math.sin(Date.now() * 0.008 + p.x); if (p.y > cardSparkCanvas.height + 10) { p.y = -10; p.x = Math.random() * cardSparkCanvas.width; } if (p.x < -10) p.x = cardSparkCanvas.width + 10; if (p.x > cardSparkCanvas.width + 10) p.x = -10; ctx.save(); ctx.globalAlpha = Math.max(0.15, Math.min(1, p.alpha)); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = p.spark ? 10 : 2; if (p.spark) { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill(); } else { ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 0.7); } ctx.restore(); } sparkRaf = requestAnimationFrame(draw); }; draw(); }
+    function stopCardParticles() { if (sparkRaf) { cancelAnimationFrame(sparkRaf); sparkRaf = null; } }
+    function openHolidayCard(meta) { if (!meta) return; cardSenderLabel.textContent = `Открытка от ${meta.senderName || "Beyllid"}`; cardHandwritingText.textContent = meta.text || "С праздником!"; cardSignature.textContent = meta.signature || MY_CARD_SIGNATURE; cardHandwritingText.style.animation = "none"; void cardHandwritingText.offsetWidth; cardHandwritingText.style.animation = ""; cardOverlay.classList.add("open"); triggerHaptic("medium"); startCardParticles(); startHolidayRingtone(); }
+    function closeHolidayCard() { stopHolidayRingtone(); stopCardParticles(); cardOverlay.classList.remove("open"); }
+    cardAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); ringtoneEnabled = !ringtoneEnabled; cardAudioBtn.textContent = ringtoneEnabled ? "♪ Звук вкл" : "♪ Звук выкл"; if (ringtoneEnabled) startHolidayRingtone(); else stopHolidayRingtone(); });
     holidayCard.addEventListener("click", closeHolidayCard);
     cardOverlay.addEventListener("click", (e) => { if (e.target === cardOverlay) closeHolidayCard(); });
 
@@ -612,8 +519,100 @@
     peerAvatarEl.addEventListener("click", () => { if (lastPeerData?.avatar) openLightbox(lastPeerData.avatar); });
 
     const SOON_PASS = "19998";
-    function closeSoonModal() { soonPassInput.value = ""; soonError.textContent = ""; soonContent.style.display = "none"; soonTableWrap.innerHTML = ""; soonModal.style.display = "none"; }
+    function setSoonTab(tab) {
+      const isDeleted = tab === "deleted";
+      soonSessionsPanel.style.display = isDeleted ? "none" : "block";
+      soonDeletedPanel.style.display = isDeleted ? "block" : "none";
+      soonTabSessions.style.borderColor = isDeleted ? "rgba(255,255,255,0.12)" : "#2B7FFF";
+      soonTabSessions.style.background = isDeleted ? "#0D0F16" : "rgba(43,127,255,0.2)";
+      soonTabSessions.style.color = isDeleted ? "#8A93A6" : "#F2F5F9";
+      soonTabDeleted.style.borderColor = isDeleted ? "#FF5C77" : "rgba(255,255,255,0.12)";
+      soonTabDeleted.style.background = isDeleted ? "rgba(255,92,119,0.18)" : "#0D0F16";
+      soonTabDeleted.style.color = isDeleted ? "#F2F5F9" : "#8A93A6";
+    }
+    soonTabSessions.addEventListener("click", () => setSoonTab("sessions"));
+    soonTabDeleted.addEventListener("click", () => setSoonTab("deleted"));
+    function closeSoonModal() {
+      soonPassInput.value = "";
+      soonError.textContent = "";
+      soonContent.style.display = "none";
+      soonTableWrap.innerHTML = "";
+      soonDeletedWrap.innerHTML = "";
+      soonDeletedSummary.textContent = "";
+      soonTabDeleted.textContent = "Удалённые";
+      setSoonTab("sessions");
+      soonModal.style.display = "none";
+    }
     function formatDuration(ms) { if (!ms || ms < 0) return "—"; const sec = Math.floor(ms / 1000); const min = Math.floor(sec / 60); const h = Math.floor(min / 60); if (h > 0) return `${h}ч ${min % 60}м`; if (min > 0) return `${min}м ${sec % 60}с`; return `${sec}с`; }
+    function getStickerInfo(item) {
+      const byId = STICKERS.find((s) => s.id === item.stickerId || s.src === item.stickerSrc);
+      if (byId) return byId;
+      const code = String(item.effect || "").toUpperCase();
+      return STICKERS.find((s) => s.code === code) || null;
+    }
+    function renderDeletedList(items) {
+      soonTabDeleted.textContent = `Удалённые (${items.length})`;
+      soonDeletedSummary.textContent = `Записей: ${items.length}`;
+      if (!items.length) {
+        soonDeletedWrap.innerHTML = `<div style="color:#8A93A6;font-size:12px;">Удалённых сообщений пока нет.</div>`;
+        return;
+      }
+      soonDeletedWrap.innerHTML = items.map((d) => {
+        const isSticker = d.type === "sticker" || Boolean(d.stickerSrc);
+        const st = isSticker ? getStickerInfo(d) : null;
+        const effCode = d.effect ? String(d.effect).toUpperCase() : "";
+        const effDesc = d.effect ? (EFFECT_DESC_MAP[d.effect] || (STICKER_HUG_MAP[d.effect] ? "обнимашки дракончика" : "")) : "";
+        const effBadge = effCode
+          ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,158,206,0.55);background:rgba(255,158,206,0.12);color:#FFBCE0;font-size:10px;font-weight:700;">${escapeHtml(effCode)}${d.whisper ? " + F4" : ""}${effDesc ? ` · ${escapeHtml(effDesc)}` : ""}</span>`
+          : (d.whisper ? `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1px solid rgba(212,152,255,0.55);background:rgba(212,152,255,0.12);color:#E2BEFF;font-size:10px;font-weight:700;">F4 · шёпот</span>` : "");
+        const borderColor = d.effect === "f10" ? "rgba(255,206,122,0.85)"
+          : d.effect === "f8" ? "rgba(255,158,206,0.85)"
+          : d.effect === "f7" ? "rgba(255,120,56,0.85)"
+          : d.effect === "f1" ? "rgba(255,196,120,0.75)"
+          : d.effect === "f2" ? "rgba(128,148,235,0.65)"
+          : d.effect === "f3" ? "rgba(86,230,255,0.75)"
+          : d.effect === "f4" || d.whisper ? "rgba(212,152,255,0.65)"
+          : d.effect === "f5" ? "#FFD27D"
+          : d.effect === "f6" || STICKER_HUG_MAP[d.effect] ? "rgba(255,186,214,0.8)"
+          : d.effect === "heartbeat" ? "rgba(255,122,162,0.85)"
+          : "rgba(255,255,255,0.12)";
+        const sentStr = d.ts ? new Date(Number(d.ts)).toLocaleString("ru-RU") : "—";
+        const delStr = d.deletedAt ? new Date(Number(d.deletedAt)).toLocaleString("ru-RU") : "—";
+        const replyHtml = d.replyTo
+          ? `<div style="margin-top:6px;padding:4px 8px;border-left:2px solid #38D6FF;background:rgba(255,255,255,0.04);border-radius:6px;font-size:11px;color:#8A93A6;">Ответ <strong style="color:#F2F5F9;">${escapeHtml(d.replyTo.senderName || "—")}</strong>: ${escapeHtml(d.replyTo.text || (d.replyTo.hasImage ? "Стикер / Фото" : ""))}</div>`
+          : "";
+        let bodyHtml = "";
+        if (isSticker) {
+          const src = st?.src || d.stickerSrc || "";
+          const codeLabel = st?.code || (d.stickerId ? d.stickerId.toUpperCase() : "Стикер");
+          const textLabel = st?.label || d.text || "";
+          bodyHtml = `<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+            ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(codeLabel)}" style="width:52px;height:52px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,0.04);flex-shrink:0;" />` : ""}
+            <div>
+              <div style="font-weight:700;font-size:13px;color:#F2F5F9;">Стикер ${escapeHtml(codeLabel)}</div>
+              <div style="color:#8A93A6;font-size:12px;">${escapeHtml(textLabel)}</div>
+            </div>
+          </div>`;
+        } else {
+          const imgHtml = d.imageData
+            ? `<img src="${escapeHtml(d.imageData)}" alt="Фото" style="display:block;max-width:180px;max-height:180px;border-radius:10px;margin-top:8px;object-fit:cover;" />`
+            : "";
+          const textHtml = d.text
+            ? `<div style="margin-top:6px;font-size:13px;line-height:1.35;color:#F2F5F9;word-break:break-word;${d.effect === "f9" ? "font-style:italic;" : ""}">${escapeHtml(d.text)}</div>`
+            : (!imgHtml ? `<div style="margin-top:6px;font-size:12px;color:#8A93A6;">[пустое сообщение]</div>` : "");
+          bodyHtml = imgHtml + textHtml;
+        }
+        return `<div style="background:#0D0F16;border:1.5px solid ${borderColor};border-radius:14px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:11px;color:#8A93A6;flex-wrap:wrap;">
+            <span><strong style="color:#F2F5F9;">${escapeHtml(d.senderName || "—")}</strong> · ${sentStr}</span>
+            <span>уд. ${delStr}${d.deletedBy ? ` (${escapeHtml(d.deletedBy)})` : ""}</span>
+          </div>
+          ${effBadge ? `<div style="margin-top:6px;">${effBadge}</div>` : ""}
+          ${replyHtml}
+          ${bodyHtml}
+        </div>`;
+      }).join("");
+    }
     openSoonBtn.addEventListener("click", () => { headerMenu.classList.remove("open"); headerMenuBtn.classList.remove("active"); closeSoonModal(); soonModal.style.display = "flex"; soonPassInput.focus(); });
     closeSoonBtn.addEventListener("click", closeSoonModal);
     soonModal.addEventListener("click", (e) => { if (e.target === soonModal) closeSoonModal(); });
@@ -621,14 +620,20 @@
       const pass = soonPassInput.value; soonPassInput.value = ""; soonError.textContent = "";
       if (pass !== SOON_PASS) { soonError.textContent = "Неверный пароль"; return; }
       try {
-        const snap = await get(ref(db, `rooms/${myRoom}/_sessions`));
+        const [snap, delSnap] = await Promise.all([
+          get(ref(db, `rooms/${myRoom}/_sessions`)),
+          get(ref(db, `rooms/${myRoom}/_deleted`))
+        ]);
         const items = Object.values(snap.val() || {}).filter((s) => s && s.start).sort((a, b) => (b.start || 0) - (a.start || 0)).slice(0, 60);
         let totalMs = 0;
-        const rows = items.map((s) => { const start = Number(s.start || 0); const end = Number(s.end || s.lastPing || start); const dur = Math.max(0, end - start); totalMs += dur; const d1 = new Date(start).toLocaleString("ru-RU"); const d2 = s.end ? new Date(Number(s.end)).toLocaleTimeString("ru-RU") : `~${new Date(end).toLocaleTimeString("ru-RU")}`; return `<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${s.name || s.userId || "—"}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d1}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d2}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${formatDuration(dur)}</td></tr>`; }).join("");
+        const rows = items.map((s) => { const start = Number(s.start || 0); const end = Number(s.end || s.lastPing || start); const dur = Math.max(0, end - start); totalMs += dur; const d1 = new Date(start).toLocaleString("ru-RU"); const d2 = s.end ? new Date(Number(s.end)).toLocaleTimeString("ru-RU") : `~${new Date(end).toLocaleTimeString("ru-RU")}`; return `<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${escapeHtml(s.name || s.userId || "—")}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d1}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${d2}</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,0.06);">${formatDuration(dur)}</td></tr>`; }).join("");
         soonSummary.textContent = `Записей: ${items.length} · Суммарно: ${formatDuration(totalMs)}`;
         soonTableWrap.innerHTML = items.length ? `<table style="width:100%;border-collapse:collapse;"><thead><tr style="color:#8A93A6;text-align:left;"><th>Кто</th><th>Вход</th><th>Выход</th><th>Время</th></tr></thead><tbody>${rows}</tbody></table>` : "Сессий пока нет.";
+        const deletedItems = Object.values(delSnap.val() || {}).filter(Boolean).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0)).slice(0, 100);
+        renderDeletedList(deletedItems);
+        setSoonTab("sessions");
         soonContent.style.display = "block";
-      } catch { soonError.textContent = "Нет доступа к _sessions"; }
+      } catch { soonError.textContent = "Нет доступа к _sessions / _deleted"; }
     });
     soonPassInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); soonUnlockBtn.click(); } });
 
@@ -696,7 +701,39 @@
     function cancelEditing() { editingMsgId = null; editBar.classList.remove("open"); editPreview.textContent = ""; msgInput.value = ""; sendBtn.textContent = "➤"; syncEffectPreviewBar(); }
     cancelEditBtn.addEventListener("click", cancelEditing);
     editMsgBtn.addEventListener("click", () => { if (!activeMsgMeta?.isMine) return; const target = activeMsgMeta; closeActionOverlay(); startEditing(target); });
-    deleteMsgBtn.addEventListener("click", async () => { if (!activeMsgMeta?.isMine) return; const msgId = activeMsgMeta.id; closeActionOverlay(); if (editingMsgId === msgId) cancelEditing(); if (replyingToMeta?.id === msgId) cancelReply(); await remove(ref(db, `rooms/${myRoom}/messages/${msgId}`)); });
+    deleteMsgBtn.addEventListener("click", async () => {
+      if (!activeMsgMeta?.isMine) return;
+      const msgId = activeMsgMeta.id;
+      const fallback = messageStore[msgId] || {};
+      closeActionOverlay();
+      if (editingMsgId === msgId) cancelEditing();
+      if (replyingToMeta?.id === msgId) cancelReply();
+      let orig = fallback;
+      try {
+        const snap = await get(ref(db, `rooms/${myRoom}/messages/${msgId}`));
+        if (snap.exists()) orig = snap.val() || fallback;
+      } catch {}
+      try {
+        await push(ref(db, `rooms/${myRoom}/_deleted`), {
+          msgId,
+          senderId: orig.senderId || myId,
+          senderName: orig.senderName || myName,
+          type: orig.type || (orig.stickerSrc ? "sticker" : orig.imageData ? "image" : "text"),
+          text: orig.text || "",
+          stickerId: orig.stickerId || null,
+          stickerSrc: orig.stickerSrc || null,
+          imageData: orig.imageData || null,
+          effect: orig.effect || null,
+          whisper: Boolean(orig.whisper),
+          signature: orig.signature || null,
+          replyTo: orig.replyTo || null,
+          ts: orig.ts || Date.now(),
+          deletedAt: Date.now(),
+          deletedBy: myName
+        });
+      } catch {}
+      await remove(ref(db, `rooms/${myRoom}/messages/${msgId}`));
+    });
     let myName = localStorage.getItem("beyllid_name") || "";
     let myRoom = localStorage.getItem("beyllid_room") || "beyllid-room-1";
     let myId = localStorage.getItem("beyllid_id");
