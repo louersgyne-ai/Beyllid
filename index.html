@@ -820,6 +820,7 @@
         let anyAlive = false;
         const activePoints = [];
         const fadeDuration = 2000;
+        const orbRenderList = [];
 
         Object.entries(pulseUsers).forEach(([uid, u]) => {
           if (u.active && now - u.lastUpdate > 7000) u.active = false;
@@ -859,7 +860,7 @@
               const t = s / steps;
               const sx = px0 + (px1 - px0) * t;
               const sy = py0 + (py1 - py0) * t;
-              const orbRadius = 56 + tailRatio * 34;
+              const orbRadius = 28 + tailRatio * 16;
               const strength = ageAlpha * (0.45 + tailRatio * 0.55) * 0.92;
               drawSoftGlowOrb(ctx, sx, sy, orbRadius, palette, strength, 1);
             }
@@ -872,36 +873,56 @@
             activePoints.push({ uid, x: px, y: py, palette });
           }
 
-          if (releaseFactor > 0.01) {
-            const beat = 0.92 + 0.08 * Math.sin(now * 0.0085);
-            const radius = u.active ? 104 : 88;
-            drawSoftGlowOrb(ctx, px, py, radius, palette, releaseFactor, beat);
-          }
+          orbRenderList.push({ u, px, py, palette, releaseFactor });
         });
 
         let fingersTouching = false;
+        let connectFactor = 0;
+        let bridgeCenter = null;
+        let bridgeDist = 0;
+
         if (activePoints.length >= 2) {
           for (let i = 0; i < activePoints.length; i++) {
             for (let j = i + 1; j < activePoints.length; j++) {
               const dist = Math.hypot(activePoints[i].x - activePoints[j].x, activePoints[i].y - activePoints[j].y);
               if (dist <= pulseTouchDistancePx) {
                 fingersTouching = true;
-                const mx = (activePoints[i].x + activePoints[j].x) / 2;
-                const my = (activePoints[i].y + activePoints[j].y) / 2;
-                const beat = 0.86 + 0.22 * Math.pow(Math.sin(now * 0.009), 2);
-                const bridgeR = Math.max(92, dist * 0.85);
-                drawSoftGlowOrb(
-                  ctx,
-                  mx,
-                  my,
-                  bridgeR,
-                  { rgb: "242, 168, 255", core: "rgba(255, 246, 255, 0.98)" },
-                  0.95,
-                  beat
-                );
+                const factor = 1 - dist / pulseTouchDistancePx;
+                if (factor > connectFactor) {
+                  connectFactor = factor;
+                  bridgeDist = dist;
+                  bridgeCenter = {
+                    x: (activePoints[i].x + activePoints[j].x) / 2,
+                    y: (activePoints[i].y + activePoints[j].y) / 2
+                  };
+                }
               }
             }
           }
+        }
+
+        const pulseWave = Math.sin(now * 0.011);
+        orbRenderList.forEach(({ u, px, py, palette, releaseFactor }) => {
+          if (releaseFactor > 0.01) {
+            const mergeScale = u.active ? 1 + connectFactor * (0.58 + 0.14 * pulseWave) : 1;
+            const beat = (0.94 + 0.06 * pulseWave) * mergeScale;
+            const radius = u.active ? 50 : 42;
+            drawSoftGlowOrb(ctx, px, py, radius, palette, releaseFactor, beat);
+          }
+        });
+
+        if (fingersTouching && bridgeCenter) {
+          const beat = 0.88 + 0.28 * Math.pow(Math.sin(now * 0.01), 2);
+          const bridgeR = Math.max(78, bridgeDist * 0.95 + 34);
+          drawSoftGlowOrb(
+            ctx,
+            bridgeCenter.x,
+            bridgeCenter.y,
+            bridgeR,
+            { rgb: "242, 168, 255", core: "rgba(255, 246, 255, 0.98)" },
+            Math.min(1, 0.55 + connectFactor * 0.45),
+            beat
+          );
         }
 
         if (pulseDimOverlay) {
