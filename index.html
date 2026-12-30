@@ -127,6 +127,8 @@
     .holiday-card-footer { border-top: 1px solid rgba(255, 224, 160, 0.22); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
     .holiday-signature { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-style: italic; font-size: 20px; color: #FFD996; text-align: right; text-shadow: 0 0 10px rgba(255, 196, 100, 0.55); }
     .holiday-fold-hint { font-size: 11px; color: var(--muted); text-align: center; }
+    #starfallCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; display: none; }
+    #starfallCanvas.active { display: block; }
     #fireSheepOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; display: none; }
     #fireSheepOverlay.active { display: block; }
     .fire-wave { position: absolute; inset: 0; background: radial-gradient(circle at 88% 58%, rgba(255, 224, 130, 0.96) 0%, rgba(255, 118, 24, 0.92) 32%, rgba(214, 38, 12, 0.75) 62%, rgba(40, 6, 4, 0.15) 100%); opacity: 0; transform: scale(0.2); transform-origin: 90% 58%; }
@@ -385,6 +387,7 @@
       </div>
     </div>
   </div>
+  <canvas id="starfallCanvas"></canvas>
   <div id="fireSheepOverlay">
     <div class="fire-wave"></div>
     <div class="sheep-actor" id="sheepActor">🐑</div>
@@ -477,6 +480,7 @@
     const editBar = document.getElementById("editBar");
     const editPreview = document.getElementById("editPreview");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const starfallCanvas = document.getElementById("starfallCanvas");
     const fireSheepOverlay = document.getElementById("fireSheepOverlay");
     const effectPreviewBar = document.getElementById("effectPreviewBar");
     const effectPreviewThumb = document.getElementById("effectPreviewThumb");
@@ -511,6 +515,146 @@
     cardAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); ringtoneEnabled = !ringtoneEnabled; cardAudioBtn.textContent = ringtoneEnabled ? "♪ Звук вкл" : "♪ Звук выкл"; if (ringtoneEnabled) startHolidayRingtone(); else stopHolidayRingtone(); });
     holidayCard.addEventListener("click", closeHolidayCard);
     cardOverlay.addEventListener("click", (e) => { if (e.target === cardOverlay) closeHolidayCard(); });
+
+    let starfallRaf = null;
+    let starfallEndAt = 0;
+
+    function startStarfall(durationMs = 6500) {
+      if (!starfallCanvas) return;
+      const ctx = starfallCanvas.getContext("2d");
+      if (!ctx) return;
+
+      starfallCanvas.width = window.innerWidth;
+      starfallCanvas.height = window.innerHeight;
+      starfallCanvas.classList.add("active");
+      starfallEndAt = Date.now() + durationMs;
+      triggerHaptic("medium");
+
+      const colors = ["#FFFFFF", "#FFE8A3", "#7CE8FF", "#FFBCE0", "#B794FF"];
+      const stars = Array.from({ length: 42 }, () => ({
+        x: Math.random() * starfallCanvas.width * 1.3,
+        y: -Math.random() * starfallCanvas.height * 0.6,
+        len: 35 + Math.random() * 85,
+        speed: 6 + Math.random() * 9,
+        size: 1.2 + Math.random() * 2.2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 0.5 + Math.random() * 0.5
+      }));
+
+      if (starfallRaf) cancelAnimationFrame(starfallRaf);
+
+      const draw = () => {
+        const now = Date.now();
+        const timeLeft = starfallEndAt - now;
+        ctx.clearRect(0, 0, starfallCanvas.width, starfallCanvas.height);
+
+        const fade = timeLeft < 1200 ? Math.max(0, timeLeft / 1200) : 1;
+
+        for (const s of stars) {
+          s.x -= s.speed * 0.72;
+          s.y += s.speed;
+
+          if (s.y > starfallCanvas.height + 100 || s.x < -120) {
+            if (timeLeft > 800) {
+              s.x = Math.random() * starfallCanvas.width * 1.35 + 80;
+              s.y = -40 - Math.random() * 140;
+            }
+          }
+
+          ctx.save();
+          ctx.globalAlpha = s.alpha * fade;
+          const grad = ctx.createLinearGradient(s.x, s.y, s.x + s.len * 0.72, s.y - s.len);
+          grad.addColorStop(0, s.color);
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = s.size;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + s.len * 0.72, s.y - s.len);
+          ctx.stroke();
+
+          ctx.fillStyle = s.color;
+          ctx.shadowColor = s.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (timeLeft > 0) {
+          starfallRaf = requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, starfallCanvas.width, starfallCanvas.height);
+          starfallCanvas.classList.remove("active");
+          starfallRaf = null;
+        }
+      };
+      draw();
+    }
+
+    let lastAcc = { x: null, y: null, z: null };
+    let shakeHits = [];
+    let lastHitTime = 0;
+    let lastStarfallTrigger = 0;
+    let motionListenerAttached = false;
+
+    const SHAKE_THRESHOLD = 16;
+    const SHAKE_MIN_GAP_MS = 110;
+    const SHAKE_WINDOW_MS = 1600;
+    const SHAKE_NEEDED_HITS = 6;
+    const SHAKE_COOLDOWN_MS = 12000;
+
+    function onDeviceMotion(e) {
+      const acc = e.accelerationIncludingGravity || e.acceleration;
+      if (!acc || acc.x == null) return;
+
+      if (lastAcc.x === null) {
+        lastAcc = { x: acc.x, y: acc.y, z: acc.z };
+        return;
+      }
+
+      const dx = Math.abs(acc.x - lastAcc.x);
+      const dy = Math.abs(acc.y - lastAcc.y);
+      const dz = Math.abs(acc.z - lastAcc.z);
+      lastAcc = { x: acc.x, y: acc.y, z: acc.z };
+
+      const power = dx + dy + dz;
+      const now = Date.now();
+
+      if (power > SHAKE_THRESHOLD && now - lastHitTime > SHAKE_MIN_GAP_MS) {
+        lastHitTime = now;
+        shakeHits.push(now);
+        shakeHits = shakeHits.filter((t) => now - t <= SHAKE_WINDOW_MS);
+
+        if (shakeHits.length >= SHAKE_NEEDED_HITS && now - lastStarfallTrigger > SHAKE_COOLDOWN_MS) {
+          shakeHits = [];
+          lastStarfallTrigger = now;
+          startStarfall(6500);
+        }
+      }
+    }
+
+    async function enableShakeDetector() {
+      if (motionListenerAttached) return;
+      try {
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          const res = await DeviceMotionEvent.requestPermission();
+          if (res !== "granted") return;
+        }
+        window.addEventListener("devicemotion", onDeviceMotion, { passive: true });
+        motionListenerAttached = true;
+      } catch {}
+    }
+
+    joinBtn.addEventListener("click", enableShakeDetector);
+    document.addEventListener("pointerdown", enableShakeDetector, { once: true });
+    document.addEventListener("keydown", (e) => {
+      if (e.shiftKey && e.key.toLowerCase() === "s" && document.activeElement !== msgInput) {
+        startStarfall(6500);
+      }
+    });
 
     function openLightbox(src) { if (!src) return; photoLightboxImg.src = src; photoLightbox.classList.add("open"); }
     function closeLightbox() { photoLightbox.classList.remove("open"); photoLightboxImg.removeAttribute("src"); }
