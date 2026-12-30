@@ -663,7 +663,7 @@
     let pulseActivePointerId = null;
     let pulseGestureEngaged = false;
     let pulseStartX = 0, pulseStartY = 0;
-    let pulseLastSendAt = 0;
+    let pulseLastFirebasePushAt = 0;
     let pulseLastHapticAt = 0;
     let pulseTouchDistancePx = 115;
 
@@ -705,26 +705,30 @@
       }
     }
 
-    function publishMyPulse(active, nx, ny) {
-      if (!myRoom || !myId) return;
-      const now = Date.now();
-      if (active && now - pulseLastSendAt < 32) return;
-      pulseLastSendAt = now;
-      const u = ensurePulseUser(myId);
-      u.active = active;
-      if (typeof nx === "number" && typeof ny === "number") {
-        u.x = nx;
-        u.y = ny;
-        if (!u.hasRenderPos) {
-          u.rx = nx;
-          u.ry = ny;
-          u.hasRenderPos = true;
-        }
-        if (active) pushTrailPoint(u, nx, ny, now);
+    function pushPulseSegment(u, nx, ny, now) {
+      const last = u.trail[u.trail.length - 1];
+      if (!last) {
+        u.trail.push({ x: nx, y: ny, t: now });
+        return;
       }
-      u.releaseAt = active ? 0 : now;
-      u.lastUpdate = now;
-      const trailSlice = u.trail.slice(-20).map((p) => ({
+      const dist = Math.hypot(nx - last.x, ny - last.y);
+      if (dist <= 0.004) return;
+
+      const steps = Math.min(8, Math.max(1, Math.floor(dist / 0.025)));
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        u.trail.push({
+          x: last.x + (nx - last.x) * t,
+          y: last.y + (ny - last.y) * t,
+          t: now - (steps - i) * 4
+        });
+      }
+      if (u.trail.length > 96) u.trail.splice(0, u.trail.length - 96);
+    }
+
+    function pushPulseToFirebase(u, active, now) {
+      if (!myRoom || !myId) return;
+      const trailSlice = u.trail.slice(-24).map((p) => ({
         x: Number(p.x.toFixed(4)),
         y: Number(p.y.toFixed(4)),
         t: p.t
@@ -738,7 +742,33 @@
         releaseAt: u.releaseAt,
         ts: now
       }).catch(() => {});
+    }
+
+    function publishMyPulse(active, nx, ny, forceSync = false) {
+      if (!myRoom || !myId) return;
+      const now = Date.now();
+      const u = ensurePulseUser(myId);
+      u.active = active;
+
+      if (typeof nx === "number" && typeof ny === "number") {
+        u.x = nx;
+        u.y = ny;
+        if (!u.hasRenderPos) {
+          u.rx = nx;
+          u.ry = ny;
+          u.hasRenderPos = true;
+        }
+        if (active) pushPulseSegment(u, nx, ny, now);
+      }
+
+      u.releaseAt = active ? 0 : now;
+      u.lastUpdate = now;
       ensurePulseLoop();
+
+      if (forceSync || !active || now - pulseLastFirebasePushAt >= 32) {
+        pulseLastFirebasePushAt = now;
+        pushPulseToFirebase(u, active, now);
+      }
     }
 
     function drawSoftGlowOrb(ctx, x, y, radius, palette, strength, beat = 1) {
@@ -812,7 +842,6 @@
             anyAlive = true;
           }
 
-          // Шлейф: мягкие перекрывающиеся орбы той же яркости, без контура и линий
           const trail = u.trail;
           for (let i = 0; i < trail.length; i++) {
             const pt = trail[i];
@@ -843,7 +872,6 @@
             activePoints.push({ uid, x: px, y: py, palette });
           }
 
-          // Само свечение пальца — всегда следует за текущей точкой
           if (releaseFactor > 0.01) {
             const beat = 0.92 + 0.08 * Math.sin(now * 0.0085);
             const radius = u.active ? 104 : 88;
@@ -896,48 +924,73 @@
     }
 
     function bindBackgroundPulseGestures() {
-      messagesEl.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (e.target.closest(".msg, .reaction-pill, .sticker-reaction-badge, .swipe-reply-hint")) return;
+      const toNormCoords = (clientX, clientY) => {
+        const rect = messagesEl.getBoundingClientRect();
+        return {
+          nx: Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width))),
+          ny: Math.max(0, Math.min(1, clientY / Math.max(1, window.innerHeight)))
+        };
+      };
+
+      const startGesture = (id, clientX, clientY) => {
         if (!myRoom || !myId) return;
-
-        pulseActivePointerId = e.pointerId;
+        pulseActivePointerId = id;
         pulseGestureEngaged = true;
-        pulseStartX = e.clientX;
-        pulseStartY = e.clientY;
+        pulseStartX = clientX;
+        pulseStartY = clientY;
         messagesEl.classList.add("pulse-gesture-active");
-        try { messagesEl.setPointerCapture(e.pointerId); } catch {}
-
-        const rect = messagesEl.getBoundingClientRect();
-        const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
-        const ny = Math.max(0, Math.min(1, e.clientY / Math.max(1, window.innerHeight)));
-        publishMyPulse(true, nx, ny);
+        const { nx, ny } = toNormCoords(clientX, clientY);
+        publishMyPulse(true, nx, ny, true);
         triggerHaptic("light");
-      });
+      };
 
-      messagesEl.addEventListener("pointermove", (e) => {
-        if (!pulseGestureEngaged || e.pointerId !== pulseActivePointerId) return;
-        e.preventDefault();
-        const rect = messagesEl.getBoundingClientRect();
-        const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
-        const ny = Math.max(0, Math.min(1, e.clientY / Math.max(1, window.innerHeight)));
-        publishMyPulse(true, nx, ny);
-      });
+      const moveGesture = (clientX, clientY, e) => {
+        if (!pulseGestureEngaged) return;
+        if (e?.cancelable) e.preventDefault();
+        pulseStartX = clientX;
+        pulseStartY = clientY;
+        const { nx, ny } = toNormCoords(clientX, clientY);
+        publishMyPulse(true, nx, ny, false);
+      };
 
-      function endBackgroundPulse(e) {
-        if (!pulseGestureEngaged || e.pointerId !== pulseActivePointerId) return;
+      const endGesture = (clientX, clientY) => {
+        if (!pulseGestureEngaged) return;
         pulseGestureEngaged = false;
         pulseActivePointerId = null;
         messagesEl.classList.remove("pulse-gesture-active");
-        try { if (messagesEl.hasPointerCapture?.(e.pointerId)) messagesEl.releasePointerCapture(e.pointerId); } catch {}
-        const rect = messagesEl.getBoundingClientRect();
-        const nx = Math.max(0, Math.min(1, ((e.clientX || pulseStartX) - rect.left) / Math.max(1, rect.width)));
-        const ny = Math.max(0, Math.min(1, (e.clientY || pulseStartY) / Math.max(1, window.innerHeight)));
-        publishMyPulse(false, nx, ny);
-      }
+        const { nx, ny } = toNormCoords(clientX ?? pulseStartX, clientY ?? pulseStartY);
+        publishMyPulse(false, nx, ny, true);
+      };
 
-      messagesEl.addEventListener("pointerup", endBackgroundPulse);
-      messagesEl.addEventListener("pointercancel", endBackgroundPulse);
+      messagesEl.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest(".msg, .reaction-pill, .sticker-reaction-badge, .swipe-reply-hint")) return;
+        startGesture(e.pointerId, e.clientX, e.clientY);
+      }, { passive: true });
+
+      messagesEl.addEventListener("pointermove", (e) => {
+        if (!pulseGestureEngaged || (pulseActivePointerId !== null && e.pointerId !== pulseActivePointerId)) return;
+        moveGesture(e.clientX, e.clientY, e);
+      }, { passive: false });
+
+      messagesEl.addEventListener("touchmove", (e) => {
+        if (!pulseGestureEngaged || !e.touches.length) return;
+        const t = e.touches[0];
+        moveGesture(t.clientX, t.clientY, e);
+      }, { passive: false });
+
+      const onPointerFinish = (e) => {
+        if (!pulseGestureEngaged || (pulseActivePointerId !== null && e.pointerId !== pulseActivePointerId)) return;
+        endGesture(e.clientX, e.clientY);
+      };
+
+      messagesEl.addEventListener("pointerup", onPointerFinish);
+      messagesEl.addEventListener("pointercancel", onPointerFinish);
+      messagesEl.addEventListener("touchend", (e) => {
+        const t = e.changedTouches?.[0];
+        endGesture(t?.clientX, t?.clientY);
+      }, { passive: true });
+      messagesEl.addEventListener("touchcancel", () => endGesture(), { passive: true });
     }
 
     function showDbError(err) { const code = err?.code || err?.message || "unknown"; peerStatusEl.textContent = `Ошибка БД: ${code}`; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); }
