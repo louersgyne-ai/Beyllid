@@ -686,8 +686,10 @@
           active: false,
           x: 0.5,
           y: 0.5,
+          rx: 0.5,
+          ry: 0.5,
+          hasRenderPos: false,
           trail: [],
-          releaseFade: 0,
           releaseAt: 0,
           lastUpdate: 0
         };
@@ -697,27 +699,36 @@
 
     function pushTrailPoint(u, nx, ny, now) {
       const last = u.trail[u.trail.length - 1];
-      if (!last || Math.hypot(nx - last.x, ny - last.y) > 0.008) {
+      if (!last || Math.hypot(nx - last.x, ny - last.y) > 0.005) {
         u.trail.push({ x: nx, y: ny, t: now });
-        if (u.trail.length > 36) u.trail.shift();
+        if (u.trail.length > 64) u.trail.shift();
       }
     }
 
     function publishMyPulse(active, nx, ny) {
       if (!myRoom || !myId) return;
       const now = Date.now();
-      if (active && now - pulseLastSendAt < 38) return;
+      if (active && now - pulseLastSendAt < 32) return;
       pulseLastSendAt = now;
       const u = ensurePulseUser(myId);
       u.active = active;
       if (typeof nx === "number" && typeof ny === "number") {
         u.x = nx;
         u.y = ny;
+        if (!u.hasRenderPos) {
+          u.rx = nx;
+          u.ry = ny;
+          u.hasRenderPos = true;
+        }
         if (active) pushTrailPoint(u, nx, ny, now);
       }
       u.releaseAt = active ? 0 : now;
       u.lastUpdate = now;
-      const trailSlice = u.trail.slice(-14).map((p) => ({ x: Number(p.x.toFixed(4)), y: Number(p.y.toFixed(4)), t: p.t }));
+      const trailSlice = u.trail.slice(-20).map((p) => ({
+        x: Number(p.x.toFixed(4)),
+        y: Number(p.y.toFixed(4)),
+        t: p.t
+      }));
       set(ref(db, `rooms/${myRoom}/pulse/${myId}`), {
         active,
         x: Number(u.x.toFixed(4)),
@@ -728,6 +739,26 @@
         ts: now
       }).catch(() => {});
       ensurePulseLoop();
+    }
+
+    function drawSoftGlowOrb(ctx, x, y, radius, palette, strength, beat = 1) {
+      if (strength <= 0.01) return;
+      const r = radius * beat;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+      grad.addColorStop(0, `rgba(255, 250, 255, ${Math.min(1, 0.98 * strength)})`);
+      grad.addColorStop(0.18, palette.core);
+      grad.addColorStop(0.45, `rgba(${palette.rgb}, ${0.78 * strength})`);
+      grad.addColorStop(0.74, `rgba(${palette.rgb}, ${0.32 * strength})`);
+      grad.addColorStop(1, `rgba(${palette.rgb}, 0)`);
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = Math.min(1, strength);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     function resizePulseCanvas() {
@@ -758,80 +789,65 @@
         const now = Date.now();
         let anyAlive = false;
         const activePoints = [];
+        const fadeDuration = 2000;
 
         Object.entries(pulseUsers).forEach(([uid, u]) => {
           if (u.active && now - u.lastUpdate > 7000) u.active = false;
           const palette = getPaletteForUser(uid);
-          const fadeDuration = 2000;
           const sinceRelease = u.active ? 0 : (u.releaseAt ? now - u.releaseAt : fadeDuration + 1);
           const releaseFactor = u.active ? 1 : Math.max(0, 1 - sinceRelease / fadeDuration);
 
-          const freshTrail = u.trail.filter((pt) => now - pt.t < fadeDuration);
-          u.trail = freshTrail;
+          if (!u.hasRenderPos) {
+            u.rx = u.x;
+            u.ry = u.y;
+            u.hasRenderPos = true;
+          } else {
+            const follow = u.active ? 0.42 : 0.18;
+            u.rx += (u.x - u.rx) * follow;
+            u.ry += (u.y - u.ry) * follow;
+          }
 
-          if (u.active || releaseFactor > 0.01 || freshTrail.length > 0) {
+          u.trail = u.trail.filter((pt) => now - pt.t < fadeDuration);
+          if (u.active || releaseFactor > 0.01 || u.trail.length > 0) {
             anyAlive = true;
           }
 
-          if (freshTrail.length > 1) {
-            for (let i = 1; i < freshTrail.length; i++) {
-              const p0 = freshTrail[i - 1];
-              const p1 = freshTrail[i];
-              const age = now - p1.t;
-              const ageAlpha = Math.max(0, 1 - age / fadeDuration);
-              const progress = i / freshTrail.length;
-              const segAlpha = ageAlpha * progress * (u.active ? 0.56 : 0.42);
-              if (segAlpha <= 0.01) continue;
+          // Шлейф: мягкие перекрывающиеся орбы той же яркости, без контура и линий
+          const trail = u.trail;
+          for (let i = 0; i < trail.length; i++) {
+            const pt = trail[i];
+            const ageAlpha = Math.max(0, 1 - (now - pt.t) / fadeDuration);
+            if (ageAlpha <= 0.02) continue;
 
-              const x0 = p0.x * w, y0 = p0.y * h;
-              const x1 = p1.x * w, y1 = p1.y * h;
-              ctx.save();
-              ctx.strokeStyle = `rgba(${palette.rgb}, ${segAlpha})`;
-              ctx.lineWidth = 4 + progress * 14;
-              ctx.lineCap = "round";
-              ctx.shadowColor = palette.glow;
-              ctx.shadowBlur = 14;
-              ctx.beginPath();
-              ctx.moveTo(x0, y0);
-              ctx.lineTo(x1, y1);
-              ctx.stroke();
-              ctx.restore();
+            const prev = trail[Math.max(0, i - 1)];
+            const px0 = prev.x * w, py0 = prev.y * h;
+            const px1 = pt.x * w, py1 = pt.y * h;
+            const dist = Math.hypot(px1 - px0, py1 - py0);
+            const steps = Math.max(1, Math.min(6, Math.ceil(dist / 14)));
+            const tailRatio = (i + 1) / Math.max(1, trail.length);
+
+            for (let s = 1; s <= steps; s++) {
+              const t = s / steps;
+              const sx = px0 + (px1 - px0) * t;
+              const sy = py0 + (py1 - py0) * t;
+              const orbRadius = 56 + tailRatio * 34;
+              const strength = ageAlpha * (0.45 + tailRatio * 0.55) * 0.92;
+              drawSoftGlowOrb(ctx, sx, sy, orbRadius, palette, strength, 1);
             }
           }
 
-          const px = u.x * w;
-          const py = u.y * h;
+          const px = u.rx * w;
+          const py = u.ry * h;
 
           if (u.active) {
             activePoints.push({ uid, x: px, y: py, palette });
           }
 
+          // Само свечение пальца — всегда следует за текущей точкой
           if (releaseFactor > 0.01) {
-            const beat = 0.86 + 0.14 * Math.sin(now * 0.0085);
-            const radius = (u.active ? 54 : 44) * beat * (0.65 + 0.35 * releaseFactor);
-            const alpha = u.active ? 0.96 : 0.85 * releaseFactor;
-
-            const grad = ctx.createRadialGradient(px, py, 2, px, py, radius * 1.45);
-            grad.addColorStop(0, palette.core);
-            grad.addColorStop(0.32, palette.mid);
-            grad.addColorStop(0.72, `rgba(${palette.rgb}, ${0.38 * alpha})`);
-            grad.addColorStop(1, `rgba(${palette.rgb}, 0)`);
-
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = grad;
-            ctx.shadowColor = palette.glow;
-            ctx.shadowBlur = u.active ? 28 : 18;
-            ctx.beginPath();
-            ctx.arc(px, py, radius * 1.45, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = `rgba(${palette.rgb}, ${0.9 * alpha})`;
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.arc(px, py, radius * 0.42, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
+            const beat = 0.92 + 0.08 * Math.sin(now * 0.0085);
+            const radius = u.active ? 104 : 88;
+            drawSoftGlowOrb(ctx, px, py, radius, palette, releaseFactor, beat);
           }
         });
 
@@ -844,27 +860,17 @@
                 fingersTouching = true;
                 const mx = (activePoints[i].x + activePoints[j].x) / 2;
                 const my = (activePoints[i].y + activePoints[j].y) / 2;
-                const beat = 0.82 + 0.28 * Math.pow(Math.sin(now * 0.009), 2);
-                const bridgeR = Math.max(46, dist * 0.65) * beat;
-
-                const bridgeGrad = ctx.createRadialGradient(mx, my, 4, mx, my, bridgeR * 1.5);
-                bridgeGrad.addColorStop(0, "rgba(255, 244, 252, 0.96)");
-                bridgeGrad.addColorStop(0.4, "rgba(255, 128, 194, 0.72)");
-                bridgeGrad.addColorStop(0.75, "rgba(166, 92, 255, 0.42)");
-                bridgeGrad.addColorStop(1, "rgba(166, 92, 255, 0)");
-
-                ctx.save();
-                ctx.fillStyle = bridgeGrad;
-                ctx.beginPath();
-                ctx.arc(mx, my, bridgeR * 1.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = `rgba(255, 224, 244, ${0.55 * beat})`;
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.arc(mx, my, bridgeR * 0.85, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
+                const beat = 0.86 + 0.22 * Math.pow(Math.sin(now * 0.009), 2);
+                const bridgeR = Math.max(92, dist * 0.85);
+                drawSoftGlowOrb(
+                  ctx,
+                  mx,
+                  my,
+                  bridgeR,
+                  { rgb: "242, 168, 255", core: "rgba(255, 246, 255, 0.98)" },
+                  0.95,
+                  beat
+                );
               }
             }
           }
@@ -987,11 +993,21 @@
           if (typeof p.x === "number") u.x = p.x;
           if (typeof p.y === "number") u.y = p.y;
           if (Array.isArray(p.trail)) {
+            const seen = new Set(u.trail.map((pt) => `${pt.t}_${pt.x}_${pt.y}`));
             p.trail.forEach((pt) => {
               if (pt && typeof pt.x === "number" && typeof pt.y === "number") {
-                pushTrailPoint(u, pt.x, pt.y, pt.t || now);
+                const t = pt.t || now;
+                if (now - t <= 2000) {
+                  const key = `${t}_${pt.x}_${pt.y}`;
+                  if (!seen.has(key)) {
+                    seen.add(key);
+                    u.trail.push({ x: pt.x, y: pt.y, t });
+                  }
+                }
               }
             });
+            u.trail.sort((a, b) => a.t - b.t);
+            if (u.trail.length > 64) u.trail = u.trail.slice(-64);
           }
           if (u.active) {
             pushTrailPoint(u, u.x, u.y, now);
