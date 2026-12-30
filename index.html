@@ -517,6 +517,49 @@
     function playBellNote(freq, dur) { if (!ringtoneEnabled) return; const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {}); const now = audioCtx.currentTime; const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0008, now + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.03); }
     function startHolidayRingtone() { stopHolidayRingtone(); if (!ringtoneEnabled) return; ringtoneStep = 0; const tick = () => { const [freq, dur] = JINGLE_NOTES[ringtoneStep % JINGLE_NOTES.length]; playBellNote(freq, dur); ringtoneStep++; ringtoneTimer = setTimeout(tick, dur * 1000 + 80); }; tick(); }
     function stopHolidayRingtone() { if (ringtoneTimer) { clearTimeout(ringtoneTimer); ringtoneTimer = null; } }
+
+    let pulseAudioCtx = null, pulseLastBeatAt = 0;
+    function unlockPulseAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!pulseAudioCtx) pulseAudioCtx = new Ctx();
+      if (pulseAudioCtx.state === "suspended") pulseAudioCtx.resume().catch(() => {});
+    }
+    function playHeartbeatBeat() {
+      const nowMs = Date.now();
+      if (nowMs - pulseLastBeatAt < 780) return;
+      pulseLastBeatAt = nowMs;
+      unlockPulseAudio();
+      if (!pulseAudioCtx) return;
+
+      const t0 = pulseAudioCtx.currentTime;
+      const thump = (offset, peakFreq, endFreq, gainPeak, dur) => {
+        const osc = pulseAudioCtx.createOscillator();
+        const filter = pulseAudioCtx.createBiquadFilter();
+        const gain = pulseAudioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(peakFreq, t0 + offset);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + offset + dur);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(160, t0 + offset);
+
+        gain.gain.setValueAtTime(0.0001, t0 + offset);
+        gain.gain.linearRampToValueAtTime(gainPeak, t0 + offset + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + offset + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(pulseAudioCtx.destination);
+        osc.start(t0 + offset);
+        osc.stop(t0 + offset + dur + 0.02);
+      };
+
+      thump(0, 66, 38, 0.34, 0.16);      // lub
+      thump(0.18, 54, 34, 0.22, 0.14);   // dub
+    }
+
     function startCardParticles() { stopCardParticles(); const ctx = cardSparkCanvas.getContext("2d"); if (!ctx) return; const resize = () => { const rect = holidayCard.getBoundingClientRect(); cardSparkCanvas.width = Math.max(1, Math.floor(rect.width)); cardSparkCanvas.height = Math.max(1, Math.floor(rect.height)); }; resize(); const colors = ["#FFD97D", "#FF7EB6", "#7CE8FF", "#FFF6D6", "#B794FF"]; const particles = Array.from({ length: 64 }, () => ({ x: Math.random() * cardSparkCanvas.width, y: Math.random() * cardSparkCanvas.height, vx: (Math.random() - 0.5) * 1.6, vy: Math.random() * 1.5 + 0.5, size: Math.random() * 4 + 1.5, spark: Math.random() > 0.55, alpha: Math.random(), color: colors[Math.floor(Math.random() * colors.length)] })); const draw = () => { ctx.clearRect(0, 0, cardSparkCanvas.width, cardSparkCanvas.height); for (const p of particles) { p.x += p.vx + Math.sin(p.y * 0.03) * 0.35; p.y += p.vy; p.alpha = 0.45 + 0.55 * Math.sin(Date.now() * 0.008 + p.x); if (p.y > cardSparkCanvas.height + 10) { p.y = -10; p.x = Math.random() * cardSparkCanvas.width; } if (p.x < -10) p.x = cardSparkCanvas.width + 10; if (p.x > cardSparkCanvas.width + 10) p.x = -10; ctx.save(); ctx.globalAlpha = Math.max(0.15, Math.min(1, p.alpha)); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = p.spark ? 10 : 2; if (p.spark) { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill(); } else { ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 0.7); } ctx.restore(); } sparkRaf = requestAnimationFrame(draw); }; draw(); }
     function stopCardParticles() { if (sparkRaf) { cancelAnimationFrame(sparkRaf); sparkRaf = null; } }
     function openHolidayCard(meta) { if (!meta) return; cardSenderLabel.textContent = `Открытка от ${meta.senderName || "Beyllid"}`; cardHandwritingText.textContent = meta.text || "С праздником!"; cardSignature.textContent = meta.signature || MY_CARD_SIGNATURE; cardHandwritingText.style.animation = "none"; void cardHandwritingText.offsetWidth; cardHandwritingText.style.animation = ""; cardOverlay.classList.add("open"); triggerHaptic("medium"); startCardParticles(); startHolidayRingtone(); }
@@ -931,6 +974,7 @@
         if (fingersTouching && now - pulseLastHapticAt > 650) {
           pulseLastHapticAt = now;
           triggerHaptic("pulse");
+          playHeartbeatBeat();
         }
 
         ctx.restore();
@@ -960,6 +1004,7 @@
 
       const startGesture = (id, clientX, clientY) => {
         if (!myRoom || !myId) return;
+        unlockPulseAudio();
         pulseActivePointerId = id;
         pulseGestureEngaged = true;
         pulseStartX = clientX;
