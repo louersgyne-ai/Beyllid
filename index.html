@@ -47,7 +47,7 @@
     #searchInput:focus { border-color: var(--accent-glow); }
     .search-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
     .search-nav-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
-    #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; position: relative; background: linear-gradient(to bottom, rgba(9, 10, 15, 0.28), rgba(9, 10, 15, 0.40)), radial-gradient(circle at 50% 20%, rgba(43, 127, 255, 0.08), transparent 55%), url('1798316498602.jpg'); background-size: auto, auto, 320px auto; background-repeat: no-repeat, no-repeat, repeat; }
+    #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; position: relative; touch-action: pan-y; background: linear-gradient(to bottom, rgba(9, 10, 15, 0.28), rgba(9, 10, 15, 0.40)), radial-gradient(circle at 50% 20%, rgba(43, 127, 255, 0.08), transparent 55%), url('1798316498602.jpg'); background-size: auto, auto, 320px auto; background-repeat: no-repeat, no-repeat, repeat; }
     #messages.pulse-gesture-active { overflow: hidden; touch-action: none; }
     #pulseCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 18; display: none; }
     #pulseCanvas.active { display: block; }
@@ -832,7 +832,7 @@
             u.ry = u.y;
             u.hasRenderPos = true;
           } else {
-            const follow = u.active ? 0.42 : 0.18;
+            const follow = uid === myId ? (u.active ? 0.92 : 0.22) : (u.active ? 0.48 : 0.18);
             u.rx += (u.x - u.rx) * follow;
             u.ry += (u.y - u.ry) * follow;
           }
@@ -924,6 +924,8 @@
     }
 
     function bindBackgroundPulseGestures() {
+      let activeTouchId = null;
+
       const toNormCoords = (clientX, clientY) => {
         const rect = messagesEl.getBoundingClientRect();
         return {
@@ -931,6 +933,9 @@
           ny: Math.max(0, Math.min(1, clientY / Math.max(1, window.innerHeight)))
         };
       };
+
+      const isInteractiveTarget = (target) =>
+        Boolean(target?.closest?.(".msg, .reaction-pill, .sticker-reaction-badge, .swipe-reply-hint, button, input"));
 
       const startGesture = (id, clientX, clientY) => {
         if (!myRoom || !myId) return;
@@ -957,40 +962,54 @@
         if (!pulseGestureEngaged) return;
         pulseGestureEngaged = false;
         pulseActivePointerId = null;
+        activeTouchId = null;
         messagesEl.classList.remove("pulse-gesture-active");
         const { nx, ny } = toNormCoords(clientX ?? pulseStartX, clientY ?? pulseStartY);
         publishMyPulse(false, nx, ny, true);
       };
 
-      messagesEl.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (e.target.closest(".msg, .reaction-pill, .sticker-reaction-badge, .swipe-reply-hint")) return;
-        startGesture(e.pointerId, e.clientX, e.clientY);
-      }, { passive: true });
-
-      messagesEl.addEventListener("pointermove", (e) => {
-        if (!pulseGestureEngaged || (pulseActivePointerId !== null && e.pointerId !== pulseActivePointerId)) return;
-        moveGesture(e.clientX, e.clientY, e);
+      // Тач-ветка (основная для телефона — без конфликтов с pointercancel)
+      messagesEl.addEventListener("touchstart", (e) => {
+        if (activeTouchId !== null || isInteractiveTarget(e.target)) return;
+        const t = e.changedTouches?.[0];
+        if (!t) return;
+        if (e.cancelable) e.preventDefault();
+        activeTouchId = t.identifier;
+        startGesture(t.identifier, t.clientX, t.clientY);
       }, { passive: false });
 
       messagesEl.addEventListener("touchmove", (e) => {
-        if (!pulseGestureEngaged || !e.touches.length) return;
-        const t = e.touches[0];
+        if (!pulseGestureEngaged || activeTouchId === null) return;
+        const t = Array.from(e.changedTouches).find((item) => item.identifier === activeTouchId);
+        if (!t) return;
         moveGesture(t.clientX, t.clientY, e);
       }, { passive: false });
 
-      const onPointerFinish = (e) => {
-        if (!pulseGestureEngaged || (pulseActivePointerId !== null && e.pointerId !== pulseActivePointerId)) return;
-        endGesture(e.clientX, e.clientY);
+      const finishTouch = (e) => {
+        if (!pulseGestureEngaged || activeTouchId === null) return;
+        const t = Array.from(e.changedTouches || []).find((item) => item.identifier === activeTouchId);
+        if (!t && e.touches?.length) return;
+        endGesture(t?.clientX, t?.clientY);
       };
 
-      messagesEl.addEventListener("pointerup", onPointerFinish);
-      messagesEl.addEventListener("pointercancel", onPointerFinish);
-      messagesEl.addEventListener("touchend", (e) => {
-        const t = e.changedTouches?.[0];
-        endGesture(t?.clientX, t?.clientY);
-      }, { passive: true });
-      messagesEl.addEventListener("touchcancel", () => endGesture(), { passive: true });
+      messagesEl.addEventListener("touchend", finishTouch, { passive: false });
+      messagesEl.addEventListener("touchcancel", finishTouch, { passive: false });
+
+      // Мышь / десктоп
+      messagesEl.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0 || isInteractiveTarget(e.target)) return;
+        startGesture(e.pointerId, e.clientX, e.clientY);
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || !pulseGestureEngaged || e.pointerId !== pulseActivePointerId) return;
+        moveGesture(e.clientX, e.clientY, e);
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "mouse" || !pulseGestureEngaged || e.pointerId !== pulseActivePointerId) return;
+        endGesture(e.clientX, e.clientY);
+      });
     }
 
     function showDbError(err) { const code = err?.code || err?.message || "unknown"; peerStatusEl.textContent = `Ошибка БД: ${code}`; peerStatusEl.classList.remove("typing"); peerDotEl.classList.remove("online"); }
